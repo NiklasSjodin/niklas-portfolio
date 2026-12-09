@@ -9,7 +9,7 @@ import { TastingCard } from "@/components/TastingCard";
 import { latestTasting, nowItems, nowUpdated } from "@/content/now";
 import { professionalSkills } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
-import { getAllProjects } from "@/lib/projects";
+import { getFeaturedProjects } from "@/lib/projects";
 import { siteHeadline, siteTagline } from "@/lib/site";
 
 const homeFocusItem = nowItems[0];
@@ -18,7 +18,7 @@ const eyebrow = "mb-4 font-mono text-xs tracking-[0.22em] text-accent uppercase"
 
 export default async function HomePage() {
   const [latestNote] = await getAllNotes();
-  const featuredProject = getAllProjects().find((project) => !project.sample);
+  const featuredProjects = getFeaturedProjects();
 
   return (
     <>
@@ -150,7 +150,7 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {featuredProject || latestNote || latestTasting ? (
+      {featuredProjects.length > 0 || latestNote || latestTasting ? (
         <Section ariaLabelledBy="latest-heading" className="border-t border-border">
           <p className={eyebrow}>Latest</p>
           <h2
@@ -161,11 +161,11 @@ export default async function HomePage() {
           </h2>
 
           <ul className="mt-10 grid gap-6 md:grid-cols-2">
-            {featuredProject ? (
-              <li className="min-w-0">
-                <ProjectCard project={featuredProject} headingLevel="h3" />
+            {featuredProjects.map((project) => (
+              <li key={project.slug} className="min-w-0">
+                <ProjectCard project={project} headingLevel="h3" />
               </li>
-            ) : null}
+            ))}
             {latestNote ? (
               <li className="min-w-0">
                 <article className="group relative flex h-full flex-col rounded-lg border border-border bg-surface p-7 transition-colors duration-300 hover:border-accent sm:p-9">

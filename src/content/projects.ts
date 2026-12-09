@@ -1,7 +1,9 @@
 import type { Project } from "@/types/project";
 
 /**
- * Portfolio projects, in the order they appear on `/projects`.
+ * Portfolio projects. `/projects` shows in-progress work first, then
+ * experiments, then completed projects; within each status, the order here
+ * is kept.
  *
  * To replace a sample: edit the fields, set `sample` to false, delete
  * `outline`, and add `links` only when a real repository or demo exists.
@@ -10,6 +12,9 @@ import type { Project } from "@/types/project";
  * Notes can reference a project by putting its slug in `relatedProjects`.
  * Unknown slugs are ignored.
  */
+/** Projects shown under "From the workshop" on the homepage, in this order. */
+export const featuredProjectSlugs: readonly string[] = ["devops-wrapped", "glass-atlas"];
+
 export const projects: readonly Project[] = [
   {
     slug: "glass-atlas",

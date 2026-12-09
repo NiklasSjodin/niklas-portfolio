@@ -1,4 +1,7 @@
-import { projects as projectContent } from "@/content/projects";
+import {
+  featuredProjectSlugs,
+  projects as projectContent,
+} from "@/content/projects";
 import {
   projectStatuses,
   type Project,
@@ -130,13 +133,35 @@ const allProjects: readonly Project[] = (() => {
   return projectContent.map((project) => readProject(project, seen));
 })();
 
-/** Projects visible in this build: samples are left out of production. */
-const projects: readonly Project[] = allProjects.filter(
-  (project) => showUnfinished || !project.sample,
-);
+/** Display order by status: ongoing work first, finished work last. */
+const STATUS_ORDER: Record<Project["status"], number> = {
+  "in-progress": 0,
+  experiment: 1,
+  completed: 2,
+};
+
+/**
+ * Projects visible in this build, ongoing work first. Samples are left out of
+ * production. The sort is stable, so the content file decides the order
+ * within each status.
+ */
+const projects: readonly Project[] = allProjects
+  .filter((project) => showUnfinished || !project.sample)
+  .toSorted((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]);
 
 export function getAllProjects(): Project[] {
   return [...projects];
+}
+
+/**
+ * The projects listed in `featuredProjectSlugs`, in that order. Unknown or
+ * hidden slugs are skipped.
+ */
+export function getFeaturedProjects(): Project[] {
+  return featuredProjectSlugs.flatMap((slug) => {
+    const project = projects.find((candidate) => candidate.slug === slug);
+    return project && !project.sample ? [project] : [];
+  });
 }
 
 /**
