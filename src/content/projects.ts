@@ -194,6 +194,61 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    slug: "backlog-wrapped",
+    title: "Backlog Wrapped",
+    summary:
+      "A Wrapped-style year in review for the people who run a product backlog: a year of Jira activity turned into a sprint-board story, team awards and shareable cards.",
+    description:
+      "Backlog Wrapped turns a year of Jira activity into a story-style recap for product owners, analysts and their team, with an optional link to the code in Azure DevOps. A .NET tool fetches and computes everything locally, and a framework-free page presents it.",
+    status: "in-progress",
+    sample: false,
+    tags: ["dotnet", "csharp", "javascript", "jira", "azure-devops"],
+    images: [
+      {
+        src: "/projects/backlog-wrapped/story.jpg",
+        alt: "Three Backlog Wrapped story slides: a planning poker guess on a cork board revealing 312 issues written, a whiteboard backlog clock with a peak hour of 09:00, and a personality card reading The Grand Reshuffler on green felt.",
+        width: 2560,
+        height: 1638,
+        caption:
+          "Story slides. These are mock-ups recreated with invented names and numbers: the real tool runs on work data, which stays where it is.",
+      },
+    ],
+    sections: [
+      {
+        heading: "What it does",
+        body: "Wrapped recaps usually celebrate the people who write code. Backlog Wrapped is for the people who write the backlog. A command-line tool fetches a person's year from Jira Cloud: issues written, reprioritisations, sprint moves, comments, transitions and resolutions. It can also follow those stories into Azure DevOps to see the commits, pull requests and developers they turned into.\n\nThe statistics are worked out locally, and a tap-through story opens in the browser. It is styled like a sprint board, with cork, whiteboard, grid paper, kraft and felt backgrounds covered in sticky notes. It starts with a game of planning poker: you guess how many issues you wrote before the real number flips over. Then come the busiest writing month, words written and the use of Given/When/Then, the most-reshuffled issue, a backlog clock, sprints and the “boomerang” issue that kept coming back, ticket archaeology, the things you said no to, and what your stories became in code. It ends by flipping a card to reveal a backlog personality.",
+      },
+      {
+        heading: "Cards for the team chat",
+        body: "A card studio exports any card as a 1080 × 1920 PNG, made for dropping into a chat. The personal cards are a user story ticket, a sprint board, release notes written as a changelog, and a planning poker card with a rarity rating. There are two team cards too, each card comes in several colour themes, and a text summary can be copied instead.",
+        image: {
+          src: "/projects/backlog-wrapped/studio.jpg",
+          alt: "The Backlog Wrapped card studio: card and colour pickers with Export PNG and Copy text summary buttons, next to four personal cards: a user story ticket, a sprint board, release notes and a planning poker card.",
+          width: 2560,
+          height: 1366,
+        },
+      },
+      {
+        heading: "The team story",
+        body: "When several people's data files sit in the same folder, a team story appears. It adds everyone up without counting shared work twice, and shows each person's share, the team clock, a year-long heatmap with the busiest day and longest streak, and the issue that brought the most people together.\n\nThen comes an awards ceremony with main and fun awards. Awards are capped so that no single person takes them all. It closes with a thank-you letter to the team, with a personal P.S. for each member.",
+        image: {
+          src: "/projects/backlog-wrapped/team.jpg",
+          alt: "The Backlog Wrapped team story for a fictional team: team totals on sticky notes with each member's share, an activity heatmap on grid paper, and an awards ceremony on a cork board ending in a thank-you letter.",
+          width: 2560,
+          height: 1390,
+        },
+      },
+      {
+        heading: "How it is built",
+        body: "The fetcher is a .NET 8 console app, published as a dotnet tool, that calls the Jira Cloud and Azure DevOps REST APIs, using Azure.Identity for DevOps sign-in. The web page is built into the tool. It writes one JSON file per person plus a JavaScript bundle, so the page works offline, opened straight from disk.\n\nThe front end is plain HTML, CSS and JavaScript, with no framework and no build step. It uses the system's handwriting fonts and an HTML-to-image library for the PNG export.\n\nEverything runs on the user's own machine, and the data never leaves it unless they share the output folder. An Azure Pipelines build packs the tool and pushes it to an internal NuGet feed, and the docs live in the repository and are published to the team wiki through its API.",
+      },
+      {
+        heading: "Where it stands",
+        body: "Version 1.0.12 is published to the internal feed and documented on the team wiki. One cross-functional team uses it: product owners, a business analyst and a developer, who share the result as a zip and open it locally.\n\nNext up are personal thank-you notes from the team, shown inside each person's story. After feedback from the first users, I'll decide whether to ship a self-contained Windows executable so nobody needs the .NET SDK. A hosted version behind sign-in is an option for later, if other teams pick it up. The code is internal, so there is no public repository.",
+      },
+    ],
+  },
+  {
     slug: "smart-home-automation",
     title: "Smart Home Automation",
     summary:
