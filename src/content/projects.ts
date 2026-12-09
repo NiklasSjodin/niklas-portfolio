@@ -198,7 +198,7 @@ export const projects: readonly Project[] = [
       "A Wrapped-style year in review for the people who run a product backlog: a year of Jira activity turned into a sprint-board story, team awards and shareable cards.",
     description:
       "Backlog Wrapped turns a year of Jira activity into a story-style recap for product owners, analysts and their team, with an optional link to the code in Azure DevOps. A .NET tool fetches and computes everything locally, and a framework-free page presents it.",
-    status: "in-progress",
+    status: "completed",
     sample: false,
     tags: ["dotnet", "csharp", "javascript", "jira", "azure-devops"],
     images: [
