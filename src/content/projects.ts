@@ -130,6 +130,65 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    slug: "devops-wrapped",
+    title: "DevOps Wrapped",
+    summary:
+      "A Spotify Wrapped-style year in review for Azure DevOps: commits, pull requests and pipeline runs turned into an animated story and shareable cards, all on the developer's own machine.",
+    description:
+      "DevOps Wrapped turns a developer's year in Azure DevOps into an animated story of about 13 slides and a studio of shareable cards, with an optional team mode. A C# .NET tool fetches the data locally, and a framework-free web page computes everything in the browser.",
+    status: "completed",
+    sample: false,
+    tags: ["dotnet", "csharp", "javascript", "azure-devops", "privacy"],
+    images: [
+      {
+        src: "/projects/devops-wrapped/story.jpg",
+        alt: "Three DevOps Wrapped story slides: 1,284 commits with a monthly bar chart, a code clock with a peak hour of 14:00, and the developer personality The Steady Shipper.",
+        width: 2560,
+        height: 1640,
+        caption:
+          "Story slides. These are mock-ups recreated with invented names and numbers: the real tool runs on work data, which stays where it is.",
+      },
+    ],
+    sections: [
+      {
+        heading: "What it does",
+        body: "Spotify Wrapped and GitHub Wrapped make a year of activity fun to look back on. DevOps Wrapped does the same for Azure DevOps. A command-line tool signs in with the developer's existing credentials and collects their own commits, pull requests, pipeline runs and work items for the year, across every repository they can access. Then it opens a story in the browser.\n\nThe story runs through about 13 slides: total commits and the best month, the first commit of the year, a code clock with night-owl and early-bird counts, the longest streak (weekends forgiven), the biggest day, the home repository, pull requests and median time to merge, the PR buddy you swapped the most reviews with, and pipelines and work items. Slides without data hide themselves. It ends with a developer personality chosen from the patterns above, such as Night Owl, Rapid Merger or Steady Shipper.",
+      },
+      {
+        heading: "Cards worth sharing",
+        body: "The last step is a studio. You pick a card design and a colour, then save or share it as a 1080 × 1920 image. There are four designs: a Bento grid of tiles with a contribution heatmap, the year printed as a grocery receipt, the year as terminal output, and a trading card with five ratings, an overall score, a rarity tier and a signature move based on the persona.",
+        image: {
+          src: "/projects/devops-wrapped/studio.jpg",
+          alt: "The DevOps Wrapped studio: design and colour pickers with Save image and Share buttons, next to four card designs: Bento, Receipt, Terminal and Trading card.",
+          width: 2560,
+          height: 1266,
+        },
+      },
+      {
+        heading: "Team mode",
+        body: "An optional team mode combines several people into one team story: totals and each person's share, a team heatmap and clock, a “dynamic duo” review pair, a podium and awards. Everyone gets an award, with a fallback title for anyone who didn't top a category, and a switcher opens each member's personal wrap.\n\nA separate, numbers-only build can be hosted behind sign-in, so a team can look at its shared wrap together.",
+        image: {
+          src: "/projects/devops-wrapped/team.jpg",
+          alt: "The DevOps Wrapped team view for a fictional team: team totals with each member's share, a podium for most commits, a list of awards, and the dynamic duo.",
+          width: 2560,
+          height: 1540,
+        },
+      },
+      {
+        heading: "Private by design",
+        body: "Everything is fetched to and stored on the developer's own machine, the page only opens on localhost, nothing is sent to a server, and no credentials are saved. The tool reuses an existing sign-in from the Azure CLI, Visual Studio or a personal access token.\n\nThe hosted team version holds only aggregated numbers. Its build runs the statistics code in a sandbox, keeps the computed numbers, and stops with an error if any commit message, pull request title or email address would end up in the output.",
+      },
+      {
+        heading: "How it is built",
+        body: "The fetcher is a C# command-line tool on .NET 8, shipped as a dotnet tool. It calls the Azure DevOps REST APIs for Git, pull requests, builds, work items and identities, and serves the web page from files embedded in the tool on a localhost-only HTTP listener.\n\nThe front end is plain HTML, CSS and JavaScript with no framework. All statistics, wording and the personality are computed in the browser from the raw data, so the copy can change without fetching again. Fonts are bundled, so the page makes no third-party requests, and cards are exported with an HTML-to-image library.\n\nThe hosted version runs on Azure Static Web Apps with Entra ID sign-in, role-based access by invitation and a strict Content Security Policy. An Azure DevOps pipeline packs the tool and publishes it to a private package feed, so anyone in the organization can install it with one command.",
+      },
+      {
+        heading: "Where it stands",
+        body: "Version 1 is done and in use, now at 1.0.4, with a user guide covering setup, troubleshooting and common questions. The hosted team site is live behind sign-in. Releases since launch have fixed what real use turned up: layout clipping, a people picker that needed to scroll, and install problems on a colleague's machine.\n\nNext year's list includes a year-over-year comparison, top collaborators, a languages slide and a team quiz. Still to check: macOS and Linux, and an install on a completely clean machine. The code is internal, so there is no public repository.",
+      },
+    ],
+  },
+  {
     slug: "smart-home-automation",
     title: "Smart Home Automation",
     summary:
