@@ -133,21 +133,13 @@ const allProjects: readonly Project[] = (() => {
   return projectContent.map((project) => readProject(project, seen));
 })();
 
-/** Display order by status: ongoing work first, finished work last. */
-const STATUS_ORDER: Record<Project["status"], number> = {
-  "in-progress": 0,
-  experiment: 1,
-  completed: 2,
-};
-
 /**
- * Projects visible in this build, ongoing work first. Samples are left out of
- * production. The sort is stable, so the content file decides the order
- * within each status.
+ * Projects visible in this build, in the order of the content file. Samples
+ * are left out of production.
  */
-const projects: readonly Project[] = allProjects
-  .filter((project) => showUnfinished || !project.sample)
-  .toSorted((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]);
+const projects: readonly Project[] = allProjects.filter(
+  (project) => showUnfinished || !project.sample,
+);
 
 export function getAllProjects(): Project[] {
   return [...projects];

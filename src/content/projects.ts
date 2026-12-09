@@ -1,9 +1,7 @@
 import type { Project } from "@/types/project";
 
 /**
- * Portfolio projects. `/projects` shows in-progress work first, then
- * experiments, then completed projects; within each status, the order here
- * is kept.
+ * Portfolio projects, in the order they appear on `/projects`.
  *
  * To replace a sample: edit the fields, set `sample` to false, delete
  * `outline`, and add `links` only when a real repository or demo exists.
@@ -16,6 +14,60 @@ import type { Project } from "@/types/project";
 export const featuredProjectSlugs: readonly string[] = ["devops-wrapped", "glass-atlas"];
 
 export const projects: readonly Project[] = [
+  {
+    slug: "home-inventory",
+    title: "Home Inventory",
+    summary:
+      "A local-first inventory for everything at home, starting with the Christmas decorations: nested categories, tags, grouped items and search, on Next.js, Prisma and PostgreSQL.",
+    description:
+      "A local-first household inventory app. It starts with the Christmas decorations and is designed to grow to cover the whole home, with nested categories, tags, individual and grouped items, photos and storage locations. Next.js and Prisma on top of PostgreSQL, all running on my own computer.",
+    status: "in-progress",
+    sample: false,
+    tags: ["nextjs", "typescript", "prisma", "postgresql", "testing"],
+    images: [
+      {
+        src: "/projects/home-inventory/inventory.jpg",
+        alt: "The Home Inventory list view, in Swedish: search, filters for category, owner, condition, type and tags, and a list of Christmas decorations with their owner, category and tags.",
+        width: 2560,
+        height: 1960,
+        caption: "The inventory list. The app is in Swedish, and all screenshots use demo data, not our real inventory.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Why it exists",
+        body: "Christmas decorations are a good place to start: they come out once a year, and by then it is easy to forget what there is and which box it is in. From there, Home Inventory is designed to grow into a record of what we own, who it belongs to and where it is stored.\n\nIt is local-first. The data stays on my own computer, in PostgreSQL and local files, and only finished backups leave the machine.",
+      },
+      {
+        heading: "Items and categories",
+        body: "Items can be individual things or groups with a quantity, like a box of twelve baubles, and each one has an owner, a condition and an optional category. Categories nest up to five levels deep and can be renamed, moved and archived, with rules that stop cycles and keep anything still in use from being deleted.",
+        image: {
+          src: "/projects/home-inventory/categories.jpg",
+          alt: "The Home Inventory category tree: Jul with Advent, Belysning, Julgran (with Kulor och hängen nested inside) and Textilier, and an empty Påsk category, each with item counts.",
+          width: 2560,
+          height: 1426,
+        },
+      },
+      {
+        heading: "Tags and search",
+        body: "Items carry reusable tags, and the inventory view searches names and descriptions and filters by category, owner, condition, type and tags. Selecting several tags shows only the items that have all of them, and the filters live in the URL. The interface is in Swedish, since it is built for our household.",
+        image: {
+          src: "/projects/home-inventory/search.jpg",
+          alt: "Home Inventory filtered by the tags Ömtålig and Glas, showing the three items that have both.",
+          width: 2560,
+          height: 2224,
+        },
+      },
+      {
+        heading: "How it is built",
+        body: "Next.js 16 with the App Router, React 19, strict TypeScript, Tailwind CSS and shadcn/ui, with forms in React Hook Form and validation in Zod. Prisma 7 talks to PostgreSQL 17 in Docker Compose, and the important rules are enforced twice: in the service layer and again in the database with constraints and triggers.\n\nMore than 500 tests cover it: unit tests in Vitest, integration tests against a separate, guarded test database, and Playwright for the main workflows end to end.",
+      },
+      {
+        heading: "Where it stands",
+        body: "Three of eight milestones are done: the foundation, inventory management, and tags and search. Next come photos, then custom attributes per category, storage locations and containers, a dashboard, and finally backups to OneDrive and an external drive. The code is private while it is in active development.",
+      },
+    ],
+  },
   {
     slug: "glass-atlas",
     title: "Glass Atlas",
@@ -77,60 +129,6 @@ export const projects: readonly Project[] = [
       {
         heading: "Where it stands",
         body: "All seven planned milestones are done, from the foundation to quick-add tastings, tags and preference insights, and Glass Atlas is in everyday use. A few small ideas are parked for later, such as a backup reminder in the app. The code is private for now.",
-      },
-    ],
-  },
-  {
-    slug: "home-inventory",
-    title: "Home Inventory",
-    summary:
-      "A local-first inventory for everything at home, starting with the Christmas decorations: nested categories, tags, grouped items and search, on Next.js, Prisma and PostgreSQL.",
-    description:
-      "A local-first household inventory app. It starts with the Christmas decorations and is designed to grow to cover the whole home, with nested categories, tags, individual and grouped items, photos and storage locations. Next.js and Prisma on top of PostgreSQL, all running on my own computer.",
-    status: "in-progress",
-    sample: false,
-    tags: ["nextjs", "typescript", "prisma", "postgresql", "testing"],
-    images: [
-      {
-        src: "/projects/home-inventory/inventory.jpg",
-        alt: "The Home Inventory list view, in Swedish: search, filters for category, owner, condition, type and tags, and a list of Christmas decorations with their owner, category and tags.",
-        width: 2560,
-        height: 1960,
-        caption: "The inventory list. The app is in Swedish, and all screenshots use demo data, not our real inventory.",
-      },
-    ],
-    sections: [
-      {
-        heading: "Why it exists",
-        body: "Christmas decorations are a good place to start: they come out once a year, and by then it is easy to forget what there is and which box it is in. From there, Home Inventory is designed to grow into a record of what we own, who it belongs to and where it is stored.\n\nIt is local-first. The data stays on my own computer, in PostgreSQL and local files, and only finished backups leave the machine.",
-      },
-      {
-        heading: "Items and categories",
-        body: "Items can be individual things or groups with a quantity, like a box of twelve baubles, and each one has an owner, a condition and an optional category. Categories nest up to five levels deep and can be renamed, moved and archived, with rules that stop cycles and keep anything still in use from being deleted.",
-        image: {
-          src: "/projects/home-inventory/categories.jpg",
-          alt: "The Home Inventory category tree: Jul with Advent, Belysning, Julgran (with Kulor och hängen nested inside) and Textilier, and an empty Påsk category, each with item counts.",
-          width: 2560,
-          height: 1426,
-        },
-      },
-      {
-        heading: "Tags and search",
-        body: "Items carry reusable tags, and the inventory view searches names and descriptions and filters by category, owner, condition, type and tags. Selecting several tags shows only the items that have all of them, and the filters live in the URL. The interface is in Swedish, since it is built for our household.",
-        image: {
-          src: "/projects/home-inventory/search.jpg",
-          alt: "Home Inventory filtered by the tags Ömtålig and Glas, showing the three items that have both.",
-          width: 2560,
-          height: 2224,
-        },
-      },
-      {
-        heading: "How it is built",
-        body: "Next.js 16 with the App Router, React 19, strict TypeScript, Tailwind CSS and shadcn/ui, with forms in React Hook Form and validation in Zod. Prisma 7 talks to PostgreSQL 17 in Docker Compose, and the important rules are enforced twice: in the service layer and again in the database with constraints and triggers.\n\nMore than 500 tests cover it: unit tests in Vitest, integration tests against a separate, guarded test database, and Playwright for the main workflows end to end.",
-      },
-      {
-        heading: "Where it stands",
-        body: "Three of eight milestones are done: the foundation, inventory management, and tags and search. Next come photos, then custom attributes per category, storage locations and containers, a dashboard, and finally backups to OneDrive and an external drive. The code is private while it is in active development.",
       },
     ],
   },
