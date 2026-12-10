@@ -37,7 +37,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/components` — reusable UI (`Container`, `Button`, `Section`, navigation, note and project components)
 - `src/content/notes` — Notes, one `.mdx` file per note
 - `src/content/projects.ts` — project entries
-- `src/content/now.ts` — the "Currently" list (homepage and `/now`)
+- `src/content/now.ts` — the Now list (homepage tile and `/now`)
 - `src/types/project.ts` — the `Project` model
 - `src/lib` — shared constants (navigation, site), the notes/projects loaders, and the share-image renderer
 - `src/app/opengraph-image.tsx`, `src/app/*/[slug]/opengraph-image.tsx` — link preview images
@@ -109,13 +109,14 @@ A project page can have a write-up and screenshots:
 
 Screenshots on project pages open at full size when clicked.
 
-`featuredProjectSlugs` at the top of the file picks the projects shown under
-"From the workshop" on the homepage, in that order.
+The homepage shows every project as a tile in the same order as the file: the
+first gets a wide tile, the second a tall one, and the rest wide ones.
 
 ## Now page
 
 Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. The
-homepage shows the first item and the date; `/now` shows the whole list.
+homepage shows the first item in the "Now building" tile, with a milestone bar
+when the item has `progress`; `/now` shows the whole list.
 
 ## Contact email
 

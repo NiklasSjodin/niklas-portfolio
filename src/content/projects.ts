@@ -11,8 +11,6 @@ import type { Project } from "@/types/project";
  * Unknown slugs are ignored.
  */
 /** Projects shown under "From the workshop" on the homepage, in this order. */
-export const featuredProjectSlugs: readonly string[] = ["devops-wrapped", "glass-atlas"];
-
 export const projects: readonly Project[] = [
   {
     slug: "home-inventory",

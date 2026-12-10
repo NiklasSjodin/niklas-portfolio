@@ -1,7 +1,4 @@
-import {
-  featuredProjectSlugs,
-  projects as projectContent,
-} from "@/content/projects";
+import { projects as projectContent } from "@/content/projects";
 import {
   projectContexts,
   projectStatuses,
@@ -156,17 +153,6 @@ const projects: readonly Project[] = allProjects.filter(
 
 export function getAllProjects(): Project[] {
   return [...projects];
-}
-
-/**
- * The projects listed in `featuredProjectSlugs`, in that order. Unknown or
- * hidden slugs are skipped.
- */
-export function getFeaturedProjects(): Project[] {
-  return featuredProjectSlugs.flatMap((slug) => {
-    const project = projects.find((candidate) => candidate.slug === slug);
-    return project && !project.sample ? [project] : [];
-  });
 }
 
 /**

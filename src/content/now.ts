@@ -12,6 +12,13 @@ export type NowItem = {
   detail?: string;
   /** Optional internal link, e.g. "/projects/glass-atlas". */
   href?: string;
+  /** Optional milestone progress, shown as a bar on the homepage. */
+  progress?: {
+    done: number;
+    total: number;
+    /** What the current milestone is about, e.g. "storage locations". */
+    current: string;
+  };
 };
 
 export const nowUpdated = "2026-12-10";
@@ -24,6 +31,7 @@ export const nowItems: NowItem[] = [
     detail:
       "Five of eight milestones are done, most recently photos and custom attributes. Now on milestone 6: storage locations and containers, so every item has a place and every box a list of what is inside. A dashboard and backups come after that.",
     href: "/projects/home-inventory",
+    progress: { done: 5, total: 8, current: "storage locations" },
   },
   {
     label: "Finished",

@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { ProjectCard } from "@/components/ProjectCard";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ProjectContextBadge,
+  ProjectSampleBadge,
+  ProjectStatusLabel,
+} from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
 import { getAllProjects } from "@/lib/projects";
 
@@ -39,15 +45,51 @@ export default function ProjectsPage() {
       </header>
 
       {projects.length > 0 ? (
-        <ul
-          className={`mt-14 grid gap-6 sm:mt-20 ${projects.length > 1 ? "sm:grid-cols-2" : "max-w-2xl"}`}
-        >
-          {projects.map((project) => (
-            <li key={project.slug} className="min-w-0">
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        <ol className="mt-14 border-b border-border sm:mt-20">
+          {projects.map((project, index) => {
+            const cover = project.cover ?? project.images?.[0];
+
+            return (
+              <li
+                key={project.slug}
+                className="group relative grid gap-5 border-t border-border py-8 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6 md:grid-cols-[3rem_minmax(0,1fr)_15rem] md:items-center md:py-10"
+              >
+                <span className="font-mono text-sm text-text-muted sm:pt-1 md:self-start">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <ProjectStatusLabel status={project.status} />
+                    <ProjectContextBadge context={project.context} />
+                    {project.sample ? <ProjectSampleBadge /> : null}
+                  </div>
+                  <h2 className="mt-3 font-display text-4xl leading-none tracking-tight text-text transition-colors duration-300 group-hover:text-champagne sm:text-5xl lg:text-6xl">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
+                    >
+                      {project.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-4 max-w-xl leading-relaxed text-text-muted">
+                    {project.summary}
+                  </p>
+                </div>
+                {cover ? (
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border sm:col-start-2 md:col-start-auto">
+                    <Image
+                      src={cover.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 15rem, 100vw"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
       ) : (
         <p className="mt-14 text-text-muted">
           No projects listed yet. Check back soon.
