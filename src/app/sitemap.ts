@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getLabEntries } from "@/lib/lab";
 import { getNavItems } from "@/lib/navigation";
 import { getAllNotes } from "@/lib/notes";
 import { getAllProjects } from "@/lib/projects";
@@ -6,7 +7,10 @@ import { siteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allNotes = await getAllNotes();
-  const pages = getNavItems({ hasNotes: allNotes.length > 0 }).map((item) => ({
+  const pages = getNavItems({
+    hasNotes: allNotes.length > 0,
+    hasLab: getLabEntries().length > 0,
+  }).map((item) => ({
     url: item.href === "/" ? siteUrl : `${siteUrl}${item.href}`,
   }));
 

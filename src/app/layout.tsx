@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { getLabEntries } from "@/lib/lab";
 import { getNavItems } from "@/lib/navigation";
 import { getAllNotes } from "@/lib/notes";
 import { siteContact, siteDescription, siteName, siteUrl } from "@/lib/site";
@@ -59,7 +60,10 @@ const personJsonLd = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const notes = await getAllNotes();
-  const navItems = getNavItems({ hasNotes: notes.length > 0 });
+  const navItems = getNavItems({
+    hasNotes: notes.length > 0,
+    hasLab: getLabEntries().length > 0,
+  });
 
   return (
     <html

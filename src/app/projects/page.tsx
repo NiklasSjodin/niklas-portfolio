@@ -8,8 +8,6 @@ import {
   ProjectStatusLabel,
 } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
-import { ArrowUpRight } from "lucide-react";
-import { getLabEntries, type LabEntry } from "@/lib/lab";
 import { getAllProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -22,7 +20,6 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   const projects = getAllProjects();
   const hasSamples = projects.some((project) => project.sample);
-  const labEntries = getLabEntries();
 
   return (
     <Section ariaLabelledBy="projects-heading">
@@ -100,62 +97,6 @@ export default function ProjectsPage() {
           No projects listed yet. Check back soon.
         </p>
       )}
-
-      {labEntries.length > 0 ? (
-        <section id="lab" aria-labelledby="lab-heading" className="mt-20 scroll-mt-24 sm:mt-28">
-          <header className="max-w-2xl">
-            <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
-              Smaller experiments
-            </p>
-            <h2
-              id="lab-heading"
-              className="font-display text-3xl tracking-tight text-text sm:text-4xl"
-            >
-              Lab
-            </h2>
-            <p className="mt-4 leading-relaxed text-text-muted">
-              Smaller experiments and things that don&apos;t need a full case
-              study.
-            </p>
-          </header>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-            {labEntries.map((entry) => (
-              <LabCard key={entry.title} entry={entry} />
-            ))}
-          </ul>
-        </section>
-      ) : null}
     </Section>
-  );
-}
-
-function LabCard({ entry }: { entry: LabEntry }) {
-  const external = entry.href !== undefined && /^https?:/.test(entry.href);
-
-  return (
-    <li className="group relative flex flex-col rounded-2xl border border-border bg-surface/40 p-6 transition-colors hover:border-accent/50">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
-          {entry.demonstrates}
-        </p>
-        {entry.draft ? <ProjectSampleBadge label="Draft" /> : null}
-      </div>
-      <h3 className="mt-3 font-display text-2xl leading-tight tracking-tight text-text">
-        {entry.href ? (
-          <Link
-            href={entry.href}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="inline-flex items-center gap-1.5 outline-none after:absolute after:inset-0 group-hover:text-champagne focus-visible:after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:outline-ring"
-          >
-            {entry.title}
-            <ArrowUpRight aria-hidden size={18} />
-          </Link>
-        ) : (
-          entry.title
-        )}
-      </h3>
-      <p className="mt-3 leading-relaxed text-text-muted">{entry.summary}</p>
-      {entry.stack ? <ProjectStack stack={entry.stack} className="mt-auto pt-5" /> : null}
-    </li>
   );
 }

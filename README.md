@@ -37,7 +37,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/components` — reusable UI (`Container`, `Button`, `Section`, navigation, note and project components)
 - `src/content/notes` — Notes, one `.mdx` file per note
 - `src/content/projects.ts` — project entries
-- `src/content/lab.ts` — Lab entries, the smaller experiments under the projects on `/projects`
+- `src/content/lab.ts` — Lab entries, the smaller experiments on `/lab`
 - `src/content/now.ts` — the Now list (homepage tile and `/now`)
 - `src/content/skills.ts` — the skill groups on the homepage (the first group also appears in the intro strip)
 - `src/types/project.ts` — the `Project` model
@@ -50,8 +50,8 @@ Open [http://localhost:3000](http://localhost:3000).
 Starter-draft notes and sample projects show up while running `npm run dev`
 and are left out of production builds, so the live site only shows finished
 work. Their URLs return 404 in production. To preview a production build with
-them, run `SHOW_DRAFTS=true npm run build`. The Notes link disappears from the
-menu until at least one note is published.
+them, run `SHOW_DRAFTS=true npm run build`. The Notes and Lab links disappear from
+the menu until each has at least one published entry.
 
 No database, CMS, authentication, or backend API is included.
 
@@ -125,10 +125,11 @@ alternates sides from one project to the next. On the homepage and on
 
 `src/content/lab.ts` holds smaller experiments that don't need a full case
 study: `{ title, demonstrates, summary, stack?, href?, draft }`. They are shown
-as small cards in a Lab section under the projects on `/projects` (`/projects#lab`).
+as small cards on `/lab`, which sits after Projects in the menu.
 Entries with `draft: true` follow the same rule as other drafts: visible while
-developing or with `SHOW_DRAFTS=true`, left out of production. The section is
-hidden when there is nothing to show.
+developing or with `SHOW_DRAFTS=true`, left out of production. Like Notes, the
+Lab link disappears from the menu and the sitemap until at least one entry is
+published.
 
 ## Now page
 
