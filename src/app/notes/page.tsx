@@ -3,12 +3,18 @@ import { NoteIndex } from "@/components/NoteIndex";
 import { Section } from "@/components/Section";
 import { getAllNotes } from "@/lib/notes";
 
-export const metadata: Metadata = {
-  title: "Notes",
-  description:
-    "A personal technical notebook: engineering, AI-assisted development, smart home automation and the occasional reflection.",
-  alternates: { canonical: "/notes" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const notes = await getAllNotes();
+
+  return {
+    title: "Notes",
+    description:
+      "A personal technical notebook: engineering, AI-assisted development, smart home automation and the occasional reflection.",
+    alternates: { canonical: "/notes" },
+    // An empty notebook is a thin page; keep it out of search until a note is published.
+    robots: notes.length === 0 ? { index: false, follow: true } : undefined,
+  };
+}
 
 export default async function NotesPage() {
   const notes = await getAllNotes();

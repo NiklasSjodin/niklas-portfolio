@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "About Niklas Sjödin — backend engineer focused on .NET integrations, Azure Functions and dependable data flows.",
+  alternates: { canonical: "/about" },
 };
 
 type Interest = {
@@ -32,8 +33,8 @@ const interests: Interest[] = [
     title: "Technology beyond work",
     body: (
       <>
-        Smart home automation is what I experiment with most outside my day
-        job. I enjoy finding clever ways to connect everyday devices with Home
+        Smart home automation is what I experiment with most outside work.
+        I enjoy finding clever ways to connect everyday devices with Home
         Assistant. I also build apps for home, like{" "}
         <Link href="/projects/home-inventory" className="text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne">
           Home Inventory
