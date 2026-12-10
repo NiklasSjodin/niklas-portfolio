@@ -60,11 +60,11 @@ export const projects: readonly Project[] = [
       },
       {
         heading: "How it is built",
-        body: "Next.js 16 with the App Router, React 19, strict TypeScript, Tailwind CSS and shadcn/ui, with forms in React Hook Form and validation in Zod. Prisma 7 talks to PostgreSQL 17 in Docker Compose, and the important rules are enforced twice: in the service layer and again in the database with constraints and triggers.\n\nMore than 500 tests cover it: unit tests in Vitest, integration tests against a separate, guarded test database, and Playwright for the main workflows end to end.",
+        body: "Next.js 16 with the App Router, React 19, strict TypeScript, Tailwind CSS and shadcn/ui, with forms in React Hook Form and validation in Zod. Prisma 7 talks to PostgreSQL 17 in Docker Compose, and the important rules are enforced twice: in the service layer and again in the database with constraints and triggers.\n\nAround a thousand tests cover it: unit tests in Vitest, integration tests against a separate, guarded test database, and Playwright for the main workflows end to end.",
       },
       {
         heading: "Where it stands",
-        body: "Three of eight milestones are done: the foundation, inventory management, and tags and search. Next come photos, then custom attributes per category, storage locations and containers, a dashboard, and finally backups to OneDrive and an external drive. The code is private while it is in active development.",
+        body: "Five of eight milestones are done: the foundation, inventory management, tags and search, photos, and custom attributes per category. Work is now on milestone 6, storage locations and containers: nested rooms, shelves and boxes, moving items between them, and answering “what's in this box?”. After that come a dashboard, and finally backups to OneDrive and an external drive. The code is private while it is in active development.",
       },
     ],
   },

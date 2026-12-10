@@ -30,7 +30,7 @@ export type Tasting = {
   note?: string;
 };
 
-export const nowUpdated = "2026-11-23";
+export const nowUpdated = "2026-12-10";
 
 export const nowItems: NowItem[] = [
   {
@@ -38,7 +38,7 @@ export const nowItems: NowItem[] = [
     summary:
       "Home Inventory, a local-first app for keeping track of everything we own at home, starting with the Christmas decorations.",
     detail:
-      "Three of eight milestones are done: owners, nested categories, items and groups, then tags and search. Photos are next, followed by custom attributes, storage locations, a dashboard and backups.",
+      "Five of eight milestones are done, most recently photos and custom attributes. Now on milestone 6: storage locations and containers, so every item has a place and every box a list of what is inside. A dashboard and backups come after that.",
     href: "/projects/home-inventory",
   },
   {
