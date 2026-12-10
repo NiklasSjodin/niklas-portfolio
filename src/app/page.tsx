@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { ProjectContextBadge, ProjectStatusLabel } from "@/components/ProjectCard";
@@ -13,7 +13,6 @@ import { siteAvailability, siteContact } from "@/lib/site";
 const focus = nowItems[0];
 
 const kicker = "font-mono text-xs tracking-[0.2em] text-accent uppercase";
-const factTerm = "font-mono text-[0.6875rem] tracking-[0.16em] text-accent uppercase sm:pt-0.5";
 const textLink =
   "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne";
 
@@ -58,23 +57,6 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
           {project.title}
         </h3>
         <p className="mt-4 leading-relaxed text-text-muted sm:text-lg">{project.summary}</p>
-
-        {project.role || project.outcome ? (
-          <dl className="mt-6 grid gap-x-5 gap-y-3 text-sm sm:grid-cols-[6rem_1fr]">
-            {project.role ? (
-              <>
-                <dt className={factTerm}>My role</dt>
-                <dd className="text-text">{project.role}</dd>
-              </>
-            ) : null}
-            {project.outcome ? (
-              <>
-                <dt className={factTerm}>Outcome</dt>
-                <dd className="text-text-muted">{project.outcome}</dd>
-              </>
-            ) : null}
-          </dl>
-        ) : null}
 
         <p className="mt-7">
           <Link
@@ -129,9 +111,9 @@ export default async function HomePage() {
                 needs to.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Button href="#work" variant="champagne">
-                  See my work
-                  <ArrowDown aria-hidden size={16} />
+                <Button href="/about" variant="champagne">
+                  About me
+                  <ArrowRight aria-hidden size={16} />
                 </Button>
                 <Button href={siteContact.linkedin} variant="secondary" external>
                   LinkedIn profile
@@ -241,10 +223,10 @@ export default async function HomePage() {
       ) : null}
 
       {/* About and contact */}
-      <section aria-label="About and contact" className="border-t border-border py-16 sm:py-24">
-        <Container className="grid gap-14 md:grid-cols-2 md:gap-16">
-          <div>
-            <p className={kicker}>About</p>
+      <section aria-label="How I work and contact" className="border-t border-border py-16 sm:py-24">
+        <Container className="grid gap-4 md:grid-cols-2 md:gap-6">
+          <div className="flex flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
+            <p className={kicker}>How I work</p>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
               Integrations that fail loudly and are{" "}
               <span className="text-champagne">boring to operate.</span>
@@ -270,14 +252,14 @@ export default async function HomePage() {
                 </ul>
               </div>
             ))}
-            <p className="mt-8">
+            <p className="mt-auto pt-8">
               <Link href="/about" className={textLink}>
                 More about me
               </Link>
             </p>
           </div>
 
-          <div>
+          <div className="flex flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
             <p className={kicker}>Contact</p>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
               Have something in mind?
@@ -285,7 +267,7 @@ export default async function HomePage() {
             <p className="mt-5 max-w-md text-lg leading-relaxed text-text-muted">
               Questions, ideas or just saying hello: the inbox is open.
             </p>
-            <ul className="mt-8 flex flex-col gap-3 text-lg">
+            <ul className="mt-auto flex flex-col gap-3 pt-8 text-lg">
               {siteContact.email ? (
                 <li>
                   <a href={`mailto:${siteContact.email}`} className={`inline-flex items-center gap-3 ${textLink}`}>
