@@ -37,6 +37,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/components` — reusable UI (`Container`, `Button`, `Section`, navigation, note and project components)
 - `src/content/notes` — Notes, one `.mdx` file per note
 - `src/content/projects.ts` — project entries
+- `src/content/lab.ts` — Lab entries, the smaller experiments under the projects on `/projects`
 - `src/content/now.ts` — the Now list (homepage tile and `/now`)
 - `src/content/skills.ts` — the skill groups on the homepage (the first group also appears in the intro strip)
 - `src/types/project.ts` — the `Project` model
@@ -90,7 +91,10 @@ Projects live in `src/content/projects.ts`, in display order. The `slug` is
 the URL (`developer-assistant` is `/projects/developer-assistant`). Every
 project has a `context` (`"work"` or `"personal"`, shown as a badge on cards)
 and a `year`; both appear in the facts box at the top of the project page,
-with the status and tags. Set `sample` to `false` once an entry describes real
+with the status and the `stack`. `stack` lists the main technologies by
+display name (`["Next.js", "PostgreSQL"]`) and is shown as chips on the
+homepage, the projects index and the project page; `tags` are topic slugs used
+to relate notes and projects. Set `sample` to `false` once an entry describes real
 work. Add `links.github` or
 `links.demo` only when that URL exists; leave them out otherwise. Invalid
 entries fail the build and name the slug.
@@ -113,8 +117,18 @@ A project page can have a write-up and screenshots:
 Screenshots on project pages open at full size when clicked.
 
 The homepage shows every project under "Selected work", in the same order as
-the file, as a large image beside its summary, `role` and `outcome`. The image
-alternates sides from one project to the next.
+the file, as a large image beside its summary and stack chips. The image
+alternates sides from one project to the next. On the homepage and on
+`/projects`, the whole row, image included, links to the project.
+
+## Lab
+
+`src/content/lab.ts` holds smaller experiments that don't need a full case
+study: `{ title, demonstrates, summary, stack?, href?, draft }`. They are shown
+as small cards in a Lab section under the projects on `/projects` (`/projects#lab`).
+Entries with `draft: true` follow the same rule as other drafts: visible while
+developing or with `SHOW_DRAFTS=true`, left out of production. The section is
+hidden when there is nothing to show.
 
 ## Now page
 

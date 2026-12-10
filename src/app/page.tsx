@@ -4,7 +4,11 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
-import { ProjectContextBadge, ProjectStatusLabel } from "@/components/ProjectCard";
+import {
+  ProjectContextBadge,
+  ProjectStack,
+  ProjectStatusLabel,
+} from "@/components/ProjectCard";
 import { nowItems } from "@/content/now";
 import { skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
@@ -67,6 +71,7 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
           {project.title}
         </h3>
         <p className="mt-4 leading-relaxed text-text-muted sm:text-lg">{project.summary}</p>
+        <ProjectStack stack={project.stack} className="mt-5" />
 
         <p className="mt-7">
           <Link
@@ -114,11 +119,11 @@ export default async function HomePage() {
                 <span className="text-champagne">I build things that work.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-muted">
-                Most of my days involve building backend services, APIs, and
+                Most of my days involve building backend services, APIs and
                 integrations with <span className="text-text">C# and .NET</span>.
-                Outside work I tinker with Home Assistant, do my best to get a
-                little stronger, and rate ice cream far more seriously than anyone
-                needs to.
+                Outside work, I build personal tools, experiment with automation
+                and occasionally take ice cream ratings more seriously than
+                necessary.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button href="/about" variant="champagne">

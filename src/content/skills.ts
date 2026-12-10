@@ -9,10 +9,11 @@ export const skillGroups = [
       "Azure Functions",
       "Azure DevOps (CI/CD)",
       "Docker",
+      "Automated testing",
     ],
   },
   {
     label: "Also use",
-    skills: ["SQL / PostgreSQL", "Next.js & TypeScript", "Automated testing"],
+    skills: ["SQL / PostgreSQL", "Next.js & TypeScript"],
   },
 ] as const;

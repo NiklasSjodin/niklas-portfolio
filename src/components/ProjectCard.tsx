@@ -22,28 +22,32 @@ export function ProjectContextBadge({ context }: { context: ProjectContext }) {
   );
 }
 
-export function ProjectSampleBadge() {
+export function ProjectSampleBadge({ label = "Sample" }: { label?: string }) {
   return (
     <span className="rounded-full border border-champagne/50 px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.15em] text-champagne uppercase">
-      Sample
+      {label}
     </span>
   );
 }
 
-export function ProjectTags({ tags }: { tags: readonly string[] }) {
-  if (tags.length === 0) return null;
+/** The main technologies of a project, as small chips. */
+export function ProjectStack({
+  stack,
+  className = "",
+}: {
+  stack: readonly string[];
+  className?: string;
+}) {
+  if (stack.length === 0) return null;
 
   return (
-    <ul
-      aria-label="Tags"
-      className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-text-muted"
-    >
-      {tags.map((tag) => (
-        <li key={tag}>
-          <span aria-hidden className="text-accent/70">
-            #
-          </span>
-          {tag}
+    <ul aria-label="Technologies" className={`flex flex-wrap gap-2 ${className}`}>
+      {stack.map((item) => (
+        <li
+          key={item}
+          className="rounded-md border border-border bg-surface/60 px-2.5 py-1 text-xs text-text-muted"
+        >
+          {item}
         </li>
       ))}
     </ul>

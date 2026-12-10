@@ -92,6 +92,13 @@ function readProject(project: Project, seen: Set<string>): Project {
     return invalid(slug, `"tags" must be a list of non-empty strings.`);
   }
   if (
+    !Array.isArray(project.stack) ||
+    project.stack.length === 0 ||
+    project.stack.some((item) => typeof item !== "string" || item.trim() === "")
+  ) {
+    return invalid(slug, `"stack" must be a non-empty list of non-empty strings.`);
+  }
+  if (
     project.outline !== undefined &&
     (!Array.isArray(project.outline) ||
       project.outline.some((item) => typeof item !== "string" || item.trim() === ""))
@@ -132,6 +139,7 @@ function readProject(project: Project, seen: Set<string>): Project {
     ...(project.outcome ? { outcome: requireText(slug, project.outcome, "outcome") } : {}),
     sample: project.sample,
     tags: project.tags.map((tag) => tag.trim()),
+    stack: project.stack.map((item) => item.trim()),
     ...(project.sections ? { sections: project.sections } : {}),
     ...(project.images ? { images: project.images } : {}),
     ...(project.cover ? { cover: project.cover } : {}),

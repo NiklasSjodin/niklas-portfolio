@@ -60,7 +60,10 @@ export type Project = {
   role?: string;
   /** Optional: the result, e.g. who uses it. Keep it factual. */
   outcome?: string;
+  /** Topic tags, used to relate notes and projects. */
   tags: string[];
+  /** Main technologies, by display name, e.g. ["Next.js", "PostgreSQL"]. Shown as chips. */
+  stack: string[];
   /** Optional write-up shown on the project page, in order. */
   sections?: ProjectSection[];
   /**

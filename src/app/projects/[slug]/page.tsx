@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import {
   ProjectSampleBadge,
   ProjectStatusLabel,
-  ProjectTags,
+  ProjectStack,
 } from "@/components/ProjectCard";
 import { ProjectFigure } from "@/components/ProjectFigure";
 import { ProjectLinks } from "@/components/ProjectLinks";
@@ -195,14 +195,12 @@ function ProjectFacts({ project }: { project: Project }) {
         <dt className={term}>Status</dt>
         <dd className={value}>{projectStatusLabels[project.status]}</dd>
       </div>
-      {project.tags.length > 0 ? (
-        <div className="col-span-2 sm:col-span-1">
-          <dt className={term}>Stack</dt>
-          <dd className="mt-2.5">
-            <ProjectTags tags={project.tags} />
-          </dd>
-        </div>
-      ) : null}
+      <div className="col-span-2 sm:col-span-1">
+        <dt className={term}>Stack</dt>
+        <dd className="mt-2.5">
+          <ProjectStack stack={project.stack} />
+        </dd>
+      </div>
       {project.role ? (
         <div className="col-span-2 sm:col-span-4">
           <dt className={term}>My role</dt>

@@ -16,7 +16,7 @@ export const projects: readonly Project[] = [
     slug: "home-inventory",
     title: "Home Inventory",
     summary:
-      "A local-first inventory for everything at home, starting with the Christmas decorations: nested categories, tags, grouped items and search, on Next.js, Prisma and PostgreSQL.",
+      "A local-first home inventory system for organizing, tracking and finding household belongings. Supports nested categories, custom tags, grouped items, image management and powerful search.",
     description:
       "A local-first household inventory app. It starts with the Christmas decorations and is designed to grow to cover the whole home, with nested categories, tags, individual and grouped items, photos and storage locations. Next.js and Prisma on top of PostgreSQL, all running on my own computer.",
     status: "in-progress",
@@ -24,6 +24,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     sample: false,
     tags: ["nextjs", "typescript", "prisma", "postgresql", "testing"],
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
     cover: {
       src: "/projects/home-inventory/cover.jpg",
       alt: "A Home Inventory item with custom attributes for material, purchase date, diameter and finish, above three photos of red baubles.",
@@ -99,7 +100,7 @@ export const projects: readonly Project[] = [
     slug: "glass-atlas",
     title: "Glass Atlas",
     summary:
-      "My ice cream catalog and tasting journal: weighted ratings, rankings, price history and preference insights, running on a .NET 10 API and PostgreSQL at home.",
+      "A personal ice cream catalog and tasting journal with weighted ratings, rankings, price history and preference insights.",
     description:
       "A private, single-user app for cataloguing ice cream and keeping a tasting journal. Every scoop gets a weighted score, and the dashboard turns the journal into rankings, price history and preference insights. Next.js on the front, ASP.NET Core on .NET 10 behind it, PostgreSQL underneath.",
     status: "completed",
@@ -107,6 +108,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     sample: false,
     tags: ["nextjs", "dotnet", "postgresql", "full-stack", "testing"],
+    stack: ["Next.js", "ASP.NET Core", ".NET 10", "PostgreSQL"],
     cover: {
       src: "/projects/glass-atlas/cover.jpg",
       alt: "The Glass Atlas catalog: ice cream cards for Coconut Lime Bar, Raspberry Ripple, Hazelnut Praline, Blueberry Cone, Oat Vanilla and Mint Chip.",
@@ -171,7 +173,7 @@ export const projects: readonly Project[] = [
     slug: "devops-wrapped",
     title: "DevOps Wrapped",
     summary:
-      "A Spotify Wrapped-style year in review for Azure DevOps: commits, pull requests and pipeline runs turned into an animated story and shareable cards, all on the developer's own machine.",
+      "A Spotify Wrapped-style year in review for Azure DevOps that turns commits, pull requests and pipeline runs into an animated story and shareable cards.",
     description:
       "DevOps Wrapped turns a developer's year in Azure DevOps into an animated story of about 13 slides and a studio of shareable cards, with an optional team mode. A C# .NET tool fetches the data locally, and a framework-free web page computes everything in the browser.",
     status: "completed",
@@ -182,6 +184,7 @@ export const projects: readonly Project[] = [
       "In use. Anyone in the organization can install it with one command from the internal package feed, and the hosted team site is live behind sign-in.",
     sample: false,
     tags: ["dotnet", "csharp", "javascript", "azure-devops", "privacy"],
+    stack: ["C#", ".NET", "JavaScript", "Azure DevOps"],
     images: [
       {
         src: "/projects/devops-wrapped/story.jpg",
@@ -235,7 +238,7 @@ export const projects: readonly Project[] = [
     slug: "backlog-wrapped",
     title: "Backlog Wrapped",
     summary:
-      "A Wrapped-style year in review for the people who run a product backlog: a year of Jira activity turned into a sprint-board story, team awards and shareable cards.",
+      "A Wrapped-style year in review for product owners and their team that turns a year of Jira activity into a sprint-board story, team awards and shareable cards.",
     description:
       "Backlog Wrapped turns a year of Jira activity into a story-style recap for product owners, analysts and their team, with an optional link to the code in Azure DevOps. A .NET tool fetches and computes everything locally, and a framework-free page presents it.",
     status: "completed",
@@ -246,6 +249,7 @@ export const projects: readonly Project[] = [
       "Used by a cross-functional team of product owners, a business analyst and a developer. Version 1.0.12 is on the internal feed.",
     sample: false,
     tags: ["dotnet", "csharp", "javascript", "jira", "azure-devops"],
+    stack: ["C#", ".NET", "JavaScript", "Jira"],
     images: [
       {
         src: "/projects/backlog-wrapped/story.jpg",
