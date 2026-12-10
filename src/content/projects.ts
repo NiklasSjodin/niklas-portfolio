@@ -109,6 +109,12 @@ export const projects: readonly Project[] = [
     year: 2026,
     sample: false,
     tags: ["nextjs", "dotnet", "postgresql", "full-stack", "testing"],
+    cover: {
+      src: "/projects/glass-atlas/cover.jpg",
+      alt: "The Glass Atlas catalog: ice cream cards for Coconut Lime Bar, Raspberry Ripple, Hazelnut Praline, Blueberry Cone, Oat Vanilla and Mint Chip.",
+      width: 2253,
+      height: 1408,
+    },
     images: [
       {
           src: "/projects/glass-atlas/dashboard.jpg",
