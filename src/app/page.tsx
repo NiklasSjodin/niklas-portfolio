@@ -122,8 +122,9 @@ export default async function HomePage() {
                 <span className="text-champagne">I build things that work.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-muted">
-                My day job is backend systems in{" "}
-                <span className="text-text">C# and .NET</span>. In my spare
+                Backend systems in{" "}
+                <span className="text-text">C# and .NET</span> are what I do for a
+                living. In my spare
                 time I tinker with Home Assistant, do my best to get a little
                 stronger, and rate ice cream far more seriously than anyone needs
                 to.
