@@ -45,7 +45,7 @@ export default function LabPage() {
       {entries.length > 0 ? (
         <ul className="mt-14 grid gap-4 sm:mt-20 sm:grid-cols-2">
           {entries.map((entry) => (
-            <LabCard key={entry.title} entry={entry} />
+            <LabCard key={entry.slug} entry={entry} />
           ))}
         </ul>
       ) : (

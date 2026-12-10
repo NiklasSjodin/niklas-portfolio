@@ -1,55 +1,217 @@
 /**
  * Lab: smaller experiments that don't need a full case study.
  *
- * Entries with `draft: true` are outlines: they show while developing locally
- * (or with SHOW_DRAFTS=true) and are left out of the live site. Replace the
- * summary with what you actually built, then set `draft` to false.
+ * An entry with `sections` gets its own page at `/lab/<slug>`, and its card on
+ * `/lab` links there. Entries with `draft: true` are outlines: they show while
+ * developing locally (or with SHOW_DRAFTS=true) and are left out of the live
+ * site. Replace the summary with what you actually built, then set `draft` to
+ * false.
  */
+
+export const labStatuses = ["experiment", "in-progress", "in-use"] as const;
+
+export type LabStatus = (typeof labStatuses)[number];
+
+export const labStatusLabels: Record<LabStatus, string> = {
+  experiment: "Experiment",
+  "in-progress": "In progress",
+  "in-use": "In use",
+};
+
+/** A bullet list inside a section. `label` is shown in bold before the text. */
+export type LabList = {
+  items: { label?: string; text: string }[];
+};
+
+/** A titled block on the entry page: paragraphs (strings) and lists, in order. */
+export type LabSection = {
+  heading: string;
+  content: (string | LabList)[];
+};
+
 export type LabEntry = {
+  /** URL slug. Lowercase kebab-case. Served at `/lab/[slug]` when there are sections. */
+  slug: string;
   title: string;
-  /** What the experiment shows, in a few words, e.g. "Automation and integrations". */
-  demonstrates: string;
-  /** One or two sentences about what it is and what it does. */
+  /** Short topics shown under the title, e.g. ["Home automation", "YAML"]. */
+  topics: string[];
+  /** One or two sentences: what it is and what it does. */
   summary: string;
-  /** Optional technologies, by display name. */
-  stack?: string[];
-  /** Optional link: a repository, a note or a project page. */
-  href?: string;
+  status: LabStatus;
+  /** Optional write-up. With sections, the entry gets its own page. */
+  sections?: LabSection[];
   draft: boolean;
 };
 
 export const labEntries: readonly LabEntry[] = [
   {
-    title: "Home Assistant",
-    demonstrates: "Automation and integrations",
+    slug: "smarter-lighting",
+    title: "Smarter lighting with Home Assistant",
+    topics: ["Home automation", "Home Assistant", "YAML", "Smart device integrations"],
     summary:
-      "Draft: which devices and services are connected, and one automation you are happy with.",
-    stack: ["Home Assistant"],
-    draft: true,
+      "Automating household lighting based on environmental conditions and predefined rules. The goal is to create a more intelligent lighting setup that adapts to changing conditions without requiring manual interaction.",
+    status: "in-use",
+    draft: false,
+    sections: [
+      {
+        heading: "The idea",
+        content: [
+          "I wanted to make everyday lighting more context-aware. Rather than relying on fixed schedules or manual controls, I wanted the system to consider environmental conditions and other relevant inputs before activating selected lights.",
+        ],
+      },
+      {
+        heading: "The implementation",
+        content: [
+          "Using Home Assistant automations, I combined multiple conditions to control when lighting should activate.",
+          "The setup considers:",
+          {
+            items: [
+              { label: "Environmental conditions", text: "Whether it's dark outside." },
+              {
+                label: "Time of day",
+                text: "Using the sun integration to determine appropriate lighting periods.",
+              },
+              {
+                label: "System conditions",
+                text: "Additional predefined conditions that determine when an automation is allowed to run.",
+              },
+              {
+                label: "Device control",
+                text: "Activating selected connected lights through smart-home integrations.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Technical details",
+        content: [
+          {
+            items: [
+              { text: "Home Assistant Green" },
+              { text: "YAML automations" },
+              { text: "Home Assistant Sun integration" },
+              { text: "Conditional automation logic" },
+              { text: "Smart plugs and connected lighting" },
+              { text: "Entity-based device control" },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The interesting part",
+        content: [
+          "The interesting part isn't switching a light on or off. It's combining multiple conditions to make automations behave appropriately in different situations.",
+          "By separating triggering conditions from the actual actions, the automations become easier to understand, maintain and extend.",
+        ],
+      },
+      {
+        heading: "The result",
+        content: [
+          "A more context-aware lighting setup that adapts to environmental conditions and reduces the need for manual interaction.",
+        ],
+      },
+    ],
   },
   {
+    slug: "home-assistant-dashboard",
+    title: "Building a smarter Home Assistant dashboard",
+    topics: ["Home automation", "Home Assistant", "Mushroom", "Browser Mod"],
+    summary:
+      "Customizing the Home Assistant interface to make everyday smart-home interactions simpler and more intuitive. Combining compact controls, contextual popups and device integrations to create a cleaner dashboard.",
+    status: "in-use",
+    draft: false,
+    sections: [
+      {
+        heading: "The idea",
+        content: [
+          "Home Assistant offers extensive control over connected devices, but having access to every entity doesn't necessarily make the interface easy to use.",
+          "I wanted a dashboard that prioritizes frequently used controls while keeping additional functionality accessible without overwhelming the main interface.",
+          "The goal was to make everyday interactions straightforward while maintaining the flexibility that makes Home Assistant so powerful.",
+        ],
+      },
+      {
+        heading: "The implementation",
+        content: [
+          "I've been using Mushroom components to create compact and consistent controls for household lighting.",
+          "One example is combining Mushroom light chips with browser_mod to provide quick access to controls and more detailed interactions through popups.",
+          "This creates two levels of interaction:",
+          {
+            items: [
+              {
+                label: "Quick controls",
+                text: "Compact lighting controls that are accessible directly from the dashboard.",
+              },
+              {
+                label: "Detailed controls",
+                text: "Contextual popups that provide additional device controls without navigating away from the current view.",
+              },
+            ],
+          },
+          "The dashboard uses Home Assistant entities to connect the interface with devices from different smart-home integrations.",
+        ],
+      },
+      {
+        heading: "Technical details",
+        content: [
+          {
+            items: [
+              { text: "Home Assistant Green" },
+              { text: "Mushroom cards and chips" },
+              { text: "browser_mod" },
+              { text: "Home Assistant entities" },
+              { text: "YAML dashboard configuration" },
+              { text: "Smart-home integrations" },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The interesting part",
+        content: [
+          "The challenge is finding the right balance between functionality and simplicity.",
+          "Home Assistant exposes a large amount of information and control, but not everything deserves a permanent place on the dashboard.",
+          "By combining compact controls with contextual popups, the interface stays relatively minimal while still providing access to more detailed functionality.",
+        ],
+      },
+      {
+        heading: "The result",
+        content: [
+          "A more streamlined smart-home interface that prioritizes frequently used controls and makes device interaction more accessible.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "self-hosted-infrastructure",
     title: "Self-hosted infrastructure",
-    demonstrates: "Linux, Docker, networking",
+    topics: ["Linux", "Docker", "Networking"],
     summary: "Draft: what runs at home, on what hardware, and how it is reached.",
-    stack: ["Linux", "Docker"],
+    status: "experiment",
     draft: true,
   },
   {
+    slug: "personal-automations",
     title: "Personal automations",
-    demonstrates: "APIs and scripting",
+    topics: ["APIs", "Scripting"],
     summary: "Draft: a script or small service that saves you time, and which APIs it talks to.",
+    status: "experiment",
     draft: true,
   },
   {
+    slug: "developer-utilities",
     title: "Small developer utilities",
-    demonstrates: "Problem-solving",
+    topics: ["Problem-solving"],
     summary: "Draft: a small tool you built to fix an everyday annoyance at the keyboard.",
+    status: "experiment",
     draft: true,
   },
   {
+    slug: "hardware-experiments",
     title: "Hardware experiments",
-    demonstrates: "Software/hardware integration",
+    topics: ["Software/hardware integration"],
     summary: "Draft: a board, a sensor or a gadget, and what the software does with it.",
+    status: "experiment",
     draft: true,
   },
 ];

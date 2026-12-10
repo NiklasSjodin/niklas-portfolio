@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getLabEntries } from "@/lib/lab";
+import { getLabEntries, hasLabPage } from "@/lib/lab";
 import { getNavItems } from "@/lib/navigation";
 import { getAllNotes } from "@/lib/notes";
 import { getAllProjects } from "@/lib/projects";
@@ -29,5 +29,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${siteUrl}/projects/${project.slug}`,
     }));
 
-  return [...pages, ...notes, ...projectPages];
+  // Drafts are left out of production builds and marked noindex otherwise.
+  const labPages = getLabEntries()
+    .filter((entry) => !entry.draft && hasLabPage(entry))
+    .map((entry) => ({ url: `${siteUrl}/lab/${entry.slug}` }));
+
+  return [...pages, ...notes, ...projectPages, ...labPages];
 }
