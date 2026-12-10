@@ -1,56 +1,95 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { ProjectContextBadge, ProjectStatusLabel } from "@/components/ProjectCard";
 import { nowItems } from "@/content/now";
 import { skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
 import { getAllProjects, type Project } from "@/lib/projects";
 import { siteAvailability, siteContact } from "@/lib/site";
-import { projectContextLabels, projectStatusLabels } from "@/types/project";
 
 const focus = nowItems[0];
 
-const tile = "relative min-w-0 overflow-hidden rounded-3xl border border-border bg-surface";
-const kicker = "font-mono text-[0.6875rem] tracking-[0.2em] text-accent uppercase";
-/** Makes the tile's only link cover the whole tile. */
-const coverLink =
-  "outline-none after:absolute after:inset-0 after:rounded-3xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring";
+const kicker = "font-mono text-xs tracking-[0.2em] text-accent uppercase";
+const factTerm = "font-mono text-[0.6875rem] tracking-[0.16em] text-accent uppercase sm:pt-0.5";
+const textLink =
+  "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne";
 
-function ProjectTile({ project, className }: { project: Project; className: string }) {
+function ProjectShowcase({ project, index }: { project: Project; index: number }) {
   const cover = project.cover ?? project.images?.[0];
+  const imageFirst = index % 2 === 0;
+  const headingId = `project-${project.slug}`;
 
   return (
-    <li className={`group ${tile} flex min-h-80 flex-col ${className}`}>
+    <li
+      aria-labelledby={headingId}
+      className="group relative grid gap-7 py-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-center md:gap-12 md:py-14"
+    >
       {cover ? (
-        <div className="relative flex-1 overflow-hidden">
+        <div
+          className={`relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-surface ${
+            imageFirst ? "" : "md:order-last"
+          }`}
+        >
           <Image
             src={cover.src}
             alt=""
             fill
-            sizes="(min-width: 1024px) 32rem, (min-width: 640px) 50vw, 100vw"
-            className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
+            sizes="(min-width: 1024px) 36rem, (min-width: 768px) 55vw, 100vw"
+            className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
           />
         </div>
       ) : null}
-      <div className="flex items-end justify-between gap-4 border-t border-border px-6 py-5">
-        <div className="min-w-0">
-          <p className={kicker}>
-            {projectContextLabels[project.context]} · {projectStatusLabels[project.status]}
-          </p>
-          <h3 className="mt-1.5 font-display text-2xl tracking-tight text-text transition-colors group-hover:text-champagne sm:text-3xl">
-            <Link href={`/projects/${project.slug}`} className={coverLink}>
-              {project.title}
-            </Link>
-          </h3>
+
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="font-mono text-sm text-text-muted">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <ProjectStatusLabel status={project.status} />
+          <ProjectContextBadge context={project.context} />
         </div>
-        <span
-          aria-hidden
-          className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-text-muted transition-colors group-hover:border-champagne group-hover:text-champagne"
+        <h3
+          id={headingId}
+          className="mt-4 font-display text-4xl leading-none tracking-tight text-text transition-colors group-hover:text-champagne sm:text-5xl"
         >
-          <ArrowUpRight size={16} />
-        </span>
+          {project.title}
+        </h3>
+        <p className="mt-4 leading-relaxed text-text-muted sm:text-lg">{project.summary}</p>
+
+        {project.role || project.outcome ? (
+          <dl className="mt-6 grid gap-x-5 gap-y-3 text-sm sm:grid-cols-[6rem_1fr]">
+            {project.role ? (
+              <>
+                <dt className={factTerm}>My role</dt>
+                <dd className="text-text">{project.role}</dd>
+              </>
+            ) : null}
+            {project.outcome ? (
+              <>
+                <dt className={factTerm}>Outcome</dt>
+                <dd className="text-text-muted">{project.outcome}</dd>
+              </>
+            ) : null}
+          </dl>
+        ) : null}
+
+        <p className="mt-7">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex items-center gap-2 font-medium text-champagne outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
+          >
+            Read the case study
+            <span className="sr-only">: {project.title}</span>
+            <ArrowRight
+              aria-hidden
+              size={16}
+              className="transition-transform group-hover:translate-x-1"
+            />
+          </Link>
+        </p>
       </div>
     </li>
   );
@@ -59,136 +98,161 @@ function ProjectTile({ project, className }: { project: Project; className: stri
 export default async function HomePage() {
   const [latestNote] = await getAllNotes();
   const projects = getAllProjects();
+  const workCount = projects.filter((project) => project.context === "work").length;
   const progress = focus?.progress;
+  const dailySkills = skillGroups[0].skills;
 
   return (
-    <section aria-labelledby="hero-heading" className="pt-6 pb-16 sm:pt-10 sm:pb-24">
-      <Container>
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:auto-rows-[minmax(12.5rem,auto)] lg:grid-cols-4">
-          {/* Intro */}
-          <li
-            className={`${tile} flex flex-col bg-[radial-gradient(circle_at_85%_10%,color-mix(in_srgb,var(--champagne)_16%,transparent),transparent_50%)] p-7 sm:col-span-2 sm:p-9 lg:row-span-2`}
-          >
-            <p className={kicker}>Backend engineer · C# / .NET &amp; integrations</p>
-            <h1
-              id="hero-heading"
-              className="mt-5 font-display text-5xl leading-[0.95] tracking-tight text-text sm:text-6xl lg:text-7xl"
-            >
-              Hi, I’m Niklas.{" "}
-              <em className="text-champagne">I build things that work.</em>
-            </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-text-muted sm:text-lg">
-              Integrations in C# and .NET by day. Apps for home, internal tools
-              and the occasional ice cream database the rest of the time.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto">
-              <Button href="/projects" variant="champagne">
-                See my projects
-                <ArrowRight aria-hidden size={16} />
-              </Button>
-              <Button href={siteContact.linkedin} variant="secondary" external>
-                LinkedIn profile
-                <ArrowUpRight aria-hidden size={16} />
-              </Button>
-            </div>
-          </li>
-
-          {/* Portrait */}
-          <li className={`${tile} aspect-square sm:aspect-auto lg:row-span-2`}>
-            <Image
-              src="/niklas.jpg"
-              alt="Portrait of Niklas Sjödin"
-              fill
-              priority
-              sizes="(min-width: 1024px) 15rem, (min-width: 640px) 50vw, 100vw"
-              className="object-cover object-[center_20%]"
-            />
-            {siteAvailability ? (
-              <p className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-background/80 px-3 py-1.5 text-xs text-text backdrop-blur">
-                <span aria-hidden className="size-2 rounded-full bg-accent" />
-                {siteAvailability}
+    <>
+      {/* Hero */}
+      <section aria-labelledby="hero-heading" className="relative overflow-x-clip pt-12 pb-12 sm:pt-20 sm:pb-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-72 left-1/2 -z-10 h-[34rem] w-full max-w-4xl -translate-x-1/2 rounded-full bg-accent/10 blur-[80px] sm:blur-[120px]"
+        />
+        <Container>
+          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-end md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
+            <div>
+              <p className={kicker}>Backend engineer · C# / .NET &amp; integrations</p>
+              <h1
+                id="hero-heading"
+                className="mt-6 font-display text-6xl leading-[0.92] tracking-tight text-text sm:text-7xl lg:text-8xl"
+              >
+                Hi, I’m Niklas.
+                <br />
+                <span className="text-champagne">I build things that work.</span>
+              </h1>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-muted">
+                Integrations in C# and .NET by day. Internal tools for the people
+                around me, and apps for home, including the occasional ice cream
+                database.
               </p>
-            ) : null}
-          </li>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Button href="#work" variant="champagne">
+                  See my work
+                  <ArrowDown aria-hidden size={16} />
+                </Button>
+                <Button href={siteContact.linkedin} variant="secondary" external>
+                  LinkedIn profile
+                  <ArrowUpRight aria-hidden size={16} />
+                </Button>
+              </div>
+            </div>
 
-          {/* Now building */}
-          {focus ? (
-            <li className={`group ${tile} flex flex-col p-6 lg:row-span-2`}>
-              <p className={kicker}>Now {focus.label.toLowerCase()}</p>
-              <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight text-text transition-colors group-hover:text-champagne">
+            <figure className="m-0 max-w-64 md:max-w-none">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-surface">
+                <Image
+                  src="/niklas.jpg"
+                  alt="Portrait of Niklas Sjödin"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 17rem, (min-width: 768px) 15rem, 100vw"
+                  className="object-cover object-[center_20%]"
+                />
+              </div>
+              {siteAvailability ? (
+                <figcaption className="mt-3 flex items-center gap-2 text-sm text-text-muted">
+                  <span aria-hidden className="size-2 rounded-full bg-accent" />
+                  {siteAvailability}
+                </figcaption>
+              ) : null}
+            </figure>
+          </div>
+
+          <div className="mt-14 flex flex-col gap-3 border-y border-border py-5 font-mono text-[0.8125rem] text-text-muted sm:mt-20 lg:flex-row lg:items-center lg:gap-10">
+            <p>
+              <span className="text-text">Every day</span>{" "}
+              {dailySkills.join(" · ")}
+            </p>
+            {focus && progress ? (
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="text-text">Now</span>
                 {focus.href ? (
-                  <Link href={focus.href} className={coverLink}>
-                    {focus.summary.split(",")[0]}
+                  <Link href={focus.href} className="transition-colors hover:text-champagne">
+                    {focus.summary.split(",")[0]}, milestone {progress.done + 1} of {progress.total}
                   </Link>
                 ) : (
-                  focus.summary.split(",")[0]
+                  <span>
+                    {focus.summary.split(",")[0]}, milestone {progress.done + 1} of {progress.total}
+                  </span>
                 )}
-              </h2>
-              {focus.detail ? (
-                <p className="mt-4 text-sm leading-relaxed text-text-muted">
-                  {focus.detail.split(". ")[0]}.
-                </p>
-              ) : null}
-              {progress ? (
-                <>
-                  <div
-                    role="img"
-                    aria-label={`${progress.done} of ${progress.total} milestones done`}
-                    className="mt-auto flex gap-1.5 pt-6"
-                  >
-                    {Array.from({ length: progress.total }, (_, index) => (
-                      <span
-                        key={index}
-                        className={`h-2 flex-1 rounded-full ${
-                          index < progress.done
-                            ? "bg-accent"
-                            : index === progress.done
-                              ? "bg-[linear-gradient(90deg,var(--champagne)_50%,color-mix(in_srgb,var(--accent)_22%,transparent)_50%)]"
-                              : "bg-accent/20"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <p className="mt-3 text-sm text-text-muted">
-                    Milestone {progress.done + 1} of {progress.total} · {progress.current}
-                  </p>
-                </>
-              ) : null}
-            </li>
-          ) : null}
-
-          {/* Projects */}
-          {projects.map((project) => (
-            <ProjectTile
-              key={project.slug}
-              project={project}
-              className="sm:col-span-2 lg:row-span-2"
-            />
-          ))}
-
-          {/* Latest note */}
-          {latestNote ? (
-            <li className={`group ${tile} flex flex-col p-6 sm:col-span-2 lg:col-span-4`}>
-              <p className={kicker}>Latest note · {latestNote.category}</p>
-              <h2 className="mt-3 font-display text-2xl leading-tight tracking-tight text-text transition-colors group-hover:text-champagne sm:text-3xl">
-                <Link href={`/notes/${latestNote.slug}`} className={coverLink}>
-                  {latestNote.title}
-                </Link>
-              </h2>
-              <p className="mt-auto pt-4 font-mono text-xs text-text-muted">
-                {formatNoteDate(latestNote.date)} · {latestNote.readingTimeMinutes} min read
+                <span
+                  role="img"
+                  aria-label={`${progress.done} of ${progress.total} milestones done`}
+                  className="flex w-24 gap-1"
+                >
+                  {Array.from({ length: progress.total }, (_, index) => (
+                    <span
+                      key={index}
+                      className={`h-1.5 flex-1 rounded-full ${
+                        index < progress.done
+                          ? "bg-accent"
+                          : index === progress.done
+                            ? "bg-champagne"
+                            : "bg-accent/20"
+                      }`}
+                    />
+                  ))}
+                </span>
               </p>
-            </li>
-          ) : null}
+            ) : null}
+          </div>
+        </Container>
+      </section>
 
-          {/* Tools */}
-          <li className={`${tile} p-6 sm:col-span-2`}>
-            <h2 className="font-display text-3xl leading-tight tracking-tight text-text">
-              What I work with
+      {/* Work */}
+      <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 pb-10">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-4 pt-8 sm:pt-12">
+            <h2
+              id="work-heading"
+              className="font-display text-5xl leading-none tracking-tight text-text sm:text-6xl"
+            >
+              Selected work
+            </h2>
+            <p className={kicker}>
+              {projects.length} projects · {workCount} work · {projects.length - workCount} personal
+            </p>
+          </div>
+          <ul className="mt-6 divide-y divide-border">
+            {projects.map((project, index) => (
+              <ProjectShowcase key={project.slug} project={project} index={index} />
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Latest note, once one is published */}
+      {latestNote ? (
+        <section aria-labelledby="note-heading" className="border-t border-border py-12">
+          <Container className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
+            <p className={kicker}>Latest note · {latestNote.category}</p>
+            <h2 id="note-heading" className="font-display text-3xl tracking-tight text-text sm:flex-1">
+              <Link href={`/notes/${latestNote.slug}`} className="transition-colors hover:text-champagne">
+                {latestNote.title}
+              </Link>
+            </h2>
+            <p className="font-mono text-xs text-text-muted">
+              {formatNoteDate(latestNote.date)} · {latestNote.readingTimeMinutes} min read
+            </p>
+          </Container>
+        </section>
+      ) : null}
+
+      {/* About and contact */}
+      <section aria-label="About and contact" className="border-t border-border py-16 sm:py-24">
+        <Container className="grid gap-14 md:grid-cols-2 md:gap-16">
+          <div>
+            <p className={kicker}>About</p>
+            <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
+              Integrations that fail loudly and are{" "}
+              <span className="text-champagne">boring to operate.</span>
             </h2>
             {skillGroups.map((group) => (
-              <div key={group.label} className="mt-5">
-                <h3 className={kicker}>{group.label}</h3>
+              <div key={group.label} className="mt-7">
+                <h3 className="font-mono text-[0.6875rem] tracking-[0.16em] text-accent uppercase">
+                  {group.label}
+                </h3>
                 <ul className="mt-2.5 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <li
@@ -205,31 +269,26 @@ export default async function HomePage() {
                 </ul>
               </div>
             ))}
-          </li>
-
-          {/* Contact */}
-          <li
-            className={`group relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-champagne p-6 text-[#1a160d] sm:col-span-2`}
-          >
-            <p className="font-mono text-[0.6875rem] tracking-[0.2em] text-[#5c4f33] uppercase">
-              Contact
-            </p>
-            <h2 className="font-display text-4xl leading-none tracking-tight">
-              <Link
-                href="/contact"
-                className="outline-none after:absolute after:inset-0 after:rounded-3xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[#1a160d]"
-              >
-                Have something in mind?
+            <p className="mt-8">
+              <Link href="/about" className={textLink}>
+                More about me
               </Link>
+            </p>
+          </div>
+
+          <div>
+            <p className={kicker}>Contact</p>
+            <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
+              Have something in mind?
             </h2>
-            <ul className="relative z-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-text-muted">
+              Questions, ideas or just saying hello: the inbox is open.
+            </p>
+            <ul className="mt-8 flex flex-col gap-3 text-lg">
               {siteContact.email ? (
                 <li>
-                  <a
-                    href={`mailto:${siteContact.email}`}
-                    className="inline-flex items-center gap-2 underline decoration-[#1a160d]/30 underline-offset-4 hover:decoration-[#1a160d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a160d]"
-                  >
-                    <Mail aria-hidden size={16} />
+                  <a href={`mailto:${siteContact.email}`} className={`inline-flex items-center gap-3 ${textLink}`}>
+                    <Mail aria-hidden size={18} />
                     {siteContact.email}
                   </a>
                 </li>
@@ -239,16 +298,16 @@ export default async function HomePage() {
                   href={siteContact.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 underline decoration-[#1a160d]/30 underline-offset-4 hover:decoration-[#1a160d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a160d]"
+                  className={`inline-flex items-center gap-3 ${textLink}`}
                 >
-                  <ArrowUpRight aria-hidden size={16} />
+                  <ArrowUpRight aria-hidden size={18} />
                   LinkedIn
                 </a>
               </li>
             </ul>
-          </li>
-        </ul>
-      </Container>
-    </section>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }
