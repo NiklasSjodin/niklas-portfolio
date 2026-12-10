@@ -8,6 +8,12 @@ export const siteHeadline = "Backend engineer";
 /** Secondary home hero line, smaller type. */
 export const siteTagline = "Curious by default.";
 
+/**
+ * Shown as a small badge on the homepage portrait and on About and Contact.
+ * Set to `undefined` to hide it.
+ */
+export const siteAvailability: string | undefined = "Not looking, happy to chat";
+
 /** Combined line for root OG image subtitle. */
 export const siteHeroLine = `${siteHeadline}. ${siteTagline}`;
 

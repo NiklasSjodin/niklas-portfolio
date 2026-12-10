@@ -56,6 +56,10 @@ export type Project = {
   context: ProjectContext;
   /** The year the project was built, or started if it spans several. */
   year: number;
+  /** Optional: what I did on it, e.g. "Idea, design and development". */
+  role?: string;
+  /** Optional: the result, e.g. who uses it. Keep it factual. */
+  outcome?: string;
   tags: string[];
   /** Optional write-up shown on the project page, in order. */
   sections?: ProjectSection[];

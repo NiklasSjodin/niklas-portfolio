@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Dumbbell, House, IceCreamCone } from "lucide-react";
+import { ArrowUpRight, Dumbbell, House, IceCreamCone } from "lucide-react";
+import { Button } from "@/components/Button";
 import { Section } from "@/components/Section";
+import { siteAvailability, siteContact } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -141,6 +143,33 @@ export default function AboutPage() {
               turn a year of Azure DevOps and Jira activity into a recap a
               team can look back on and share.
             </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section ariaLabelledBy="experience-heading" className="border-t border-border">
+        <div className="max-w-2xl">
+          <h2
+            id="experience-heading"
+            className="font-display text-3xl leading-tight tracking-tight text-text sm:text-4xl"
+          >
+            Experience
+          </h2>
+          <p className="mt-6 text-lg leading-relaxed text-text-muted">
+            My work history, roles and dates are kept up to date on LinkedIn,
+            which doubles as my CV.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Button href={siteContact.linkedin} external>
+              View my LinkedIn profile
+              <ArrowUpRight aria-hidden size={16} />
+            </Button>
+            {siteAvailability ? (
+              <p className="flex items-center gap-2 text-sm text-text-muted">
+                <span aria-hidden className="size-2 rounded-full bg-accent" />
+                {siteAvailability}
+              </p>
+            ) : null}
           </div>
         </div>
       </Section>

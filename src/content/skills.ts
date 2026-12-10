@@ -1,14 +1,18 @@
-/** Professional stack and focus areas for the home and About pages. */
-export const professionalSkills = [
-  "C# / .NET",
-  "Backend & APIs",
-  "Azure Functions",
-  "Docker",
-  "SQL / PostgreSQL",
-  "Azure DevOps (CI/CD)",
-  "Next.js & TypeScript",
-  "System integrations",
-  "Automated testing",
+/** What I work with, for the homepage. */
+export const skillGroups = [
+  {
+    label: "Every day",
+    skills: [
+      "C# / .NET",
+      "Backend & APIs",
+      "System integrations",
+      "Azure Functions",
+      "Azure DevOps (CI/CD)",
+      "Docker",
+    ],
+  },
+  {
+    label: "Also use",
+    skills: ["SQL / PostgreSQL", "Next.js & TypeScript", "Automated testing"],
+  },
 ] as const;
-
-export type ProfessionalSkill = (typeof professionalSkills)[number];

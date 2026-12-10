@@ -4,10 +4,10 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { nowItems } from "@/content/now";
-import { professionalSkills } from "@/content/skills";
+import { skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
 import { getAllProjects, type Project } from "@/lib/projects";
-import { siteContact } from "@/lib/site";
+import { siteAvailability, siteContact } from "@/lib/site";
 import { projectContextLabels, projectStatusLabels } from "@/types/project";
 
 const focus = nowItems[0];
@@ -69,7 +69,7 @@ export default async function HomePage() {
           <li
             className={`${tile} flex flex-col bg-[radial-gradient(circle_at_85%_10%,color-mix(in_srgb,var(--champagne)_16%,transparent),transparent_50%)] p-7 sm:col-span-2 sm:p-9 lg:row-span-2`}
           >
-            <p className={kicker}>Backend engineer · .NET</p>
+            <p className={kicker}>Backend engineer · C# / .NET &amp; integrations</p>
             <h1
               id="hero-heading"
               className="mt-5 font-display text-5xl leading-[0.95] tracking-tight text-text sm:text-6xl lg:text-7xl"
@@ -86,8 +86,9 @@ export default async function HomePage() {
                 See my projects
                 <ArrowRight aria-hidden size={16} />
               </Button>
-              <Button href="/about" variant="secondary">
-                More about me
+              <Button href={siteContact.linkedin} variant="secondary" external>
+                LinkedIn profile
+                <ArrowUpRight aria-hidden size={16} />
               </Button>
             </div>
           </li>
@@ -102,6 +103,12 @@ export default async function HomePage() {
               sizes="(min-width: 1024px) 15rem, (min-width: 640px) 50vw, 100vw"
               className="object-cover object-[center_20%]"
             />
+            {siteAvailability ? (
+              <p className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-background/80 px-3 py-1.5 text-xs text-text backdrop-blur">
+                <span aria-hidden className="size-2 rounded-full bg-accent" />
+                {siteAvailability}
+              </p>
+            ) : null}
           </li>
 
           {/* Now building */}
@@ -176,17 +183,28 @@ export default async function HomePage() {
 
           {/* Tools */}
           <li className={`${tile} p-6 sm:col-span-2`}>
-            <h2 className={kicker}>Daily tools</h2>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {professionalSkills.map((skill) => (
-                <li
-                  key={skill}
-                  className="rounded-full border border-border px-3 py-1.5 text-sm text-text"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
+            <h2 className="font-display text-3xl leading-tight tracking-tight text-text">
+              What I work with
+            </h2>
+            {skillGroups.map((group) => (
+              <div key={group.label} className="mt-5">
+                <h3 className={kicker}>{group.label}</h3>
+                <ul className="mt-2.5 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className={`rounded-full border px-3 py-1.5 text-sm ${
+                        group === skillGroups[0]
+                          ? "border-accent/60 text-text"
+                          : "border-border text-text-muted"
+                      }`}
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </li>
 
           {/* Contact */}
@@ -204,15 +222,30 @@ export default async function HomePage() {
                 Have something in mind?
               </Link>
             </h2>
-            <p className="flex items-center gap-2 text-sm font-semibold">
-              <Mail aria-hidden size={16} />
-              {siteContact.email ?? "Get in touch"}
-              <ArrowRight
-                aria-hidden
-                size={16}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </p>
+            <ul className="relative z-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+              {siteContact.email ? (
+                <li>
+                  <a
+                    href={`mailto:${siteContact.email}`}
+                    className="inline-flex items-center gap-2 underline decoration-[#1a160d]/30 underline-offset-4 hover:decoration-[#1a160d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a160d]"
+                  >
+                    <Mail aria-hidden size={16} />
+                    {siteContact.email}
+                  </a>
+                </li>
+              ) : null}
+              <li>
+                <a
+                  href={siteContact.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 underline decoration-[#1a160d]/30 underline-offset-4 hover:decoration-[#1a160d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a160d]"
+                >
+                  <ArrowUpRight aria-hidden size={16} />
+                  LinkedIn
+                </a>
+              </li>
+            </ul>
           </li>
         </ul>
       </Container>

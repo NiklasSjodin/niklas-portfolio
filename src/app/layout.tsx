@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getNavItems } from "@/lib/navigation";
 import { getAllNotes } from "@/lib/notes";
-import { siteDescription, siteName, siteUrl } from "@/lib/site";
+import { siteContact, siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,7 +26,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Backend Engineer`,
+    default: `${siteName} — Backend Engineer (C# / .NET)`,
     template: `%s · ${siteName}`,
   },
   description: siteDescription,
@@ -45,6 +45,18 @@ export const metadata: Metadata = {
   },
 };
 
+/** Tells search engines this site is a person's profile. */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteName,
+  url: siteUrl,
+  image: `${siteUrl}/niklas.jpg`,
+  jobTitle: "Backend Engineer",
+  knowsAbout: ["C#", ".NET", "System integrations", "Azure Functions", "Azure DevOps"],
+  sameAs: [siteContact.linkedin, siteContact.github],
+};
+
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const notes = await getAllNotes();
   const navItems = getNavItems({ hasNotes: notes.length > 0 });
@@ -55,6 +67,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <script
+          type="application/ld+json"
+          // Static data from this file, with "<" escaped so it cannot close the tag.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-champagne focus:outline-2 focus:outline-offset-2 focus:outline-ring"

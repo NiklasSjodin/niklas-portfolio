@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LinkRow } from "@/components/LinkRow";
 import { Section } from "@/components/Section";
-import { siteContact } from "@/lib/site";
+import { siteAvailability, siteContact } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -23,6 +23,12 @@ export default function ContactPage() {
           >
             Have something in mind?
           </h1>
+          {siteAvailability ? (
+            <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-text">
+              <span aria-hidden className="size-2 rounded-full bg-accent" />
+              {siteAvailability}
+            </p>
+          ) : null}
           <div className="mt-10 max-w-xl space-y-6 text-lg leading-relaxed text-text-muted">
             <p>
               I’m always happy to connect with people who share an interest in

@@ -38,6 +38,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/content/notes` — Notes, one `.mdx` file per note
 - `src/content/projects.ts` — project entries
 - `src/content/now.ts` — the Now list (homepage tile and `/now`)
+- `src/content/skills.ts` — the "What I work with" groups on the homepage
 - `src/types/project.ts` — the `Project` model
 - `src/lib` — shared constants (navigation, site), the notes/projects loaders, and the share-image renderer
 - `src/app/opengraph-image.tsx`, `src/app/*/[slug]/opengraph-image.tsx` — link preview images
@@ -103,6 +104,8 @@ A project page can have a write-up and screenshots:
   `cover` is set. Put the files in `public/projects/<slug>/` and use
   `src: "/projects/<slug>/file.jpg"`; `width` and `height` are the file's pixel
   size.
+- `role` and `outcome`: optional lines for the facts box on the project page,
+  for what I did and what came of it. Keep them factual.
 - `cover`: an optional image for the project card, for when the top of the
   first screenshot is not the most telling part. Cards crop it to 16:10 from
   the top.
@@ -117,6 +120,12 @@ first gets a wide tile, the second a tall one, and the rest wide ones.
 Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. The
 homepage shows the first item in the "Now building" tile, with a milestone bar
 when the item has `progress`; `/now` shows the whole list.
+
+## Availability
+
+`siteAvailability` in `src/lib/site.ts` is the small badge on the homepage
+portrait, the About page and the Contact page, e.g. "Not looking, happy to
+chat". Set it to `undefined` to hide it.
 
 ## Contact email
 

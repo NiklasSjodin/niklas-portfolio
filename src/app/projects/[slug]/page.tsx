@@ -203,6 +203,18 @@ function ProjectFacts({ project }: { project: Project }) {
           </dd>
         </div>
       ) : null}
+      {project.role ? (
+        <div className="col-span-2 sm:col-span-4">
+          <dt className={term}>My role</dt>
+          <dd className={value}>{project.role}</dd>
+        </div>
+      ) : null}
+      {project.outcome ? (
+        <div className="col-span-2 sm:col-span-4">
+          <dt className={term}>Outcome</dt>
+          <dd className={value}>{project.outcome}</dd>
+        </div>
+      ) : null}
     </dl>
   );
 }

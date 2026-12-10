@@ -177,6 +177,9 @@ export const projects: readonly Project[] = [
     status: "completed",
     context: "work",
     year: 2026,
+    role: "Idea, design and development",
+    outcome:
+      "In use. Anyone in the organization can install it with one command from the internal package feed, and the hosted team site is live behind sign-in.",
     sample: false,
     tags: ["dotnet", "csharp", "javascript", "azure-devops", "privacy"],
     images: [
@@ -238,6 +241,9 @@ export const projects: readonly Project[] = [
     status: "completed",
     context: "work",
     year: 2026,
+    role: "Idea, design and development",
+    outcome:
+      "Used by a cross-functional team of product owners, a business analyst and a developer. Version 1.0.12 is on the internal feed.",
     sample: false,
     tags: ["dotnet", "csharp", "javascript", "jira", "azure-devops"],
     images: [

@@ -128,6 +128,8 @@ function readProject(project: Project, seen: Set<string>): Project {
     status: project.status,
     context: project.context,
     year: project.year,
+    ...(project.role ? { role: requireText(slug, project.role, "role") } : {}),
+    ...(project.outcome ? { outcome: requireText(slug, project.outcome, "outcome") } : {}),
     sample: project.sample,
     tags: project.tags.map((tag) => tag.trim()),
     ...(project.sections ? { sections: project.sections } : {}),
