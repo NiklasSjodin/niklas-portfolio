@@ -112,7 +112,7 @@ export default async function HomePage() {
         <Container>
           <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-end md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
             <div>
-              <p className={kicker}>Backend engineer · C# / .NET &amp; integrations</p>
+              <p className={kicker}>Backend engineer · C# / .NET</p>
               <h1
                 id="hero-heading"
                 className="mt-6 font-display text-6xl leading-[0.92] tracking-tight text-text sm:text-7xl lg:text-8xl"
@@ -122,9 +122,11 @@ export default async function HomePage() {
                 <span className="text-champagne">I build things that work.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-muted">
-                Integrations in C# and .NET by day. Internal tools for the people
-                around me, and apps for home, including the occasional ice cream
-                database.
+                I build backend systems in{" "}
+                <span className="text-text">C# and .NET</span> for a living. Outside
+                work I tinker with Home Assistant, do my best to get a little
+                stronger, and rate ice cream far more seriously than anyone needs
+                to.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button href="#work" variant="champagne">
