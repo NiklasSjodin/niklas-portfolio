@@ -3,7 +3,7 @@
 :root {
   --background: #151a18;
   --surface: #202925;
-  --accent: #78917d;
+  --accent: #7c9580;
   --champagne: #d8c6a0;
   --text: #f0eee7;
   --text-muted: color-mix(in srgb, var(--text) 68%, transparent);
