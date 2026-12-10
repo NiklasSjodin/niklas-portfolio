@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
-import { nowItems, nowUpdated } from "@/content/now";
+import { nowItems } from "@/content/now";
 import { professionalSkills } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
 import { getAllProjects, type Project } from "@/lib/projects";
@@ -18,14 +17,6 @@ const kicker = "font-mono text-[0.6875rem] tracking-[0.2em] text-accent uppercas
 /** Makes the tile's only link cover the whole tile. */
 const coverLink =
   "outline-none after:absolute after:inset-0 after:rounded-3xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring";
-
-/** Grid placement per project, in the order of the content file. */
-const projectSpans = [
-  "sm:col-span-2 lg:row-span-2",
-  "lg:row-span-2",
-  "sm:col-span-2 lg:row-span-2",
-  "sm:col-span-2 lg:row-span-2",
-];
 
 function ProjectTile({ project, className }: { project: Project; className: string }) {
   const cover = project.cover ?? project.images?.[0];
@@ -65,21 +56,9 @@ function ProjectTile({ project, className }: { project: Project; className: stri
   );
 }
 
-function StatTile({ label, value, children }: { label: string; value: string; children: ReactNode }) {
-  return (
-    <li className={`${tile} flex flex-col justify-between gap-4 p-6`}>
-      <p className={kicker}>{label}</p>
-      <p className="font-display text-6xl leading-none text-champagne">{value}</p>
-      <p className="text-sm leading-snug text-text-muted">{children}</p>
-    </li>
-  );
-}
-
 export default async function HomePage() {
   const [latestNote] = await getAllNotes();
   const projects = getAllProjects();
-  const shipped = projects.filter((project) => project.status === "completed");
-  const shippedAtWork = shipped.filter((project) => project.context === "work").length;
   const progress = focus?.progress;
 
   return (
@@ -127,7 +106,7 @@ export default async function HomePage() {
 
           {/* Now building */}
           {focus ? (
-            <li className={`group ${tile} flex flex-col p-6`}>
+            <li className={`group ${tile} flex flex-col p-6 lg:row-span-2`}>
               <p className={kicker}>Now {focus.label.toLowerCase()}</p>
               <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight text-text transition-colors group-hover:text-champagne">
                 {focus.href ? (
@@ -138,12 +117,17 @@ export default async function HomePage() {
                   focus.summary.split(",")[0]
                 )}
               </h2>
+              {focus.detail ? (
+                <p className="mt-4 text-sm leading-relaxed text-text-muted">
+                  {focus.detail.split(". ")[0]}.
+                </p>
+              ) : null}
               {progress ? (
                 <>
                   <div
                     role="img"
                     aria-label={`${progress.done} of ${progress.total} milestones done`}
-                    className="mt-auto flex gap-1.5"
+                    className="mt-auto flex gap-1.5 pt-6"
                   >
                     {Array.from({ length: progress.total }, (_, index) => (
                       <span
@@ -166,48 +150,29 @@ export default async function HomePage() {
             </li>
           ) : null}
 
-          <StatTile label="Shipped" value={String(shipped.length)}>
-            finished projects, {shippedAtWork} of them built at work
-          </StatTile>
-
           {/* Projects */}
-          {projects.slice(0, 1).map((project) => (
-            <ProjectTile key={project.slug} project={project} className={projectSpans[0] ?? ""} />
-          ))}
-          {projects.slice(1, 2).map((project) => (
-            <ProjectTile key={project.slug} project={project} className={projectSpans[1] ?? ""} />
-          ))}
-
-          {/* Side quest */}
-          <li className="relative flex min-h-48 flex-col overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#f3d9e2,#f1e3c8_55%,#cfe8d8)] p-6 text-[#2a2118]">
-            <p className="font-mono text-[0.6875rem] tracking-[0.2em] text-[#8a4a5a] uppercase">
-              Side quest
-            </p>
-            <p className="mt-3 max-w-[15rem] font-display text-2xl leading-tight">
-              I rate ice cream seriously enough to build an app for it.
-            </p>
-            <div aria-hidden className="mt-auto flex justify-end gap-1.5 pt-3">
-              {["#cfe8c2", "#e7798f", "#a77a55"].map((colour) => (
-                <span
-                  key={colour}
-                  className="h-9 w-7 rounded-t-sm rounded-b-lg border-t-[5px] border-white/70"
-                  style={{ background: colour }}
-                />
-              ))}
-            </div>
-          </li>
-
-          <StatTile label="Tests" value="~1k">
-            keeping Home Inventory honest
-          </StatTile>
-
-          {projects.slice(2).map((project, index) => (
+          {projects.map((project) => (
             <ProjectTile
               key={project.slug}
               project={project}
-              className={projectSpans[index + 2] ?? "sm:col-span-2 lg:row-span-2"}
+              className="sm:col-span-2 lg:row-span-2"
             />
           ))}
+
+          {/* Latest note */}
+          {latestNote ? (
+            <li className={`group ${tile} flex flex-col p-6 sm:col-span-2 lg:col-span-4`}>
+              <p className={kicker}>Latest note · {latestNote.category}</p>
+              <h2 className="mt-3 font-display text-2xl leading-tight tracking-tight text-text transition-colors group-hover:text-champagne sm:text-3xl">
+                <Link href={`/notes/${latestNote.slug}`} className={coverLink}>
+                  {latestNote.title}
+                </Link>
+              </h2>
+              <p className="mt-auto pt-4 font-mono text-xs text-text-muted">
+                {formatNoteDate(latestNote.date)} · {latestNote.readingTimeMinutes} min read
+              </p>
+            </li>
+          ) : null}
 
           {/* Tools */}
           <li className={`${tile} p-6 sm:col-span-2`}>
@@ -224,37 +189,9 @@ export default async function HomePage() {
             </ul>
           </li>
 
-          {/* Latest note */}
-          {latestNote ? (
-            <li className={`group ${tile} flex flex-col p-6 sm:col-span-2`}>
-              <p className={kicker}>Latest note · {latestNote.category}</p>
-              <h2 className="mt-3 font-display text-2xl leading-tight tracking-tight text-text transition-colors group-hover:text-champagne sm:text-3xl">
-                <Link href={`/notes/${latestNote.slug}`} className={coverLink}>
-                  {latestNote.title}
-                </Link>
-              </h2>
-              <p className="mt-auto pt-4 font-mono text-xs text-text-muted">
-                {formatNoteDate(latestNote.date)} · {latestNote.readingTimeMinutes} min read
-              </p>
-            </li>
-          ) : null}
-
-          {/* Now snapshot */}
-          <li className={`group ${tile} flex flex-col p-6 sm:col-span-2`}>
-            <p className={kicker}>Now</p>
-            <h2 className="mt-3 font-display text-2xl leading-tight tracking-tight text-text transition-colors group-hover:text-champagne sm:text-3xl">
-              <Link href="/now" className={coverLink}>
-                What I’m up to, beyond the code
-              </Link>
-            </h2>
-            <p className="mt-auto pt-4 font-mono text-xs text-text-muted">
-              Updated {formatNoteDate(nowUpdated)}
-            </p>
-          </li>
-
           {/* Contact */}
           <li
-            className={`group relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-champagne p-6 text-[#1a160d] sm:col-span-2 ${latestNote ? "" : "lg:col-span-4"}`}
+            className={`group relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-champagne p-6 text-[#1a160d] sm:col-span-2`}
           >
             <p className="font-mono text-[0.6875rem] tracking-[0.2em] text-[#5c4f33] uppercase">
               Contact
