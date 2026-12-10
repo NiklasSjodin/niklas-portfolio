@@ -95,8 +95,8 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <figure className="m-0 md:mt-14">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-border bg-surface">
+          <figure className="m-0 mx-auto w-full max-w-64 md:mx-0 md:mt-14 md:max-w-none">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-surface">
               <Image
                 src="/niklas.jpg"
                 alt="Portrait of Niklas Sjödin"

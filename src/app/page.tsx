@@ -81,8 +81,7 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
             href={`/projects/${project.slug}`}
             className="inline-flex items-center gap-2 font-medium text-champagne outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
           >
-            Read the case study
-            <span className="sr-only">: {project.title}</span>
+            View {project.title}
             <ArrowRight
               aria-hidden
               size={16}
@@ -139,7 +138,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <figure className="m-0 max-w-64 md:max-w-none">
+            <figure className="m-0 mx-auto w-full max-w-64 md:mx-0 md:max-w-none">
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-surface">
                 <Image
                   src="/niklas.jpg"
