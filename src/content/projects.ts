@@ -59,6 +59,27 @@ export const projects: readonly Project[] = [
         },
       },
       {
+        heading: "Photos",
+        body: "Every item can have up to 30 photos, and one of them is the main photo shown as a thumbnail in the list. Uploads are checked by their content, not their file name, and accepted as JPEG, PNG or WebP up to 15 MB. Each one is re-encoded with its location and other metadata removed, and gets a thumbnail.\n\nThe files live on disk and the database only keeps their metadata, so the photo folder can be moved and backed up together with the database. A read-only check reports any mismatch between the two.",
+        image: {
+          src: "/projects/home-inventory/photos.jpg",
+          alt: "A Home Inventory item page for red Christmas baubles: details, custom attributes for material, purchase date, diameter and finish, and three photos with the first marked as the main photo.",
+          width: 2560,
+          height: 2472,
+          caption: "An item with photos and custom attributes. The photos are illustrations made for the demo.",
+        },
+      },
+      {
+        heading: "Custom attributes",
+        body: "Different things need different details: a string of lights has a number of bulbs and a colour, a bauble has a diameter. Instead of adding columns, attributes are defined in the app as text, numbers with a unit, yes or no, dates or a list of choices. They are attached to a category, can be required, and apply to its subcategories too.\n\nNumbers are stored as exact decimals rather than floating point, and the inventory can be filtered by attribute, such as every warm-white string of lights.",
+        image: {
+          src: "/projects/home-inventory/attributes.jpg",
+          alt: "The Home Inventory attributes page, in Swedish: eight attributes such as number of bulbs, battery powered, diameter, purchase date, light colour, length, material and finish, each with its type, how many items use it and which categories it belongs to.",
+          width: 2560,
+          height: 2110,
+        },
+      },
+      {
         heading: "How it is built",
         body: "Next.js 16 with the App Router, React 19, strict TypeScript, Tailwind CSS and shadcn/ui, with forms in React Hook Form and validation in Zod. Prisma 7 talks to PostgreSQL 17 in Docker Compose, and the important rules are enforced twice: in the service layer and again in the database with constraints and triggers.\n\nAround a thousand tests cover it: unit tests in Vitest, integration tests against a separate, guarded test database, and Playwright for the main workflows end to end.",
       },
