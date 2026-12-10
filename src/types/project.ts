@@ -9,6 +9,16 @@ export const projectStatusLabels: Record<ProjectStatus, string> = {
   completed: "Completed",
 };
 
+/** Where a project was built: in a job, or in my own time. */
+export const projectContexts = ["work", "personal"] as const;
+
+export type ProjectContext = (typeof projectContexts)[number];
+
+export const projectContextLabels: Record<ProjectContext, string> = {
+  work: "Work",
+  personal: "Personal",
+};
+
 /** Optional external links. Omit a field, or the whole object, when it does not exist. */
 export type ProjectLinks = {
   github?: string;
@@ -42,6 +52,10 @@ export type Project = {
   /** Unique description for the detail page and for search/social previews. */
   description: string;
   status: ProjectStatus;
+  /** Built at work or in my own time. Shown on cards and in the facts box. */
+  context: ProjectContext;
+  /** The year the project was built, or started if it spans several. */
+  year: number;
   tags: string[];
   /** Optional write-up shown on the project page, in order. */
   sections?: ProjectSection[];
@@ -50,6 +64,11 @@ export type Project = {
    * The first one is also the cover image on project cards.
    */
   images?: ProjectImage[];
+  /**
+   * Optional card cover, when the top of the first screenshot is not the
+   * most telling part. Cropped to 16:10 from the top; defaults to `images[0]`.
+   */
+  cover?: ProjectImage;
   /**
    * Prompts for sections that still need real content. Rendered as a
    * "still to write" list. Remove once the write-up is real.

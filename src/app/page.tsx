@@ -5,8 +5,7 @@ import { Button } from "@/components/Button";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
 import { SkillList } from "@/components/SkillList";
-import { TastingCard } from "@/components/TastingCard";
-import { latestTasting, nowItems, nowUpdated } from "@/content/now";
+import { nowItems, nowUpdated } from "@/content/now";
 import { professionalSkills } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
 import { getFeaturedProjects } from "@/lib/projects";
@@ -150,7 +149,7 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {featuredProjects.length > 0 || latestNote || latestTasting ? (
+      {featuredProjects.length > 0 || latestNote ? (
         <Section ariaLabelledBy="latest-heading" className="border-t border-border">
           <p className={eyebrow}>Latest</p>
           <h2
@@ -188,11 +187,6 @@ export default async function HomePage() {
                     {latestNote.readingTimeMinutes} min read
                   </p>
                 </article>
-              </li>
-            ) : null}
-            {latestTasting ? (
-              <li className="min-w-0">
-                <TastingCard tasting={latestTasting} />
               </li>
             ) : null}
           </ul>

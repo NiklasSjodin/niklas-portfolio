@@ -1,0 +1,51 @@
+---
+title: "Building Side Projects One Milestone at a Time"
+description: "How I plan and build projects like Home Inventory with an AI coding assistant: small milestones, written rules, and nothing merged without my approval."
+date: "2026-12-10"
+category: "AI & Productivity"
+tags: ["ai-assisted-development", "workflow", "planning", "testing"]
+status: "draft"
+relatedProjects: ["home-inventory", "glass-atlas"]
+---
+
+Both Glass Atlas and Home Inventory were built the same way: a written plan split into milestones, a set of rules for the codebase, and an AI coding assistant doing much of the typing while I make the decisions. This note is about that way of working, what it looks like in practice and why it suits side projects.
+
+<NeedsInput title="Why I started working this way">
+
+A few sentences on what made me try this. What went wrong with side projects before, or what I wanted to be different this time?
+
+</NeedsInput>
+
+## A plan before the first line of code
+
+Home Inventory has eight milestones, from the project foundation to backup and recovery. Each one has a short scope and a list of acceptance criteria, written down before work starts. Milestone 6, storage management, includes criteria such as "Locations can be nested (room → furniture → shelf → container) without cycles" and "Splitting a group preserves the total quantity (transactional)".
+
+The order matters as much as the list. Photos come before custom attributes, which come before storage locations, so each milestone builds on something already finished and tested. Features from later milestones are off limits until their turn, even when it would be quick to add them along the way.
+
+## Rules the assistant has to follow
+
+The repository has a rules file that every session reads first. It covers the stack, how the code is organised, naming, how errors are returned, and the security basics, such as only listening on the local machine and never storing photos in the database.
+
+Some rules exist purely to protect real data. The development database is our actual inventory, so tests run against a separate test database, and a guard in the code refuses to run tests against anything else. All test data is fictional.
+
+<NeedsInput title="A rule that earned its place">
+
+Pick one rule that was added after something went wrong, or that saved me from a mistake. What happened?
+
+</NeedsInput>
+
+## Small stages, each one approved
+
+Inside a milestone, the work is split into stages: data model first, then the API, then the interface, then the finishing touches. Each stage ends with checks (linting, type checking, unit tests and, at the end of the milestone, end-to-end tests) and a summary. Nothing is committed until I have read it and said yes.
+
+When a choice comes up that I care about, it is written down as a lettered decision in the plan. For custom attributes, that meant decisions on things like how numbers are stored, whether an attribute can be required, and what happens to existing values when a definition is deleted.
+
+## Definition of done
+
+Every milestone shares the same definition of done: the acceptance criteria are met and demonstrated, all checks pass, schema changes come with migrations, the documentation matches the code, there are no secrets or personal data in the repository, and I have approved the commits.
+
+<NeedsInput title="What I've learned so far">
+
+What has this way of working made easier, and what has it made slower? Is there anything I would change before the next project?
+
+</NeedsInput>

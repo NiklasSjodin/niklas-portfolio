@@ -28,7 +28,17 @@ const interests: Interest[] = [
   {
     index: "02",
     title: "Technology beyond work",
-    body: "Smart home automation is what I experiment with most outside my day job. I enjoy finding clever ways to connect everyday devices with Home Assistant.",
+    body: (
+      <>
+        Smart home automation is what I experiment with most outside my day
+        job. I enjoy finding clever ways to connect everyday devices with Home
+        Assistant. I also build apps for home, like{" "}
+        <Link href="/projects/home-inventory" className="text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne">
+          Home Inventory
+        </Link>
+        , a local-first record of everything we own.
+      </>
+    ),
     icon: House,
   },
   {
@@ -118,6 +128,18 @@ export default function AboutPage() {
             <p>
               I like integrations that fail loudly, are easy to debug and are
               boring to operate.
+            </p>
+            <p>
+              I also build internal tools for the people around me.{" "}
+              <Link href="/projects/devops-wrapped" className="text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne">
+                DevOps Wrapped
+              </Link>{" "}
+              and{" "}
+              <Link href="/projects/backlog-wrapped" className="text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne">
+                Backlog Wrapped
+              </Link>{" "}
+              turn a year of Azure DevOps and Jira activity into a recap a
+              team can look back on and share.
             </p>
           </div>
         </div>

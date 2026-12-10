@@ -6,6 +6,7 @@ export const professionalSkills = [
   "Docker",
   "SQL / PostgreSQL",
   "Azure DevOps (CI/CD)",
+  "Next.js & TypeScript",
   "System integrations",
   "Automated testing",
 ] as const;

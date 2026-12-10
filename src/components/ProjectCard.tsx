@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
+  projectContextLabels,
   projectStatusLabels,
   type Project,
+  type ProjectContext,
   type ProjectStatus,
 } from "@/types/project";
 
@@ -17,6 +19,15 @@ export function ProjectStatusLabel({ status }: { status: ProjectStatus }) {
   return (
     <span className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
       {projectStatusLabels[status]}
+    </span>
+  );
+}
+
+/** "Work" or "Personal", as a small outlined badge. */
+export function ProjectContextBadge({ context }: { context: ProjectContext }) {
+  return (
+    <span className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.15em] text-text-muted uppercase">
+      {projectContextLabels[context]}
     </span>
   );
 }
@@ -55,7 +66,7 @@ export function ProjectTags({ tags }: { tags: readonly string[] }) {
  */
 export function ProjectCard({ project, headingLevel: Heading = "h2" }: ProjectCardProps) {
   // Decorative: the card's title already names the project.
-  const cover = project.images?.[0];
+  const cover = project.cover ?? project.images?.[0];
 
   return (
     <article className="group relative flex h-full flex-col rounded-lg border border-border bg-surface p-7 transition-colors duration-300 hover:border-accent sm:p-9">
@@ -73,6 +84,7 @@ export function ProjectCard({ project, headingLevel: Heading = "h2" }: ProjectCa
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <ProjectStatusLabel status={project.status} />
+          <ProjectContextBadge context={project.context} />
           {project.sample ? <ProjectSampleBadge /> : null}
         </div>
         <ArrowUpRight

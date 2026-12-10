@@ -3,6 +3,7 @@ import {
   projects as projectContent,
 } from "@/content/projects";
 import {
+  projectContexts,
   projectStatuses,
   type Project,
   type ProjectImage,
@@ -75,6 +76,15 @@ function readProject(project: Project, seen: Set<string>): Project {
   if (!(projectStatuses as readonly string[]).includes(project.status)) {
     return invalid(slug, `"status" must be one of: ${projectStatuses.join(", ")}.`);
   }
+  if (!(projectContexts as readonly string[]).includes(project.context)) {
+    return invalid(slug, `"context" must be one of: ${projectContexts.join(", ")}.`);
+  }
+  if (!Number.isInteger(project.year) || project.year < 2000 || project.year > 2100) {
+    return invalid(slug, `"year" must be a four-digit year.`);
+  }
+  if (project.cover !== undefined && !isValidImage(project.cover)) {
+    return invalid(slug, `"cover" ${IMAGE_RULE}`);
+  }
   if (typeof project.sample !== "boolean") {
     return invalid(slug, `"sample" must be true or false.`);
   }
@@ -119,10 +129,13 @@ function readProject(project: Project, seen: Set<string>): Project {
     summary: requireText(slug, project.summary, "summary"),
     description: requireText(slug, project.description, "description"),
     status: project.status,
+    context: project.context,
+    year: project.year,
     sample: project.sample,
     tags: project.tags.map((tag) => tag.trim()),
     ...(project.sections ? { sections: project.sections } : {}),
     ...(project.images ? { images: project.images } : {}),
+    ...(project.cover ? { cover: project.cover } : {}),
     ...(project.outline ? { outline: project.outline.map((item) => item.trim()) } : {}),
     ...(links ? { links } : {}),
   };

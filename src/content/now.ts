@@ -14,22 +14,6 @@ export type NowItem = {
   href?: string;
 };
 
-/**
- * The most recent ice cream tasting, shown on the homepage when set.
- * Leave it `undefined` until there is a real entry from Glass Atlas.
- */
-export type Tasting = {
-  product: string;
-  brand?: string;
-  /** Overall score out of `outOf`. */
-  score: number;
-  outOf: number;
-  /** ISO date, `YYYY-MM-DD`. */
-  date: string;
-  /** A short tasting note, in quotes on the page. */
-  note?: string;
-};
-
 export const nowUpdated = "2026-12-10";
 
 export const nowItems: NowItem[] = [
@@ -60,5 +44,3 @@ export const nowItems: NowItem[] = [
       "Strength training, working towards getting a little stronger and more consistent.",
   },
 ];
-
-export const latestTasting: Tasting | undefined = undefined;

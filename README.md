@@ -37,7 +37,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/components` — reusable UI (`Container`, `Button`, `Section`, navigation, note and project components)
 - `src/content/notes` — Notes, one `.mdx` file per note
 - `src/content/projects.ts` — project entries
-- `src/content/now.ts` — the "Currently" list (homepage and `/now`) and the latest ice cream tasting
+- `src/content/now.ts` — the "Currently" list (homepage and `/now`)
 - `src/types/project.ts` — the `Project` model
 - `src/lib` — shared constants (navigation, site), the notes/projects loaders, and the share-image renderer
 - `src/app/opengraph-image.tsx`, `src/app/*/[slug]/opengraph-image.tsx` — link preview images
@@ -86,8 +86,11 @@ not exist.
 ## Editing projects
 
 Projects live in `src/content/projects.ts`, in display order. The `slug` is
-the URL (`developer-assistant` is `/projects/developer-assistant`). Set
-`sample` to `false` once an entry describes real work. Add `links.github` or
+the URL (`developer-assistant` is `/projects/developer-assistant`). Every
+project has a `context` (`"work"` or `"personal"`, shown as a badge on cards)
+and a `year`; both appear in the facts box at the top of the project page,
+with the status and tags. Set `sample` to `false` once an entry describes real
+work. Add `links.github` or
 `links.demo` only when that URL exists; leave them out otherwise. Invalid
 entries fail the build and name the slug.
 
@@ -96,15 +99,23 @@ A project page can have a write-up and screenshots:
 - `sections`: `{ heading, body, image? }` blocks; separate paragraphs in `body`
   with a blank line. An optional `image` is shown under that section's text.
 - `images`: `{ src, alt, width, height, caption? }` screenshots shown at the top
-  of the page. The first one is also the cover on project cards. Put the files
-  in `public/projects/<slug>/` and use `src: "/projects/<slug>/file.jpg"`;
-  `width` and `height` are the file's pixel size.
+  of the page. The first one is also the cover on project cards, unless
+  `cover` is set. Put the files in `public/projects/<slug>/` and use
+  `src: "/projects/<slug>/file.jpg"`; `width` and `height` are the file's pixel
+  size.
+- `cover`: an optional image for the project card, for when the top of the
+  first screenshot is not the most telling part. Cards crop it to 16:10 from
+  the top.
 
-## Now page and tasting
+Screenshots on project pages open at full size when clicked.
 
-Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. Set
-`latestTasting` to a real Glass Atlas entry to show a "Latest tasting" card on
-the homepage; it is hidden while `undefined`.
+`featuredProjectSlugs` at the top of the file picks the projects shown under
+"From the workshop" on the homepage, in that order.
+
+## Now page
+
+Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. The
+homepage shows the first item and the date; `/now` shows the whole list.
 
 ## Contact email
 

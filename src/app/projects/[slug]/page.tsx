@@ -11,7 +11,8 @@ import {
 import { ProjectFigure } from "@/components/ProjectFigure";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { Section } from "@/components/Section";
-import { getProjectBySlug, getProjectSlugs } from "@/lib/projects";
+import { getProjectBySlug, getProjectSlugs, type Project } from "@/lib/projects";
+import { projectContextLabels, projectStatusLabels } from "@/types/project";
 import { siteName, siteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -108,11 +109,7 @@ async function ProjectArticle({
           {project.description}
         </p>
 
-        {project.tags.length > 0 ? (
-          <div className="mt-8 border-y border-border py-4">
-            <ProjectTags tags={project.tags} />
-          </div>
-        ) : null}
+        <ProjectFacts project={project} />
 
         {project.images && project.images.length > 0 ? (
           <div className="mt-12 space-y-10">
@@ -176,6 +173,37 @@ async function ProjectArticle({
 
         <ProjectLinks links={project.links} />
       </article>
+  );
+}
+
+/** Year, work or personal, status and stack, at a glance. */
+function ProjectFacts({ project }: { project: Project }) {
+  const term = "font-mono text-xs tracking-[0.2em] text-accent uppercase";
+  const value = "mt-2 text-text";
+
+  return (
+    <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-[auto_auto_auto_1fr] sm:gap-x-10">
+      <div>
+        <dt className={term}>Year</dt>
+        <dd className={value}>{project.year}</dd>
+      </div>
+      <div>
+        <dt className={term}>Type</dt>
+        <dd className={value}>{projectContextLabels[project.context]}</dd>
+      </div>
+      <div>
+        <dt className={term}>Status</dt>
+        <dd className={value}>{projectStatusLabels[project.status]}</dd>
+      </div>
+      {project.tags.length > 0 ? (
+        <div className="col-span-2 sm:col-span-1">
+          <dt className={term}>Stack</dt>
+          <dd className="mt-2.5">
+            <ProjectTags tags={project.tags} />
+          </dd>
+        </div>
+      ) : null}
+    </dl>
   );
 }
 

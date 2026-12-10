@@ -22,8 +22,16 @@ export const projects: readonly Project[] = [
     description:
       "A local-first household inventory app. It starts with the Christmas decorations and is designed to grow to cover the whole home, with nested categories, tags, individual and grouped items, photos and storage locations. Next.js and Prisma on top of PostgreSQL, all running on my own computer.",
     status: "in-progress",
+    context: "personal",
+    year: 2026,
     sample: false,
     tags: ["nextjs", "typescript", "prisma", "postgresql", "testing"],
+    cover: {
+      src: "/projects/home-inventory/cover.jpg",
+      alt: "A Home Inventory item with custom attributes for material, purchase date, diameter and finish, above three photos of red baubles.",
+      width: 1960,
+      height: 1225,
+    },
     images: [
       {
         src: "/projects/home-inventory/inventory.jpg",
@@ -97,6 +105,8 @@ export const projects: readonly Project[] = [
     description:
       "A private, single-user app for cataloguing ice cream and keeping a tasting journal. Every scoop gets a weighted score, and the dashboard turns the journal into rankings, price history and preference insights. Next.js on the front, ASP.NET Core on .NET 10 behind it, PostgreSQL underneath.",
     status: "completed",
+    context: "personal",
+    year: 2026,
     sample: false,
     tags: ["nextjs", "dotnet", "postgresql", "full-stack", "testing"],
     images: [
@@ -161,6 +171,8 @@ export const projects: readonly Project[] = [
     description:
       "DevOps Wrapped turns a developer's year in Azure DevOps into an animated story of about 13 slides and a studio of shareable cards, with an optional team mode. A C# .NET tool fetches the data locally, and a framework-free web page computes everything in the browser.",
     status: "completed",
+    context: "work",
+    year: 2026,
     sample: false,
     tags: ["dotnet", "csharp", "javascript", "azure-devops", "privacy"],
     images: [
@@ -220,6 +232,8 @@ export const projects: readonly Project[] = [
     description:
       "Backlog Wrapped turns a year of Jira activity into a story-style recap for product owners, analysts and their team, with an optional link to the code in Azure DevOps. A .NET tool fetches and computes everything locally, and a framework-free page presents it.",
     status: "completed",
+    context: "work",
+    year: 2026,
     sample: false,
     tags: ["dotnet", "csharp", "javascript", "jira", "azure-devops"],
     images: [
@@ -265,23 +279,6 @@ export const projects: readonly Project[] = [
         heading: "Where it stands",
         body: "Version 1.0.12 is published to the internal feed and documented on the team wiki. One cross-functional team uses it: product owners, a business analyst and a developer, who share the result as a zip and open it locally.\n\nNext up are personal thank-you notes from the team, shown inside each person's story. After feedback from the first users, I'll decide whether to ship a self-contained Windows executable so nobody needs the .NET SDK. A hosted version behind sign-in is an option for later, if other teams pick it up. The code is internal, so there is no public repository.",
       },
-    ],
-  },
-  {
-    slug: "smart-home-automation",
-    title: "Smart Home Automation",
-    summary:
-      "Sample entry. A project exploring practical home automation and integrations, still to be written up.",
-    description:
-      "Sample outline for Smart Home Automation, a project exploring practical home automation and integrations. The real setup and results are not written yet.",
-    status: "experiment",
-    sample: true,
-    tags: ["home-assistant", "automation"],
-    outline: [
-      "What is being explored, and what should stay manual.",
-      "What actually runs today, if anything.",
-      "Devices, protocols and where it is hosted.",
-      "What changed after using it for a while.",
     ],
   },
 ];

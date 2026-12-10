@@ -6,7 +6,7 @@ import { getAllProjects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Projects by Niklas Sjödin — what each build is, how it is built and where it stands.",
+    "Projects by Niklas Sjödin, from work and from spare time: what each build is, how it is built and where it stands.",
   alternates: { canonical: "/projects" },
 };
 
@@ -27,8 +27,8 @@ export default function ProjectsPage() {
           Projects
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-text-muted">
-          Things I build and explore in my own time. Each entry is a short
-          account of what it is and where it stands.
+          Things I&apos;ve built, at work and in my own time. Each entry is a
+          short account of what it is, how it is built and where it stands.
         </p>
         {hasSamples ? (
           <p className="mt-4 text-sm leading-relaxed text-text-muted">
