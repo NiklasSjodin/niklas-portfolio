@@ -67,7 +67,7 @@ export default function AboutPage() {
   return (
     <>
       <Section ariaLabelledBy="about-heading" className="pt-14 sm:pt-20">
-        <div className="grid gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:items-start lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-20">
+        <div className="grid gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-20">
           <div>
             <p className="mb-6 font-mono text-xs tracking-[0.22em] text-accent uppercase">
               About
@@ -95,7 +95,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <figure className="m-0 mx-auto w-full max-w-64 md:mx-0 md:mt-14 md:max-w-none">
+          <figure className="m-0 mx-auto w-full max-w-64 md:mx-0 md:max-w-none">
             <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-surface">
               <Image
                 src="/niklas.jpg"
