@@ -1,3 +1,5 @@
+import type { ProjectImage } from "@/types/project";
+
 /**
  * Lab: smaller experiments that don't need a full case study.
  *
@@ -38,6 +40,11 @@ export type LabEntry = {
   /** One or two sentences: what it is and what it does. */
   summary: string;
   status: LabStatus;
+  /**
+   * Optional screenshots or mock-ups, shown at the top of the entry page. The
+   * first one is also the cover on the Lab card.
+   */
+  images?: ProjectImage[];
   /** Optional write-up. With sections, the entry gets its own page. */
   sections?: LabSection[];
   draft: boolean;
@@ -52,6 +59,16 @@ export const labEntries: readonly LabEntry[] = [
       "Automating household lighting based on environmental conditions and predefined rules. The goal is to create a more intelligent lighting setup that adapts to changing conditions without requiring manual interaction.",
     status: "in-use",
     draft: false,
+    images: [
+      {
+        src: "/lab/smarter-lighting/lighting.jpg",
+        alt: "Mock-up of a Home Assistant lighting view: two cards at the top, All contacts and Movie night, then light and plug cards grouped by room: living room, kitchen, office, bedroom, hallway and balcony.",
+        width: 2400,
+        height: 1810,
+        caption:
+          "A mock-up of the lighting view, recreated with invented device names. Quick actions at the top, then the lights grouped by room.",
+      },
+    ],
     sections: [
       {
         heading: "The idea",
@@ -121,6 +138,16 @@ export const labEntries: readonly LabEntry[] = [
       "Customizing the Home Assistant interface to make everyday smart-home interactions simpler and more intuitive. Combining compact controls, contextual popups and device integrations to create a cleaner dashboard.",
     status: "in-use",
     draft: false,
+    images: [
+      {
+        src: "/lab/home-assistant-dashboard/dashboard.jpg",
+        alt: "Mock-up of a Home Assistant dashboard: eight cards for Lighting, House, Climate, Media, Network, Security, Cleaning and System; a room overview with a room picker showing lights, power, temperature and a warning; an Auto lighting chip; now playing on a speaker; TV status; a recommended playlist; and four camera feeds.",
+        width: 2400,
+        height: 1424,
+        caption:
+          "A mock-up of the dashboard, recreated with invented names and values. Area cards at the top, a room overview with a room picker, then media and cameras.",
+      },
+    ],
     sections: [
       {
         heading: "The idea",

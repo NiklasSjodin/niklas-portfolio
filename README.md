@@ -124,12 +124,15 @@ alternates sides from one project to the next. On the homepage and on
 ## Lab
 
 `src/content/lab.ts` holds smaller experiments that don't need a full case
-study: `{ slug, title, topics, summary, status, sections?, draft }`. `status`
+study: `{ slug, title, topics, summary, status, images?, sections?, draft }`. `status`
 is `"experiment"`, `"in-progress"` or `"in-use"`. They are shown as cards on
 `/lab`, which sits after Projects in the menu. An entry with `sections` gets
 its own page at `/lab/<slug>` and its card links there. Each section is a
 `heading` plus `content`: strings are paragraphs, and `{ items: [{ label?, text }] }`
 is a bullet list (`label` is shown in bold before the text).
+`images` take the same shape as project screenshots; put the files in
+`public/lab/<slug>/`. The first image is also the cover on the Lab card. The
+two Home Assistant images are mock-ups with invented names, not screenshots.
 
 Entries with `draft: true` follow the same rule as other drafts: visible while
 developing or with `SHOW_DRAFTS=true`, left out of production. Like Notes, the

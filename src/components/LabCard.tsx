@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProjectSampleBadge, ProjectStack } from "@/components/ProjectCard";
@@ -6,9 +7,21 @@ import { hasLabPage, labStatusLabels, type LabEntry } from "@/lib/lab";
 /** A small card for one Lab experiment. The whole card links when it has a page. */
 export function LabCard({ entry }: { entry: LabEntry }) {
   const linked = hasLabPage(entry);
+  const cover = entry.images?.[0];
 
   return (
     <li className="group relative flex flex-col rounded-2xl border border-border bg-surface/40 p-6 transition-colors hover:border-accent/50 sm:p-7">
+      {cover ? (
+        <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-xl border border-border">
+          <Image
+            src={cover.src}
+            alt=""
+            fill
+            sizes="(min-width: 640px) 34rem, 100vw"
+            className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
           {labStatusLabels[entry.status]}

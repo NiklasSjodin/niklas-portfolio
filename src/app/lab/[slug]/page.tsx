@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { ProjectSampleBadge } from "@/components/ProjectCard";
+import { ProjectFigure } from "@/components/ProjectFigure";
 import { Section } from "@/components/Section";
 import {
   getLabEntryBySlug,
@@ -100,7 +101,15 @@ async function LabArticle({ params }: Pick<PageProps<"/lab/[slug]">, "params">) 
         {entry.summary}
       </p>
 
-      <div className="mt-10 border-t border-border" />
+      {entry.images && entry.images.length > 0 ? (
+        <div className="mt-10 space-y-10">
+          {entry.images.map((image, position) => (
+            <ProjectFigure key={image.src} image={image} priority={position === 0} />
+          ))}
+        </div>
+      ) : (
+        <div className="mt-10 border-t border-border" />
+      )}
 
       {entry.sections?.map((section, position) => (
         <LabSectionBlock key={section.heading} section={section} position={position} />
