@@ -27,9 +27,9 @@ export const projects: readonly Project[] = [
     images: [
       {
         src: "/projects/home-inventory/inventory.jpg",
-        alt: "The Home Inventory list view, in Swedish: search, filters for category, owner, condition, type and tags, and a list of Christmas decorations with their owner, category and tags.",
+        alt: "The Home Inventory list view, in Swedish: search, filters for category, owner, condition, type, tags and custom attributes, and a list of Christmas decorations with photo thumbnails, owner, category and tags.",
         width: 2560,
-        height: 1960,
+        height: 2620,
         caption: "The inventory list. The app is in Swedish, and all screenshots use demo data, not our real inventory.",
       },
     ],
