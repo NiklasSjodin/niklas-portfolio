@@ -110,7 +110,7 @@ export default async function HomePage() {
           className="pointer-events-none absolute -top-72 left-1/2 -z-10 h-[34rem] w-full max-w-4xl -translate-x-1/2 rounded-full bg-accent/10 blur-[80px] sm:blur-[120px]"
         />
         <Container>
-          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-end md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
             <div>
               <p className={kicker}>Backend engineer · C# / .NET</p>
               <h1
