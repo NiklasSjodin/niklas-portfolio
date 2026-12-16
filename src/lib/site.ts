@@ -31,3 +31,10 @@ export const siteContact: {
   github: "https://github.com/NiklasSjodin",
 };
 
+
+/**
+ * Seasonal decorations: hero snow with a header toggle, Advent candles on the
+ * homepage and a greeting in the footer. Set to `undefined` to take them all
+ * down, e.g. after Tjugondag Knut (13 January).
+ */
+export const siteSeason: "christmas" | undefined = "christmas";

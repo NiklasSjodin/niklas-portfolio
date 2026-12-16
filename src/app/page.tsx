@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { AdventCandles } from "@/components/AdventCandles";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { Snowfall } from "@/components/Snowfall";
 import {
   ProjectContextBadge,
   ProjectStack,
@@ -13,7 +15,7 @@ import { nowItems } from "@/content/now";
 import { skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
 import { getAllProjects, type Project } from "@/lib/projects";
-import { siteAvailability, siteContact, siteName } from "@/lib/site";
+import { siteAvailability, siteContact, siteName, siteSeason } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: {
@@ -106,6 +108,7 @@ export default async function HomePage() {
           aria-hidden
           className="pointer-events-none absolute -top-72 left-1/2 -z-10 h-[34rem] w-full max-w-4xl -translate-x-1/2 rounded-full bg-accent/10 blur-[80px] sm:blur-[120px]"
         />
+        {siteSeason === "christmas" ? <Snowfall /> : null}
         <Container>
           <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
             <div>
@@ -194,6 +197,7 @@ export default async function HomePage() {
                 </span>
               </p>
             ) : null}
+            {siteSeason === "christmas" ? <AdventCandles /> : null}
           </div>
         </Container>
       </section>
