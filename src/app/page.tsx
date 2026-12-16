@@ -109,73 +109,77 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section aria-labelledby="hero-heading" className="relative overflow-x-clip pt-12 pb-12 sm:pt-20 sm:pb-16">
+      <section aria-labelledby="hero-heading" className="relative overflow-x-clip pb-12 sm:pb-16">
         <div
           aria-hidden
           className="pointer-events-none absolute -top-72 left-1/2 -z-10 h-[34rem] w-full max-w-4xl -translate-x-1/2 rounded-full bg-accent/10 blur-[80px] sm:blur-[120px]"
         />
         {siteSeason === "christmas" ? (
-          <>
-            {/* A warm, candlelit glow behind the portrait for the season. */}
-            <div
-              aria-hidden
-              className="seasonal pointer-events-none absolute top-24 right-[-20%] -z-10 size-[24rem] rounded-full bg-champagne/15 blur-[90px] sm:right-[-5%] sm:size-[30rem] sm:blur-[110px]"
-            />
-            <Snowfall />
-          </>
+          // A warm, candlelit glow behind the portrait for the season.
+          <div
+            aria-hidden
+            className="seasonal pointer-events-none absolute top-24 right-[-20%] -z-10 size-[24rem] rounded-full bg-champagne/15 blur-[90px] sm:right-[-5%] sm:size-[30rem] sm:blur-[110px]"
+          />
         ) : null}
-        <Container>
-          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
-            <div>
-              <p className={kicker}>Backend engineer · C# / .NET</p>
-              <h1
-                id="hero-heading"
-                className="mt-6 font-display text-6xl leading-[0.92] tracking-tight text-text sm:text-7xl lg:text-8xl"
-              >
-                Hi, I’m Niklas.
-                <br />
-                <span className="text-champagne">I build things that work.</span>
-              </h1>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-muted">
-                Most of my days involve building backend services, APIs and
-                integrations with <span className="text-text">C# and .NET</span>.
-                Outside work, I build personal tools, experiment with automation
-                and occasionally take ice cream ratings more seriously than
-                necessary.
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Button href="/about" variant="champagne">
-                  About me
-                  <ArrowRight aria-hidden size={16} />
-                </Button>
-                <Button href={siteContact.linkedin} variant="secondary" external>
-                  LinkedIn profile
-                  <ArrowUpRight aria-hidden size={16} />
-                </Button>
+        {/* The snow falls over this part and lands on the snowbank below it. */}
+        <div className="relative pt-12 pb-14 sm:pt-20 sm:pb-20">
+          {siteSeason === "christmas" ? <Snowfall /> : null}
+          <Container>
+            <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
+              <div>
+                <p className={kicker}>Backend engineer · C# / .NET</p>
+                <h1
+                  id="hero-heading"
+                  className="mt-6 font-display text-6xl leading-[0.92] tracking-tight text-text sm:text-7xl lg:text-8xl"
+                >
+                  Hi, I’m Niklas.
+                  <br />
+                  <span className="text-champagne">I build things that work.</span>
+                </h1>
+                <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-muted">
+                  Most of my days involve building backend services, APIs and
+                  integrations with <span className="text-text">C# and .NET</span>.
+                  Outside work, I build personal tools, experiment with automation
+                  and occasionally take ice cream ratings more seriously than
+                  necessary.
+                </p>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Button href="/about" variant="champagne">
+                    About me
+                    <ArrowRight aria-hidden size={16} />
+                  </Button>
+                  <Button href={siteContact.linkedin} variant="secondary" external>
+                    LinkedIn profile
+                    <ArrowUpRight aria-hidden size={16} />
+                  </Button>
+                </div>
               </div>
+
+              <figure className="m-0 mx-auto w-full max-w-64 md:mx-0 md:max-w-none">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-surface">
+                  <Image
+                    src="/niklas.jpg"
+                    alt="Portrait of Niklas Sjödin"
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 17rem, (min-width: 768px) 15rem, 100vw"
+                    className="object-cover object-[center_20%]"
+                  />
+                </div>
+                {siteAvailability ? (
+                  <figcaption className="mt-3 flex items-center gap-2 text-sm text-text-muted">
+                    <span aria-hidden className="size-2 rounded-full bg-accent" />
+                    {siteAvailability}
+                  </figcaption>
+                ) : null}
+              </figure>
             </div>
 
-            <figure className="m-0 mx-auto w-full max-w-64 md:mx-0 md:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-surface">
-                <Image
-                  src="/niklas.jpg"
-                  alt="Portrait of Niklas Sjödin"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 17rem, (min-width: 768px) 15rem, 100vw"
-                  className="object-cover object-[center_20%]"
-                />
-              </div>
-              {siteAvailability ? (
-                <figcaption className="mt-3 flex items-center gap-2 text-sm text-text-muted">
-                  <span aria-hidden className="size-2 rounded-full bg-accent" />
-                  {siteAvailability}
-                </figcaption>
-              ) : null}
-            </figure>
-          </div>
+          </Container>
+        </div>
 
-          <div className="relative mt-14 flex flex-col gap-3 border-y border-border py-5 font-mono text-[0.8125rem] text-text-muted sm:mt-20 lg:flex-row lg:items-center lg:gap-10">
+        <Container>
+          <div className="relative flex flex-col gap-3 border-y border-border py-5 font-mono text-[0.8125rem] text-text-muted lg:flex-row lg:items-center lg:gap-10">
             {siteSeason === "christmas" ? <Snowbank /> : null}
             <p>
               <span className="text-text">Every day</span>{" "}

@@ -97,8 +97,13 @@
     color: color-mix(in srgb, var(--berry) 80%, transparent);
   }
 
+  .greeting-star {
+    animation: star-twinkle 2.8s ease-in-out infinite alternate;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .advent-flame.bg-champagne,
+    .greeting-star,
     .holiday-bulb {
       animation: none;
     }
@@ -143,12 +148,18 @@ html[data-season="off"] .unseasonal {
   }
 }
 
+/* Flakes fall to the bottom of their area and melt into the snowbank there. */
 @keyframes snow-fall {
-  from {
+  0% {
     transform: translateY(-100%);
+    opacity: 1;
   }
-  to {
+  96% {
+    opacity: 1;
+  }
+  100% {
     transform: translateY(0);
+    opacity: 0;
   }
 }
 
@@ -158,6 +169,15 @@ html[data-season="off"] .unseasonal {
   }
   to {
     transform: translateX(var(--flake-sway));
+  }
+}
+
+@keyframes star-twinkle {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0.25;
   }
 }
 
