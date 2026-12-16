@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { AdventCandles } from "@/components/AdventCandles";
 import { Button } from "@/components/Button";
@@ -190,8 +191,17 @@ export default async function HomePage() {
           <div className="relative flex flex-col gap-3 border-y border-border py-5 font-mono text-[0.8125rem] text-text-muted lg:flex-row lg:items-center lg:gap-10">
             {siteSeason === "christmas" ? <Snowbank /> : null}
             <p>
-              <span className="text-text">Every day</span>{" "}
-              {dailySkills.join(" · ")}
+              <span className="text-text">Every day</span>
+              {/* Lines break between skills, never inside one. */}
+              {dailySkills.map((skill, position) => (
+                <Fragment key={skill}>
+                  {" "}
+                  <span className="whitespace-nowrap">
+                    {position > 0 ? "· " : ""}
+                    {skill}
+                  </span>
+                </Fragment>
+              ))}
             </p>
             {focus && progress ? (
               <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -273,7 +283,7 @@ export default async function HomePage() {
       {/* About and contact */}
       <section aria-label="How I work and contact" className="border-t border-border py-16 sm:py-24">
         <Container className="grid gap-4 md:grid-cols-2 md:gap-6">
-          <div className="flex flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
+          <div className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
             <p className={kicker}>How I work</p>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
               Integrations that fail loudly and are{" "}
@@ -301,13 +311,13 @@ export default async function HomePage() {
               </div>
             ))}
             <p className="mt-auto pt-8">
-              <Link href="/about" className={textLink}>
+              <Link href="/about" className={`inline-flex min-h-6 items-center ${textLink}`}>
                 More about me
               </Link>
             </p>
           </div>
 
-          <div className="flex flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
+          <div className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
             <p className={kicker}>Contact</p>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
               Have something in mind?
@@ -318,7 +328,7 @@ export default async function HomePage() {
             <ul className="mt-auto flex flex-col gap-3 pt-8 text-lg">
               {siteEmail ? (
                 <li>
-                  <EmailLink {...siteEmail} className={`inline-flex items-center gap-3 ${textLink}`}>
+                  <EmailLink {...siteEmail} className={`inline-flex items-center gap-3 [overflow-wrap:anywhere] ${textLink}`}>
                     <Mail aria-hidden size={18} />
                     <EmailText {...siteEmail} />
                   </EmailLink>

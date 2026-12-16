@@ -82,7 +82,7 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-mono text-sm tracking-[0.18em] text-champagne uppercase transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex min-h-6 items-center font-mono text-sm tracking-[0.18em] text-champagne uppercase transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           onClick={() => setOpen(false)}
         >
           {siteName}
