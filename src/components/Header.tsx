@@ -37,15 +37,12 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
   const blendWithPage = pathname === "/" && !open && !scrolled;
-  // The snow only falls on the homepage hero, so its button and the string
-  // of lights live there too.
+  // The snow only falls on the homepage hero, so its button lives there too.
   const showSnowToggle = season === "christmas" && pathname === "/";
+  // The string of lights hangs under the header on every page.
+  const showLights = season === "christmas" && !open && !scrolled;
 
   useEffect(() => {
-    if (pathname !== "/") {
-      return;
-    }
-
     const onScroll = () => setScrolled(window.scrollY > 12);
     const frame = requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -54,7 +51,7 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [pathname]);
+  }, [pathname]); // Re-check after each navigation, which usually scrolls to the top.
 
   useEffect(() => {
     if (!open) {
@@ -125,7 +122,7 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
       </Container>
 
       {/* Only at the top of the page, so the lights never hang over the content. */}
-      {showSnowToggle && !open && !scrolled ? <HolidayLights /> : null}
+      {showLights ? <HolidayLights /> : null}
 
       {open ? (
         <div id={menuId} className="border-t border-border bg-surface md:hidden">
