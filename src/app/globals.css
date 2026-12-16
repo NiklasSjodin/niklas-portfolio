@@ -106,6 +106,11 @@
     animation: sleigh-fly 34s linear -6s infinite;
   }
 
+  .sleigh-wave {
+    transform-origin: 50% 60%;
+    animation: sleigh-wave 7s linear infinite;
+  }
+
   .sleigh-bob {
     animation: sleigh-bob 1.6s ease-in-out infinite alternate;
   }
@@ -118,6 +123,7 @@
     .advent-flame.bg-champagne,
     .greeting-star,
     .sleigh-bob,
+    .sleigh-wave,
     .holiday-bulb {
       animation: none;
     }
@@ -193,13 +199,55 @@ html[data-season="off"] .unseasonal {
 
 @keyframes sleigh-fly {
   0% {
-    transform: translate(-10rem, 1.5rem);
+    transform: translateX(-10rem);
   }
-  70% {
-    transform: translate(calc(100vw + 2rem), -0.5rem);
+  70%,
+  100% {
+    transform: translateX(calc(100vw + 2rem));
+  }
+}
+
+/* One swoop: climb, level out, dive, level out. Height follows a sine and the
+ * tilt follows its slope, so the nose points where the sleigh is heading. */
+@keyframes sleigh-wave {
+  0% {
+    transform: translateY(0) rotate(-7deg);
+  }
+  8.33% {
+    transform: translateY(-0.4rem) rotate(-6.06deg);
+  }
+  16.67% {
+    transform: translateY(-0.69rem) rotate(-3.5deg);
+  }
+  25% {
+    transform: translateY(-0.8rem) rotate(0deg);
+  }
+  33.33% {
+    transform: translateY(-0.69rem) rotate(3.5deg);
+  }
+  41.67% {
+    transform: translateY(-0.4rem) rotate(6.06deg);
+  }
+  50% {
+    transform: translateY(0) rotate(7deg);
+  }
+  58.33% {
+    transform: translateY(0.4rem) rotate(6.06deg);
+  }
+  66.67% {
+    transform: translateY(0.69rem) rotate(3.5deg);
+  }
+  75% {
+    transform: translateY(0.8rem) rotate(0deg);
+  }
+  83.33% {
+    transform: translateY(0.69rem) rotate(-3.5deg);
+  }
+  91.67% {
+    transform: translateY(0.4rem) rotate(-6.06deg);
   }
   100% {
-    transform: translate(calc(100vw + 2rem), -0.5rem);
+    transform: translateY(0) rotate(-7deg);
   }
 }
 
