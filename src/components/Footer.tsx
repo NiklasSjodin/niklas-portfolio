@@ -19,7 +19,7 @@ export function Footer({ hasNotes, season }: FooterProps) {
         <p>
           © 2026 {siteName}.
           {season === "christmas" ? (
-            <span className="text-champagne"> God Jul!</span>
+            <span className="seasonal text-champagne"> Merry Christmas!</span>
           ) : null}
         </p>
         <nav aria-label="Contact and feeds" className="flex flex-wrap items-center gap-x-5 gap-y-2">

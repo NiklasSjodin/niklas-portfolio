@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { Container } from "@/components/Container";
+import { HolidayLights } from "@/components/HolidayLights";
 import { SnowToggle } from "@/components/SnowToggle";
 import type { NavItem } from "@/lib/navigation";
 import { siteName, siteSeason } from "@/lib/site";
@@ -31,7 +32,8 @@ export function Header({ navItems }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
   const blendWithPage = pathname === "/" && !open && !scrolled;
-  // The snow only falls on the homepage hero, so the toggle lives there too.
+  // The snow only falls on the homepage hero, so its button and the string
+  // of lights live there too.
   const showSnowToggle = siteSeason === "christmas" && pathname === "/";
 
   useEffect(() => {
@@ -116,6 +118,9 @@ export function Header({ navItems }: HeaderProps) {
           </button>
         </div>
       </Container>
+
+      {/* Only at the top of the page, so the lights never hang over the content. */}
+      {showSnowToggle && !open && !scrolled ? <HolidayLights /> : null}
 
       {open ? (
         <div id={menuId} className="border-t border-border bg-surface md:hidden">

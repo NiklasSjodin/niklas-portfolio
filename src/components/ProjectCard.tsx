@@ -58,7 +58,7 @@ export function ProjectStack({
 /** Small badge for a project that fits the Christmas season. */
 export function ProjectSeasonalBadge() {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-berry/70 px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.15em] text-text uppercase">
+    <span className="seasonal inline-flex items-center gap-1.5 rounded-full border border-berry/70 px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.15em] text-text uppercase">
       <span aria-hidden className="size-1.5 rounded-full bg-berry" />
       In season
     </span>
@@ -74,7 +74,7 @@ export function ProjectSeasonalNote({
   className?: string;
 }) {
   return (
-    <p className={`flex items-start gap-2.5 text-sm leading-relaxed text-champagne ${className}`}>
+    <p className={`seasonal flex items-start gap-2.5 text-sm leading-relaxed text-champagne ${className}`}>
       <Snowflake aria-hidden size={16} className="mt-0.5 shrink-0" />
       {text}
     </p>

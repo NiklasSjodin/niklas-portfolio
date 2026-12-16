@@ -4,7 +4,9 @@ import { ArrowRight, Home } from "lucide-react";
 import { Button } from "@/components/Button";
 import { ProjectStatusLabel } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
+import { Snowfall } from "@/components/Snowfall";
 import { getAllProjects } from "@/lib/projects";
+import { siteSeason } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -13,9 +15,11 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   const projects = getAllProjects().slice(0, 3);
+  const seasonal = siteSeason === "christmas";
 
   return (
-    <Section ariaLabelledBy="not-found-heading">
+    <Section ariaLabelledBy="not-found-heading" className="relative overflow-hidden">
+      {seasonal ? <Snowfall /> : null}
       <div className="max-w-2xl">
         <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
           404 · Page not found
@@ -24,7 +28,14 @@ export default function NotFound() {
           id="not-found-heading"
           className="font-display text-4xl tracking-tight text-text sm:text-5xl"
         >
-          That page isn&rsquo;t here.
+          {seasonal ? (
+            <>
+              <span className="seasonal">This page is out delivering presents.</span>
+              <span className="unseasonal">That page isn&rsquo;t here.</span>
+            </>
+          ) : (
+            <>That page isn&rsquo;t here.</>
+          )}
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-text-muted">
           The link may be wrong, or the page may have moved. Try the home page,

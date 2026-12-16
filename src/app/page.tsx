@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { AdventCandles } from "@/components/AdventCandles";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
-import { Snowfall } from "@/components/Snowfall";
+import { Snowbank, Snowfall } from "@/components/Snowfall";
 import {
   ProjectContextBadge,
   ProjectSeasonalBadge,
@@ -119,7 +119,7 @@ export default async function HomePage() {
             {/* A warm, candlelit glow behind the portrait for the season. */}
             <div
               aria-hidden
-              className="pointer-events-none absolute top-24 right-[-20%] -z-10 size-[24rem] rounded-full bg-champagne/15 blur-[90px] sm:right-[-5%] sm:size-[30rem] sm:blur-[110px]"
+              className="seasonal pointer-events-none absolute top-24 right-[-20%] -z-10 size-[24rem] rounded-full bg-champagne/15 blur-[90px] sm:right-[-5%] sm:size-[30rem] sm:blur-[110px]"
             />
             <Snowfall />
           </>
@@ -175,7 +175,8 @@ export default async function HomePage() {
             </figure>
           </div>
 
-          <div className="mt-14 flex flex-col gap-3 border-y border-border py-5 font-mono text-[0.8125rem] text-text-muted sm:mt-20 lg:flex-row lg:items-center lg:gap-10">
+          <div className="relative mt-14 flex flex-col gap-3 border-y border-border py-5 font-mono text-[0.8125rem] text-text-muted sm:mt-20 lg:flex-row lg:items-center lg:gap-10">
+            {siteSeason === "christmas" ? <Snowbank /> : null}
             <p>
               <span className="text-text">Every day</span>{" "}
               {dailySkills.join(" · ")}

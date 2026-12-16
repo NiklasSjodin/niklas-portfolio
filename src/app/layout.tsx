@@ -6,7 +6,7 @@ import { getLabEntries } from "@/lib/lab";
 import { getNavItems } from "@/lib/navigation";
 import { getAllNotes } from "@/lib/notes";
 import { siteContact, siteDescription, siteName, siteSeason, siteUrl } from "@/lib/site";
-import { snowInitScript } from "@/lib/snow";
+import { seasonInitScript } from "@/lib/season";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -69,14 +69,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      // The snow script may set data-snow before React hydrates.
+      // The season script may set data-season and data-snow before React hydrates.
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {siteSeason ? (
-          // Applies a stored "snow off" choice before the page paints.
-          <script dangerouslySetInnerHTML={{ __html: snowInitScript }} />
+          // Applies the season window and the stored snow choice before the page paints.
+          <script dangerouslySetInnerHTML={{ __html: seasonInitScript }} />
         ) : null}
         <script
           type="application/ld+json"

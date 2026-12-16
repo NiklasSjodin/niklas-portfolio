@@ -81,18 +81,65 @@
     animation: advent-flicker 2.4s ease-in-out infinite alternate;
   }
 
-  html[data-snow="off"] .snowfall {
-    display: none;
+  .holiday-bulb {
+    width: 0.3125rem;
+    height: 0.4375rem;
+    border-radius: 9999px;
+    box-shadow: 0 0 8px 1px currentColor;
+    animation: bulb-glow 3.2s ease-in-out infinite alternate;
+  }
+
+  .holiday-bulb.bg-champagne {
+    color: color-mix(in srgb, var(--champagne) 75%, transparent);
+  }
+
+  .holiday-bulb.bg-berry {
+    color: color-mix(in srgb, var(--berry) 80%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .snowfall {
-      display: none;
-    }
-
-    .advent-flame.bg-champagne {
+    .advent-flame.bg-champagne,
+    .holiday-bulb {
       animation: none;
     }
+  }
+}
+
+/*
+ * Show and hide rules for the decorations sit outside the layers, so they win
+ * over display utilities such as inline-flex.
+ */
+/* Snowstorm: the extra flakes only show in that mode. */
+.snowflake-storm {
+  display: none;
+}
+
+html[data-snow="storm"] .snowflake-storm {
+  display: flex;
+}
+
+html[data-snow="off"] .snowfall,
+html[data-snow="off"] .snowbank {
+  display: none;
+}
+
+/* Outside the season window every decoration takes itself down. */
+html[data-season="off"] .seasonal {
+  display: none;
+}
+
+/* Text shown instead of a seasonal version outside the season window. */
+.unseasonal {
+  display: none;
+}
+
+html[data-season="off"] .unseasonal {
+  display: revert;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
   }
 }
 
@@ -111,6 +158,16 @@
   }
   to {
     transform: translateX(var(--flake-sway));
+  }
+}
+
+@keyframes bulb-glow {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+    box-shadow: 0 0 2px 0 currentColor;
   }
 }
 
