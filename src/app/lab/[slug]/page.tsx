@@ -7,6 +7,7 @@ import { ProjectSampleBadge } from "@/components/ProjectCard";
 import { NextItem, nextAfter } from "@/components/NextItem";
 import { ProjectFigure } from "@/components/ProjectFigure";
 import { Section } from "@/components/Section";
+import { siteName, siteUrl } from "@/lib/site";
 import {
   getLabEntries,
   getLabEntryBySlug,
@@ -32,6 +33,12 @@ export async function generateMetadata({
 
   const description = entry.metaDescription ?? entry.summary;
   const url = `/lab/${entry.slug}`;
+  const image = {
+    url: `${siteUrl}${url}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: `${entry.title} — an experiment by ${siteName}`,
+  };
 
   return {
     title: entry.title,
@@ -43,11 +50,13 @@ export async function generateMetadata({
       url,
       title: entry.title,
       description,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: entry.title,
       description,
+      images: { url: image.url, alt: image.alt },
     },
   };
 }
@@ -58,7 +67,7 @@ export default function LabEntryPage({ params }: PageProps<"/lab/[slug]">) {
       <div className="max-w-3xl">
         <Link
           href="/lab"
-          className="inline-flex items-center gap-2 rounded-md text-sm text-text-muted transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="inline-flex min-h-6 items-center gap-2 rounded-md text-sm text-text-muted transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           <ArrowLeft aria-hidden size={16} />
           All experiments

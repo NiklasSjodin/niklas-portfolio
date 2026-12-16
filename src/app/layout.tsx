@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -25,6 +25,11 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
 });
+
+/** Phone browsers tint their address bar to match the page background. */
+export const viewport: Viewport = {
+  themeColor: "#151a18",
+};
 
 const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
