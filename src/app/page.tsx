@@ -225,14 +225,14 @@ export default async function HomePage() {
       {/* Work */}
       <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 pb-10">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-4 pt-8 sm:pt-12">
+          <div className="pt-8 sm:pt-12">
             <h2
               id="work-heading"
               className="font-display text-5xl leading-none tracking-tight text-text sm:text-6xl"
             >
               Selected work
             </h2>
-            <p className={kicker}>
+            <p className={`mt-4 ${kicker}`}>
               {projects.length} projects · {workCount} work · {projects.length - workCount} personal
             </p>
           </div>
