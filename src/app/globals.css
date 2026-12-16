@@ -101,9 +101,23 @@
     animation: star-twinkle 2.8s ease-in-out infinite alternate;
   }
 
+  /* Santa's sleigh crosses the sky, then waits off screen before the next pass. */
+  .sleigh {
+    animation: sleigh-fly 34s linear -6s infinite;
+  }
+
+  .sleigh-bob {
+    animation: sleigh-bob 1.6s ease-in-out infinite alternate;
+  }
+
+  .sleigh-nose {
+    filter: drop-shadow(0 0 2px var(--berry));
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .advent-flame.bg-champagne,
     .greeting-star,
+    .sleigh-bob,
     .holiday-bulb {
       animation: none;
     }
@@ -146,6 +160,11 @@ html[data-season="off"] .unseasonal {
   .snowfall {
     display: none;
   }
+
+  .sleigh {
+    animation: none;
+    left: 62%;
+  }
 }
 
 /* Flakes fall to the bottom of their area and melt into the snowbank there. */
@@ -169,6 +188,27 @@ html[data-season="off"] .unseasonal {
   }
   to {
     transform: translateX(var(--flake-sway));
+  }
+}
+
+@keyframes sleigh-fly {
+  0% {
+    transform: translate(-10rem, 1.5rem);
+  }
+  70% {
+    transform: translate(calc(100vw + 2rem), -0.5rem);
+  }
+  100% {
+    transform: translate(calc(100vw + 2rem), -0.5rem);
+  }
+}
+
+@keyframes sleigh-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-3px);
   }
 }
 
