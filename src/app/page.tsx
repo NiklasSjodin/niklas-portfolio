@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { AdventCandles } from "@/components/AdventCandles";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { EmailLink, EmailText } from "@/components/EmailLink";
 import { Snowbank, Snowfall } from "@/components/Snowfall";
 import {
   ProjectContextBadge,
@@ -17,7 +18,7 @@ import { nowItems } from "@/content/now";
 import { skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
 import { getAllProjects, type Project } from "@/lib/projects";
-import { rssAlternate, siteAvailability, siteContact, siteSeason } from "@/lib/site";
+import { rssAlternate, siteAvailability, siteContact, siteEmail, siteSeason } from "@/lib/site";
 
 /** The page's own alternates replace the layout's, so the feed is repeated here. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -110,7 +111,8 @@ export default async function HomePage() {
   const focusLine = progress
     ? `${focus.summary.split(",")[0]} · ${progress.done + 1} of ${progress.total}`
     : "";
-  const dailySkills = skillGroups[0].skills;
+  // A short taste: the full list is in the How I work card further down.
+  const dailySkills = skillGroups[0].skills.slice(0, 3);
 
   return (
     <>
@@ -314,12 +316,12 @@ export default async function HomePage() {
               Questions, ideas or just saying hello: the inbox is open.
             </p>
             <ul className="mt-auto flex flex-col gap-3 pt-8 text-lg">
-              {siteContact.email ? (
+              {siteEmail ? (
                 <li>
-                  <a href={`mailto:${siteContact.email}`} className={`inline-flex items-center gap-3 ${textLink}`}>
+                  <EmailLink {...siteEmail} className={`inline-flex items-center gap-3 ${textLink}`}>
                     <Mail aria-hidden size={18} />
-                    {siteContact.email}
-                  </a>
+                    <EmailText {...siteEmail} />
+                  </EmailLink>
                 </li>
               ) : null}
               <li>

@@ -31,6 +31,14 @@ export const siteContact: {
   github: "https://github.com/NiklasSjodin",
 };
 
+/** The email address split at the @, for `EmailLink`. Undefined when there is none. */
+export const siteEmail = siteContact.email
+  ? {
+      user: siteContact.email.slice(0, siteContact.email.lastIndexOf("@")),
+      domain: siteContact.email.slice(siteContact.email.lastIndexOf("@") + 1),
+    }
+  : undefined;
+
 
 /**
  * Seasonal decorations: hero snow with a header toggle, Advent candles on the

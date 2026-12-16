@@ -94,7 +94,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header navItems={navItems} />
+        <Header navItems={navItems} siteName={siteName} season={siteSeason} />
         <main id="main-content" className="flex-1">
           {children}
         </main>

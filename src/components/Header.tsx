@@ -8,7 +8,6 @@ import { Container } from "@/components/Container";
 import { HolidayLights } from "@/components/HolidayLights";
 import { SnowToggle } from "@/components/SnowToggle";
 import type { NavItem } from "@/lib/navigation";
-import { siteName, siteSeason } from "@/lib/site";
 
 function linkClasses(active: boolean) {
   return [
@@ -20,13 +19,19 @@ function linkClasses(active: boolean) {
 
 type HeaderProps = {
   navItems: readonly NavItem[];
+  /**
+   * From `src/lib/site.ts`, passed in rather than imported: importing that
+   * file here would ship all of it, the email address included, to the browser.
+   */
+  siteName: string;
+  season?: "christmas";
 };
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-export function Header({ navItems }: HeaderProps) {
+export function Header({ navItems, siteName, season }: HeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +39,7 @@ export function Header({ navItems }: HeaderProps) {
   const blendWithPage = pathname === "/" && !open && !scrolled;
   // The snow only falls on the homepage hero, so its button and the string
   // of lights live there too.
-  const showSnowToggle = siteSeason === "christmas" && pathname === "/";
+  const showSnowToggle = season === "christmas" && pathname === "/";
 
   useEffect(() => {
     if (pathname !== "/") {
