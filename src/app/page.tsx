@@ -8,6 +8,8 @@ import { Container } from "@/components/Container";
 import { Snowfall } from "@/components/Snowfall";
 import {
   ProjectContextBadge,
+  ProjectSeasonalBadge,
+  ProjectSeasonalNote,
   ProjectStack,
   ProjectStatusLabel,
 } from "@/components/ProjectCard";
@@ -65,6 +67,7 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
           </span>
           <ProjectStatusLabel status={project.status} />
           <ProjectContextBadge context={project.context} />
+          {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
         </div>
         <h3
           id={headingId}
@@ -73,6 +76,9 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
           {project.title}
         </h3>
         <p className="mt-4 leading-relaxed text-text-muted sm:text-lg">{project.summary}</p>
+        {siteSeason && project.seasonal ? (
+          <ProjectSeasonalNote text={project.seasonal} className="mt-4" />
+        ) : null}
         <ProjectStack stack={project.stack} className="mt-5" />
 
         <p className="mt-7">
@@ -108,7 +114,16 @@ export default async function HomePage() {
           aria-hidden
           className="pointer-events-none absolute -top-72 left-1/2 -z-10 h-[34rem] w-full max-w-4xl -translate-x-1/2 rounded-full bg-accent/10 blur-[80px] sm:blur-[120px]"
         />
-        {siteSeason === "christmas" ? <Snowfall /> : null}
+        {siteSeason === "christmas" ? (
+          <>
+            {/* A warm, candlelit glow behind the portrait for the season. */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute top-24 right-[-20%] -z-10 size-[24rem] rounded-full bg-champagne/15 blur-[90px] sm:right-[-5%] sm:size-[30rem] sm:blur-[110px]"
+            />
+            <Snowfall />
+          </>
+        ) : null}
         <Container>
           <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
             <div>

@@ -87,4 +87,9 @@ export type Project = {
    */
   sample: boolean;
   links?: ProjectLinks;
+  /**
+   * Optional line on why the project fits the Christmas season. Shown with an
+   * "In season" badge only while `siteSeason` in `src/lib/site.ts` is on.
+   */
+  seasonal?: string;
 };

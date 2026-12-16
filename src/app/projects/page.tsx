@@ -3,12 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ProjectContextBadge,
+  ProjectSeasonalBadge,
   ProjectSampleBadge,
   ProjectStack,
   ProjectStatusLabel,
 } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
 import { getAllProjects } from "@/lib/projects";
+import { siteSeason } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -63,6 +65,7 @@ export default function ProjectsPage() {
                     <ProjectStatusLabel status={project.status} />
                     <ProjectContextBadge context={project.context} />
                     {project.sample ? <ProjectSampleBadge /> : null}
+                    {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
                   </div>
                   <h2 className="mt-3 font-display text-4xl leading-none tracking-tight text-text transition-colors duration-300 group-hover:text-champagne sm:text-5xl lg:text-6xl">
                     <Link

@@ -145,6 +145,7 @@ function readProject(project: Project, seen: Set<string>): Project {
     ...(project.cover ? { cover: project.cover } : {}),
     ...(project.outline ? { outline: project.outline.map((item) => item.trim()) } : {}),
     ...(links ? { links } : {}),
+    ...(project.seasonal ? { seasonal: requireText(slug, project.seasonal, "seasonal") } : {}),
   };
 }
 
