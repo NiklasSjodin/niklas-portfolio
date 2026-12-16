@@ -1,7 +1,7 @@
 const bulbCount = 14;
 
 /**
- * A string of small lights hanging under the homepage header, alternating
+ * A string of small lights hanging under the header, alternating
  * champagne and berry and glowing one after another.
  */
 export function HolidayLights() {
