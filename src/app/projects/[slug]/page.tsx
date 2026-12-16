@@ -11,9 +11,15 @@ import {
   ProjectStack,
 } from "@/components/ProjectCard";
 import { ProjectFigure } from "@/components/ProjectFigure";
+import { NextItem, nextAfter } from "@/components/NextItem";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { Section } from "@/components/Section";
-import { getProjectBySlug, getProjectSlugs, type Project } from "@/lib/projects";
+import {
+  getAllProjects,
+  getProjectBySlug,
+  getProjectSlugs,
+  type Project,
+} from "@/lib/projects";
 import { projectContextLabels, projectStatusLabels } from "@/types/project";
 import { siteName, siteSeason, siteUrl } from "@/lib/site";
 
@@ -31,11 +37,12 @@ export async function generateMetadata({
     return { title: "Project not found" };
   }
 
+  const description = project.metaDescription ?? project.description;
   const url = `/projects/${project.slug}`;
 
   return {
     title: project.title,
-    description: project.description,
+    description,
     alternates: { canonical: url },
     // Sample outlines are placeholders; keep them out of search results.
     robots: project.sample ? { index: false, follow: true } : undefined,
@@ -43,7 +50,7 @@ export async function generateMetadata({
       type: "article",
       url,
       title: project.title,
-      description: project.description,
+      description,
       tags: project.tags,
       images: [
         {
@@ -57,7 +64,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: project.title,
-      description: project.description,
+      description,
       images: {
         url: `${siteUrl}${url}/opengraph-image`,
         alt: `${project.title} — project by ${siteName}`,
@@ -92,9 +99,11 @@ async function ProjectArticle({
   }
 
   const titleId = "project-title";
+  const next = nextAfter(getAllProjects(), project.slug);
 
   return (
-    <article aria-labelledby={titleId}>
+    <>
+      <article aria-labelledby={titleId}>
         <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2">
           <ProjectStatusLabel status={project.status} />
           {project.sample ? <ProjectSampleBadge /> : null}
@@ -179,6 +188,11 @@ async function ProjectArticle({
 
         <ProjectLinks links={project.links} />
       </article>
+
+      {next ? (
+        <NextItem label="Next project" title={next.title} href={`/projects/${next.slug}`} />
+      ) : null}
+    </>
   );
 }
 

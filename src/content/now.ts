@@ -45,6 +45,7 @@ export const nowItems: NowItem[] = [
     label: "Tinkering",
     summary:
       "Home Assistant, and finding clever ways to connect everyday devices at home.",
+    href: "/lab",
   },
   {
     label: "Training",

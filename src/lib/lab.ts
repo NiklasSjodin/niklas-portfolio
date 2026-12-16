@@ -16,6 +16,11 @@ for (const entry of labEntries) {
     throw new Error(`Invalid lab entry "${entry.slug}": slug is used twice.`);
   }
   seen.add(entry.slug);
+  if (entry.metaDescription !== undefined && entry.metaDescription.length > 155) {
+    throw new Error(
+      `Invalid lab entry "${entry.slug}": metaDescription must be at most 155 characters.`,
+    );
+  }
 }
 
 /** Lab entries for this build: drafts only while developing or previewing. */

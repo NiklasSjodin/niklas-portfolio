@@ -132,6 +132,9 @@ function readProject(project: Project, seen: Set<string>): Project {
     title: requireText(slug, project.title, "title"),
     summary: requireText(slug, project.summary, "summary"),
     description: requireText(slug, project.description, "description"),
+    ...(project.metaDescription
+      ? { metaDescription: requireMetaDescription(slug, project.metaDescription) }
+      : {}),
     status: project.status,
     context: project.context,
     year: project.year,
@@ -147,6 +150,15 @@ function readProject(project: Project, seen: Set<string>): Project {
     ...(links ? { links } : {}),
     ...(project.seasonal ? { seasonal: requireText(slug, project.seasonal, "seasonal") } : {}),
   };
+}
+
+/** Search engines cut descriptions at around 155 characters. */
+function requireMetaDescription(slug: string, value: string): string {
+  const text = requireText(slug, value, "metaDescription");
+  if (text.length > 155) {
+    return invalid(slug, `"metaDescription" must be at most 155 characters, not ${text.length}.`);
+  }
+  return text;
 }
 
 const allProjects: readonly Project[] = (() => {

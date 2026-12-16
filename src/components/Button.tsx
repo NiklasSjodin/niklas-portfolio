@@ -49,7 +49,7 @@ function isLinkProps(props: ButtonProps): props is ButtonAsLink {
 
 export function Button(props: ButtonProps) {
   if (isLinkProps(props)) {
-    const { children, className = "", variant = "primary", href, external } =
+    const { children, className = "", variant = "champagne", href, external } =
       props;
     const classNames = classes(variant, className);
 
@@ -76,7 +76,7 @@ export function Button(props: ButtonProps) {
   const {
     children,
     className = "",
-    variant = "primary",
+    variant = "champagne",
     type = "button",
     ...rest
   } = props;

@@ -39,6 +39,8 @@ export type LabEntry = {
   topics: string[];
   /** One or two sentences: what it is and what it does. */
   summary: string;
+  /** Optional search and social description, at most 155 characters. Defaults to `summary`. */
+  metaDescription?: string;
   status: LabStatus;
   /**
    * Optional screenshots or mock-ups, shown at the top of the entry page. The
@@ -55,6 +57,8 @@ export const labEntries: readonly LabEntry[] = [
     slug: "smarter-lighting",
     title: "Smarter lighting with Home Assistant",
     topics: ["Home automation", "Home Assistant", "YAML", "Smart device integrations"],
+    metaDescription:
+      "Automating household lighting with Home Assistant, using environmental conditions and predefined rules, so it adapts without manual interaction.",
     summary:
       "Automating household lighting based on environmental conditions and predefined rules. The goal is to create a more intelligent lighting setup that adapts to changing conditions without requiring manual interaction.",
     status: "in-use",
@@ -134,6 +138,8 @@ export const labEntries: readonly LabEntry[] = [
     slug: "home-assistant-dashboard",
     title: "Building a smarter Home Assistant dashboard",
     topics: ["Home automation", "Home Assistant", "Mushroom", "Browser Mod"],
+    metaDescription:
+      "A customized Home Assistant dashboard with compact controls, contextual popups and device integrations that make the smart home simpler to use.",
     summary:
       "Customizing the Home Assistant interface to make everyday smart-home interactions simpler and more intuitive. Combining compact controls, contextual popups and device integrations to create a cleaner dashboard.",
     status: "in-use",

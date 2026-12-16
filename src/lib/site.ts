@@ -38,3 +38,8 @@ export const siteContact: {
  * down, e.g. after Tjugondag Knut (13 January).
  */
 export const siteSeason: "christmas" | undefined = "christmas";
+
+/** The notes feed, as a `<link rel="alternate">` for page metadata. */
+export const rssAlternate = {
+  "application/rss+xml": [{ url: "/feed.xml", title: `Notes · ${siteName}` }],
+};

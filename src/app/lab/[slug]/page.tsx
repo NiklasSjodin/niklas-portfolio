@@ -4,11 +4,14 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { ProjectSampleBadge } from "@/components/ProjectCard";
+import { NextItem, nextAfter } from "@/components/NextItem";
 import { ProjectFigure } from "@/components/ProjectFigure";
 import { Section } from "@/components/Section";
 import {
+  getLabEntries,
   getLabEntryBySlug,
   getLabPageSlugs,
+  hasLabPage,
   labStatusLabels,
   type LabSection,
 } from "@/lib/lab";
@@ -27,23 +30,24 @@ export async function generateMetadata({
     return { title: "Experiment not found" };
   }
 
+  const description = entry.metaDescription ?? entry.summary;
   const url = `/lab/${entry.slug}`;
 
   return {
     title: entry.title,
-    description: entry.summary,
+    description,
     alternates: { canonical: url },
     robots: entry.draft ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "article",
       url,
       title: entry.title,
-      description: entry.summary,
+      description,
     },
     twitter: {
       card: "summary_large_image",
       title: entry.title,
-      description: entry.summary,
+      description,
     },
   };
 }
@@ -76,45 +80,51 @@ async function LabArticle({ params }: Pick<PageProps<"/lab/[slug]">, "params">) 
   }
 
   const titleId = "lab-title";
+  const next = nextAfter(getLabEntries().filter(hasLabPage), entry.slug);
 
   return (
-    <article aria-labelledby={titleId}>
-      <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
-          Lab · {labStatusLabels[entry.status]}
-        </p>
-        {entry.draft ? <ProjectSampleBadge label="Draft" /> : null}
-      </div>
-
-      <h1
-        id={titleId}
-        className="mt-4 font-display text-4xl tracking-tight text-text text-balance sm:text-5xl md:text-6xl"
-      >
-        {entry.title}
-      </h1>
-
-      <p className="mt-5 font-mono text-xs leading-relaxed tracking-wide text-text-muted">
-        {entry.topics.join(" · ")}
-      </p>
-
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
-        {entry.summary}
-      </p>
-
-      {entry.images && entry.images.length > 0 ? (
-        <div className="mt-10 space-y-10">
-          {entry.images.map((image, position) => (
-            <ProjectFigure key={image.src} image={image} priority={position === 0} />
-          ))}
+    <>
+      <article aria-labelledby={titleId}>
+        <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
+            Lab · {labStatusLabels[entry.status]}
+          </p>
+          {entry.draft ? <ProjectSampleBadge label="Draft" /> : null}
         </div>
-      ) : (
-        <div className="mt-10 border-t border-border" />
-      )}
 
-      {entry.sections?.map((section, position) => (
-        <LabSectionBlock key={section.heading} section={section} position={position} />
-      ))}
-    </article>
+        <h1
+          id={titleId}
+          className="mt-4 font-display text-4xl tracking-tight text-text text-balance sm:text-5xl md:text-6xl"
+        >
+          {entry.title}
+        </h1>
+
+        <p className="mt-5 font-mono text-xs leading-relaxed tracking-wide text-text-muted">
+          {entry.topics.join(" · ")}
+        </p>
+
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
+          {entry.summary}
+        </p>
+
+        {entry.images && entry.images.length > 0 ? (
+          <div className="mt-10 space-y-10">
+            {entry.images.map((image, position) => (
+              <ProjectFigure key={image.src} image={image} priority={position === 0} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-10 border-t border-border" />
+        )}
+
+        {entry.sections?.map((section, position) => (
+          <LabSectionBlock key={section.heading} section={section} position={position} />
+        ))}
+      </article>
+      {next ? (
+        <NextItem label="Next experiment" title={next.title} href={`/lab/${next.slug}`} />
+      ) : null}
+    </>
   );
 }
 
