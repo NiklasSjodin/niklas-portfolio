@@ -17,6 +17,8 @@ export const projects: readonly Project[] = [
     title: "Home Inventory",
     summary:
       "A local-first home inventory system for organizing, tracking and finding household belongings. Supports nested categories, custom tags, grouped items, image management and powerful search.",
+    metaDescription:
+      "A local-first household inventory app, starting with the Christmas decorations. Built with Next.js, Prisma and PostgreSQL on my own computer.",
     description:
       "A local-first household inventory app. It starts with the Christmas decorations and is designed to grow to cover the whole home, with nested categories, tags, individual and grouped items, photos and storage locations. Next.js and Prisma on top of PostgreSQL, all running on my own computer.",
     status: "in-progress",
@@ -103,6 +105,8 @@ export const projects: readonly Project[] = [
     title: "Glass Atlas",
     summary:
       "A personal ice cream catalog and tasting journal with weighted ratings, rankings, price history and preference insights.",
+    metaDescription:
+      "A private ice cream catalog and tasting journal with weighted scores, rankings and preference insights. Next.js, ASP.NET Core on .NET 10 and PostgreSQL.",
     description:
       "A private, single-user app for cataloguing ice cream and keeping a tasting journal. Every scoop gets a weighted score, and the dashboard turns the journal into rankings, price history and preference insights. Next.js on the front, ASP.NET Core on .NET 10 behind it, PostgreSQL underneath.",
     status: "completed",
@@ -176,6 +180,8 @@ export const projects: readonly Project[] = [
     title: "DevOps Wrapped",
     summary:
       "A Spotify Wrapped-style year in review for Azure DevOps that turns commits, pull requests and pipeline runs into an animated story and shareable cards.",
+    metaDescription:
+      "Turns a developer's year in Azure DevOps into an animated story and shareable cards. A C# .NET tool fetches the data; the browser does the rest.",
     description:
       "DevOps Wrapped turns a developer's year in Azure DevOps into an animated story of about 13 slides and a studio of shareable cards, with an optional team mode. A C# .NET tool fetches the data locally, and a framework-free web page computes everything in the browser.",
     status: "completed",
@@ -241,6 +247,8 @@ export const projects: readonly Project[] = [
     title: "Backlog Wrapped",
     summary:
       "A Wrapped-style year in review for product owners and their team that turns a year of Jira activity into a sprint-board story, team awards and shareable cards.",
+    metaDescription:
+      "Turns a year of Jira activity into a story-style recap for product owners, analysts and their team. A .NET tool computes everything locally.",
     description:
       "Backlog Wrapped turns a year of Jira activity into a story-style recap for product owners, analysts and their team, with an optional link to the code in Azure DevOps. A .NET tool fetches and computes everything locally, and a framework-free page presents it.",
     status: "completed",

@@ -51,6 +51,11 @@ export type Project = {
   summary: string;
   /** Unique description for the detail page and for search/social previews. */
   description: string;
+  /**
+   * Optional shorter description for search and social previews, at most 155
+   * characters, so it is not cut off. Defaults to `description`.
+   */
+  metaDescription?: string;
   status: ProjectStatus;
   /** Built at work or in my own time. Shown on cards and in the facts box. */
   context: ProjectContext;

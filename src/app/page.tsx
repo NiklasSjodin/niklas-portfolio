@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { AdventCandles } from "@/components/AdventCandles";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { EmailLink, EmailText } from "@/components/EmailLink";
 import { Snowbank, Snowfall } from "@/components/Snowfall";
 import {
   ProjectContextBadge,
@@ -17,16 +18,18 @@ import { nowItems } from "@/content/now";
 import { skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
 import { getAllProjects, type Project } from "@/lib/projects";
-import { siteAvailability, siteContact, siteName, siteSeason } from "@/lib/site";
+import { rssAlternate, siteAvailability, siteContact, siteEmail, siteSeason } from "@/lib/site";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
-    types: {
-      "application/rss+xml": [{ url: "/feed.xml", title: `Notes · ${siteName}` }],
+/** The page's own alternates replace the layout's, so the feed is repeated here. */
+export async function generateMetadata(): Promise<Metadata> {
+  const notes = await getAllNotes();
+  return {
+    alternates: {
+      canonical: "/",
+      ...(notes.length > 0 ? { types: rssAlternate } : {}),
     },
-  },
-};
+  };
+}
 
 const focus = nowItems[0];
 
@@ -104,7 +107,12 @@ export default async function HomePage() {
   const projects = getAllProjects();
   const workCount = projects.filter((project) => project.context === "work").length;
   const progress = focus?.progress;
-  const dailySkills = skillGroups[0].skills;
+  // e.g. "Home Inventory · 6 of 8": the milestone being worked on.
+  const focusLine = progress
+    ? `${focus.summary.split(",")[0]} · ${progress.done + 1} of ${progress.total}`
+    : "";
+  // A short taste: the full list is in the How I work card further down.
+  const dailySkills = skillGroups[0].skills.slice(0, 3);
 
   return (
     <>
@@ -189,13 +197,14 @@ export default async function HomePage() {
               <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="text-text">Now</span>
                 {focus.href ? (
-                  <Link href={focus.href} className="transition-colors hover:text-champagne">
-                    {focus.summary.split(",")[0]}, milestone {progress.done + 1} of {progress.total}
+                  <Link
+                    href={focus.href}
+                    className="-my-1 inline-flex min-h-6 items-center py-1 transition-colors hover:text-champagne"
+                  >
+                    {focusLine}
                   </Link>
                 ) : (
-                  <span>
-                    {focus.summary.split(",")[0]}, milestone {progress.done + 1} of {progress.total}
-                  </span>
+                  <span>{focusLine}</span>
                 )}
                 <span
                   role="img"
@@ -225,14 +234,14 @@ export default async function HomePage() {
       {/* Work */}
       <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 pb-10">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-4 pt-8 sm:pt-12">
+          <div className="pt-8 sm:pt-12">
             <h2
               id="work-heading"
               className="font-display text-5xl leading-none tracking-tight text-text sm:text-6xl"
             >
               Selected work
             </h2>
-            <p className={kicker}>
+            <p className={`mt-4 ${kicker}`}>
               {projects.length} projects · {workCount} work · {projects.length - workCount} personal
             </p>
           </div>
@@ -307,12 +316,12 @@ export default async function HomePage() {
               Questions, ideas or just saying hello: the inbox is open.
             </p>
             <ul className="mt-auto flex flex-col gap-3 pt-8 text-lg">
-              {siteContact.email ? (
+              {siteEmail ? (
                 <li>
-                  <a href={`mailto:${siteContact.email}`} className={`inline-flex items-center gap-3 ${textLink}`}>
+                  <EmailLink {...siteEmail} className={`inline-flex items-center gap-3 ${textLink}`}>
                     <Mail aria-hidden size={18} />
-                    {siteContact.email}
-                  </a>
+                    <EmailText {...siteEmail} />
+                  </EmailLink>
                 </li>
               ) : null}
               <li>
@@ -324,6 +333,17 @@ export default async function HomePage() {
                 >
                   <ArrowUpRight aria-hidden size={18} />
                   LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteContact.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-3 ${textLink}`}
+                >
+                  <ArrowUpRight aria-hidden size={18} />
+                  GitHub
                 </a>
               </li>
             </ul>

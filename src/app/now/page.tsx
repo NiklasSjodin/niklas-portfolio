@@ -60,6 +60,7 @@ export default function NowPage() {
                     className="group mt-5 inline-flex items-center gap-2 text-sm text-champagne transition-colors hover:text-text"
                   >
                     Read more
+                    <span className="sr-only"> about {item.summary.split(",")[0]}</span>
                     <ArrowRight
                       aria-hidden
                       size={16}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { EmailText } from "@/components/EmailLink";
 import { LinkRow } from "@/components/LinkRow";
 import { Section } from "@/components/Section";
-import { siteAvailability, siteContact } from "@/lib/site";
+import { siteAvailability, siteContact, siteEmail, siteSeason } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -47,12 +48,12 @@ export default function ContactPage() {
             Get in touch
           </h2>
           <ul className="border-t border-border">
-            {siteContact.email ? (
+            {siteEmail ? (
               <li>
                 <LinkRow
-                  href={`mailto:${siteContact.email}`}
+                  email={siteEmail}
                   label="Email"
-                  value={siteContact.email}
+                  value={<EmailText {...siteEmail} />}
                 />
               </li>
             ) : null}
@@ -74,7 +75,10 @@ export default function ContactPage() {
             </li>
           </ul>
 
-          <p className="mt-12 font-display text-2xl text-champagne">
+          {/* The seasonal greeting band says the same while it is shown. */}
+          <p
+            className={`mt-12 font-display text-2xl text-champagne ${siteSeason ? "unseasonal" : ""}`}
+          >
             Thanks for stopping by.
           </p>
         </div>

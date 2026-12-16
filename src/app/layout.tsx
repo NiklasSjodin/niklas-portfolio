@@ -6,7 +6,7 @@ import { SeasonsGreeting } from "@/components/SeasonsGreeting";
 import { getLabEntries } from "@/lib/lab";
 import { getNavItems } from "@/lib/navigation";
 import { getAllNotes } from "@/lib/notes";
-import { siteContact, siteDescription, siteName, siteSeason, siteUrl } from "@/lib/site";
+import { rssAlternate, siteContact, siteDescription, siteName, siteSeason, siteUrl } from "@/lib/site";
 import { seasonInitScript } from "@/lib/season";
 import "./globals.css";
 
@@ -26,7 +26,7 @@ const instrumentSerif = Instrument_Serif({
   weight: "400",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: `${siteName} — Backend Engineer (C# / .NET)`,
@@ -41,12 +41,14 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  alternates: {
-    types: {
-      "application/rss+xml": [{ url: "/feed.xml", title: `Notes · ${siteName}` }],
-    },
-  },
 };
+
+/** The RSS feed is advertised only once there are notes in it. */
+export async function generateMetadata(): Promise<Metadata> {
+  const notes = await getAllNotes();
+  if (notes.length === 0) return baseMetadata;
+  return { ...baseMetadata, alternates: { types: rssAlternate } };
+}
 
 /** Tells search engines this site is a person's profile. */
 const personJsonLd = {
@@ -92,7 +94,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header navItems={navItems} />
+        <Header navItems={navItems} siteName={siteName} season={siteSeason} />
         <main id="main-content" className="flex-1">
           {children}
         </main>

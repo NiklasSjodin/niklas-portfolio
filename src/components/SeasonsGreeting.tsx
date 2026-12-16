@@ -83,32 +83,35 @@ function Reindeer({ x, y, lead = false }: { x: number; y: number; lead?: boolean
  */
 function SantaSleigh() {
   return (
-    <div aria-hidden className="sleigh pointer-events-none absolute top-2 left-0 w-24 sm:top-4 sm:w-32">
-      <svg viewBox="0 0 112 40" className="sleigh-bob block w-full overflow-visible">
-        {/* Reins from Santa to the reindeer. */}
-        <path
-          d="M29 15 Q 48 22 69 15 M78 13 Q 88 18 97 13"
-          fill="none"
-          strokeWidth="0.8"
-          className="stroke-[color-mix(in_srgb,var(--champagne)_55%,var(--background))]"
-        />
-        <Reindeer x={62} y={21} />
-        <Reindeer x={90} y={19} lead />
+    <div aria-hidden className="sleigh pointer-events-none absolute top-4 left-0 w-24 sm:top-6 sm:w-32">
+      {/* Rises and dips as it goes, tilting into each climb and dive. */}
+      <div className="sleigh-wave">
+        <svg viewBox="0 0 112 40" className="sleigh-bob block w-full overflow-visible">
+          {/* Reins from Santa to the reindeer. */}
+          <path
+            d="M29 15 Q 48 22 69 15 M78 13 Q 88 18 97 13"
+            fill="none"
+            strokeWidth="0.8"
+            className="stroke-[color-mix(in_srgb,var(--champagne)_55%,var(--background))]"
+          />
+          <Reindeer x={62} y={21} />
+          <Reindeer x={90} y={19} lead />
 
-        {/* The sleigh: runner, struts and body. */}
-        <g className="fill-none stroke-champagne" strokeWidth="1.6" strokeLinecap="round">
-          <path d="M3 33 Q 1 37 7 37 L 40 37 Q 46 37 46 32" />
-          <path d="M13 37 L13 31 M34 37 L34 31" />
-        </g>
-        {/* The sack of presents, then Santa: hat, face, beard and coat. */}
-        <ellipse cx="10" cy="17" rx="6" ry="7" className="fill-[color-mix(in_srgb,var(--champagne)_45%,var(--background))]" />
-        <circle cx="24" cy="18" r="6.5" className="fill-berry" />
-        <circle cx="25.5" cy="9.5" r="3.4" className="fill-[color-mix(in_srgb,var(--champagne)_85%,white)]" />
-        <path d="M22 13 Q 25.5 17.5 29 12.5 Q 27 11.5 25.5 12.5 Q 24 11.5 22 13 Z" className="fill-text" />
-        <path d="M22.3 8 L 28.8 7.6 L 17.5 2.5 Z" className="fill-berry" />
-        <circle cx="17.3" cy="2.6" r="1.4" className="fill-text" />
-        <path d="M4 31 L 7.5 21 Q 8.5 18 11.5 19 L 13.5 24 L 37 24 Q 41 24 42 27.5 L 42.5 31 Z" className="fill-champagne" />
-      </svg>
+          {/* The sleigh: runner, struts and body. */}
+          <g className="fill-none stroke-champagne" strokeWidth="1.6" strokeLinecap="round">
+            <path d="M3 33 Q 1 37 7 37 L 40 37 Q 46 37 46 32" />
+            <path d="M13 37 L13 31 M34 37 L34 31" />
+          </g>
+          {/* The sack of presents, then Santa: hat, face, beard and coat. */}
+          <ellipse cx="10" cy="17" rx="6" ry="7" className="fill-[color-mix(in_srgb,var(--champagne)_45%,var(--background))]" />
+          <circle cx="24" cy="18" r="6.5" className="fill-berry" />
+          <circle cx="25.5" cy="9.5" r="3.4" className="fill-[color-mix(in_srgb,var(--champagne)_85%,white)]" />
+          <path d="M22 13 Q 25.5 17.5 29 12.5 Q 27 11.5 25.5 12.5 Q 24 11.5 22 13 Z" className="fill-text" />
+          <path d="M22.3 8 L 28.8 7.6 L 17.5 2.5 Z" className="fill-berry" />
+          <circle cx="17.3" cy="2.6" r="1.4" className="fill-text" />
+          <path d="M4 31 L 7.5 21 Q 8.5 18 11.5 19 L 13.5 24 L 37 24 Q 41 24 42 27.5 L 42.5 31 Z" className="fill-champagne" />
+        </svg>
+      </div>
     </div>
   );
 }

@@ -25,7 +25,7 @@ const interests: Interest[] = [
   {
     index: "01",
     title: "Training",
-    body: "Strength training, working towards getting a little stronger and more consistent.",
+    body: "Lifting weights is my break from the screen. No big goals, just showing up week after week and getting a little stronger as I go.",
     icon: Dumbbell,
   },
   {
@@ -145,22 +145,10 @@ export default function AboutPage() {
               team can look back on and share.
             </p>
           </div>
-        </div>
-      </Section>
-
-      <Section ariaLabelledBy="experience-heading" className="border-t border-border">
-        <div className="max-w-2xl">
-          <h2
-            id="experience-heading"
-            className="font-display text-3xl leading-tight tracking-tight text-text sm:text-4xl"
-          >
-            Experience
-          </h2>
-          <p className="mt-6 text-lg leading-relaxed text-text-muted">
-            My work history, roles and dates are kept up to date on LinkedIn,
-            which doubles as my CV.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-border pt-8">
+            <p className="text-lg leading-relaxed text-text-muted">
+              Roles and dates are on LinkedIn, which doubles as my CV.
+            </p>
             <Button href={siteContact.linkedin} external>
               View my LinkedIn profile
               <ArrowUpRight aria-hidden size={16} />

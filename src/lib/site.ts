@@ -31,6 +31,14 @@ export const siteContact: {
   github: "https://github.com/NiklasSjodin",
 };
 
+/** The email address split at the @, for `EmailLink`. Undefined when there is none. */
+export const siteEmail = siteContact.email
+  ? {
+      user: siteContact.email.slice(0, siteContact.email.lastIndexOf("@")),
+      domain: siteContact.email.slice(siteContact.email.lastIndexOf("@") + 1),
+    }
+  : undefined;
+
 
 /**
  * Seasonal decorations: hero snow with a header toggle, Advent candles on the
@@ -38,3 +46,8 @@ export const siteContact: {
  * down, e.g. after Tjugondag Knut (13 January).
  */
 export const siteSeason: "christmas" | undefined = "christmas";
+
+/** The notes feed, as a `<link rel="alternate">` for page metadata. */
+export const rssAlternate = {
+  "application/rss+xml": [{ url: "/feed.xml", title: `Notes · ${siteName}` }],
+};
