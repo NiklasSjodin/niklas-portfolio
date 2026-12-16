@@ -25,6 +25,8 @@ export const projects: readonly Project[] = [
     sample: false,
     tags: ["nextjs", "typescript", "prisma", "postgresql", "testing"],
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    seasonal:
+      "Built for this time of year: the first things in it are our Christmas decorations, so we know what we have and which box it is in.",
     cover: {
       src: "/projects/home-inventory/cover.jpg",
       alt: "A Home Inventory item with custom attributes for material, purchase date, diameter and finish, above three photos of red baubles.",

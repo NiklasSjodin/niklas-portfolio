@@ -1,3 +1,4 @@
+import { Snowflake } from "lucide-react";
 import {
   projectContextLabels,
   projectStatusLabels,
@@ -51,5 +52,31 @@ export function ProjectStack({
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Small badge for a project that fits the Christmas season. */
+export function ProjectSeasonalBadge() {
+  return (
+    <span className="seasonal inline-flex items-center gap-1.5 rounded-full border border-berry/70 px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.15em] text-text uppercase">
+      <span aria-hidden className="size-1.5 rounded-full bg-berry" />
+      In season
+    </span>
+  );
+}
+
+/** The project's seasonal line, with a snowflake. */
+export function ProjectSeasonalNote({
+  text,
+  className = "",
+}: {
+  text: string;
+  className?: string;
+}) {
+  return (
+    <p className={`seasonal flex items-start gap-2.5 text-sm leading-relaxed text-champagne ${className}`}>
+      <Snowflake aria-hidden size={16} className="mt-0.5 shrink-0" />
+      {text}
+    </p>
   );
 }

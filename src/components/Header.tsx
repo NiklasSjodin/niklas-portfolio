@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { Container } from "@/components/Container";
+import { HolidayLights } from "@/components/HolidayLights";
+import { SnowToggle } from "@/components/SnowToggle";
 import type { NavItem } from "@/lib/navigation";
-import { siteName } from "@/lib/site";
+import { siteName, siteSeason } from "@/lib/site";
 
 function linkClasses(active: boolean) {
   return [
@@ -30,6 +32,9 @@ export function Header({ navItems }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
   const blendWithPage = pathname === "/" && !open && !scrolled;
+  // The snow only falls on the homepage hero, so its button and the string
+  // of lights live there too.
+  const showSnowToggle = siteSeason === "christmas" && pathname === "/";
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -78,37 +83,44 @@ export function Header({ navItems }: HeaderProps) {
           {siteName}
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {navItems.map((item) => {
-              const active = isActive(pathname, item.href);
+        <div className="flex items-center gap-1 md:gap-3">
+          <nav aria-label="Primary" className="hidden md:block">
+            <ul className="flex items-center gap-1">
+              {navItems.map((item) => {
+                const active = isActive(pathname, item.href);
 
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={linkClasses(active)}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={linkClasses(active)}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden"
-          aria-expanded={open}
-          aria-controls={menuId}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          {open ? <X aria-hidden size={20} /> : <Menu aria-hidden size={20} />}
-        </button>
+          {showSnowToggle ? <SnowToggle /> : null}
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden"
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            {open ? <X aria-hidden size={20} /> : <Menu aria-hidden size={20} />}
+          </button>
+        </div>
       </Container>
+
+      {/* Only at the top of the page, so the lights never hang over the content. */}
+      {showSnowToggle && !open && !scrolled ? <HolidayLights /> : null}
 
       {open ? (
         <div id={menuId} className="border-t border-border bg-surface md:hidden">

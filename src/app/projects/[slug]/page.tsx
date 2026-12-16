@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import {
   ProjectSampleBadge,
+  ProjectSeasonalBadge,
+  ProjectSeasonalNote,
   ProjectStatusLabel,
   ProjectStack,
 } from "@/components/ProjectCard";
@@ -13,7 +15,7 @@ import { ProjectLinks } from "@/components/ProjectLinks";
 import { Section } from "@/components/Section";
 import { getProjectBySlug, getProjectSlugs, type Project } from "@/lib/projects";
 import { projectContextLabels, projectStatusLabels } from "@/types/project";
-import { siteName, siteUrl } from "@/lib/site";
+import { siteName, siteSeason, siteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return getProjectSlugs().map((slug) => ({ slug }));
@@ -96,6 +98,7 @@ async function ProjectArticle({
         <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2">
           <ProjectStatusLabel status={project.status} />
           {project.sample ? <ProjectSampleBadge /> : null}
+          {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
         </div>
 
         <h1
@@ -108,6 +111,9 @@ async function ProjectArticle({
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
           {project.description}
         </p>
+        {siteSeason && project.seasonal ? (
+          <ProjectSeasonalNote text={project.seasonal} className="mt-5 max-w-2xl" />
+        ) : null}
 
         <ProjectFacts project={project} />
 
