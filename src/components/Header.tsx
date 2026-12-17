@@ -36,7 +36,9 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
-  const blendWithPage = pathname === "/" && !open && !scrolled;
+  // At the top of every page the header blends in; the border and backdrop
+  // appear once the page scrolls or the mobile menu opens.
+  const blendWithPage = !open && !scrolled;
   // The snow only falls on the homepage hero, so its button lives there too.
   const showSnowToggle = season === "christmas" && pathname === "/";
   // The string of lights hangs under the header on every page.
