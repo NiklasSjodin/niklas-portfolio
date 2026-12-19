@@ -236,6 +236,23 @@ html[data-snow="off"] .snowbank {
   display: none;
 }
 
+/* "Snow: off" also stills every other seasonal animation, so the moving
+   decorations can be stopped on any page (WCAG 2.2.2), not only with the
+   system's reduced-motion setting. The sleigh parks where reduced motion
+   leaves it. */
+html[data-snow="off"] .advent-flame,
+html[data-snow="off"] .greeting-star,
+html[data-snow="off"] .sleigh-bob,
+html[data-snow="off"] .sleigh-wave,
+html[data-snow="off"] .holiday-bulb {
+  animation: none;
+}
+
+html[data-snow="off"] .sleigh {
+  animation: none;
+  left: 62%;
+}
+
 /* Outside the season window every decoration takes itself down. */
 html[data-season="off"] .seasonal {
   display: none;

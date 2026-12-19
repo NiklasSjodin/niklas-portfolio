@@ -7,10 +7,13 @@ import { getSnowMode, setSnowMode, snowModes, subscribeToSnow, type SnowMode } f
 const modeLabels: Record<SnowMode, string> = {
   light: "light snow",
   storm: "snowstorm",
-  off: "no snow",
+  off: "off, decorations still",
 };
 
-/** Cycles the hero snow: light, then snowstorm, then off. */
+/**
+ * Cycles the hero snow: light, then snowstorm, then off. Off also stops the
+ * other seasonal animation (sleigh, lights, candles, star): see globals.css.
+ */
 export function SnowToggle() {
   const mode = useSyncExternalStore(subscribeToSnow, getSnowMode, () => "light" as const);
   const next = snowModes[(snowModes.indexOf(mode) + 1) % snowModes.length];
