@@ -31,7 +31,9 @@ Node 20+ and npm (the lockfile is npm, don't switch package manager).
     every page, so a broken note, project or Lab entry fails here with an error
     that names the file or slug.
 - Preview drafts in a production build: `SHOW_DRAFTS=true npm run build`
-- There is no test suite and no CI. Don't add a test framework unless asked.
+- There is no test suite and no GitHub Actions CI. Don't add a test framework
+  unless asked. Vercel builds every PR branch and posts a preview link on the
+  PR; a failing Vercel check means `npm run build` fails, so reproduce it locally.
 - To look at a change, run the dev server and screenshot with Playwright
   (preinstalled in cloud sessions). Check a phone width (~375px) as well as desktop.
 
