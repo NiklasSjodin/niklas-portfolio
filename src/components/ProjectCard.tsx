@@ -32,7 +32,7 @@ export function ProjectStack({
       {stack.map((item) => (
         <li
           key={item}
-          className="rounded-full border border-border bg-surface/60 px-2.5 py-1 text-xs text-text-muted"
+          className="rounded-full border border-border px-2.5 py-1 text-xs text-text-muted"
         >
           {item}
         </li>

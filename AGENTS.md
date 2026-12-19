@@ -116,7 +116,8 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - Every page follows one rhythm: an ink title, linen for the facts or the list
   (`ProjectBand` rows alternate linen and ink), and one saffron block where a
   visit ends: `ContactBand` on Home, Projects, About, Lab, Now, Notes, the 404
-  pages and Contact (where it is the page), `NextItem` on project and Lab pages. Keep it to one per page.
+  pages and Contact (where it is the page; `compact` on short pages such as
+  Lab and Now, so saffron stays near a tenth), `NextItem` on project and Lab pages. Keep it to one per page.
 - Dark theme only. Layout width comes from `Container` (`max-w-5xl`) and
   vertical rhythm from `Section`; reuse them instead of new wrappers.
 - Headings use `font-display`. Outside the bands, keep the quiet look: no new
@@ -125,6 +126,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   `aria-labelledby` on sections, alt text on every image, visible focus,
   standalone links at least 24px tall, and `prefers-reduced-motion` respected
   by any animation.
+- Chips and pills are outlined, never filled, so no fourth tone creeps in.
 - Images: `width`/`height` must be the file's real pixel size. Cards crop
   covers to 16:10 from the top.
 

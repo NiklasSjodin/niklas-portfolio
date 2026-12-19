@@ -60,7 +60,7 @@ export default function LabPage() {
         )}
       </section>
 
-      <ContactBand />
+      <ContactBand compact />
     </>
   );
 }

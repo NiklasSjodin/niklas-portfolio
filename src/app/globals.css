@@ -96,6 +96,15 @@
   background-color: var(--band-bg);
   color: var(--band-ink);
 }
+/* A page whose last block fills the space above the footer (Contact). */
+main:has(> .fill-main) {
+  display: flex;
+  flex-direction: column;
+}
+.fill-main {
+  flex: 1 0 auto;
+}
+
 /* The saffron focus ring can disappear on a band; use the band's ink. */
 .band :focus-visible {
   outline-color: var(--band-ink);

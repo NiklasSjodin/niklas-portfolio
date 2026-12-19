@@ -146,7 +146,7 @@ export default async function HomePage() {
                       key={skill}
                       className={`rounded-full px-3.5 py-1.5 text-sm ${
                         group === skillGroups[0]
-                          ? "bg-[color:var(--band-line)]"
+                          ? "border border-[color:var(--band-muted)]"
                           : "border border-[color:var(--band-line)] text-[color:var(--band-muted)]"
                       }`}
                     >

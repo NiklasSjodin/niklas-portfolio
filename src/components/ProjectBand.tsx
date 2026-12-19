@@ -67,7 +67,10 @@ export function ProjectBand({ project, index, headingLevel: Heading = "h3" }: Pr
           ) : null}
           <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
             {project.stack.map((item) => (
-              <li key={item} className="rounded-full bg-[color:var(--band-line)] px-3 py-1 text-sm">
+              <li
+                key={item}
+                className="rounded-full border border-[color:var(--band-line)] px-3 py-1 text-sm text-[color:var(--band-muted)]"
+              >
                 {item}
               </li>
             ))}

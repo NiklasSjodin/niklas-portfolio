@@ -15,8 +15,11 @@ export default function ContactPage() {
     <ContactBand
       headingLevel="h1"
       greeting="after"
-      // A strip of ink at the top keeps the string of lights visible in season.
-      sectionClassName="mt-10 sm:mt-12"
+      // Fills down to the footer. In season a strip of ink at the top keeps the
+      // string of lights visible; the season script hides it outside the window.
+      sectionClassName={`fill-main flex flex-col justify-center ${
+        siteSeason ? "[html:not([data-season=off])_&]:mt-10 sm:[html:not([data-season=off])_&]:mt-12" : ""
+      }`}
       className="py-20 sm:py-28 lg:py-36"
     >
       <p>

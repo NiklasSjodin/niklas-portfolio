@@ -14,6 +14,7 @@ type ContactBandProps = {
   headingLevel?: "h1" | "h2";
   id?: string;
   title?: string;
+  /** The intro under the heading. Not shown in the compact block. */
   children?: ReactNode;
   className?: string;
   /** Classes for the section itself, such as a top margin that leaves ink showing. */
@@ -23,11 +24,68 @@ type ContactBandProps = {
    * still ends on saffron. The Contact page puts it after instead.
    */
   greeting?: "before" | "after";
+  /**
+   * One row at about half the height, for short pages (Lab, Now) where the
+   * full block would make saffron a fifth of the page.
+   */
+  compact?: boolean;
 };
+
+/** Email first and largest, then LinkedIn and GitHub. */
+function ContactLinks({ compact }: { compact: boolean }) {
+  const size = compact ? "text-lg" : "text-xl";
+  const iconSize = compact ? 18 : 22;
+
+  return (
+    <ul
+      className={
+        compact
+          ? "flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-nowrap"
+          : "flex flex-col gap-4"
+      }
+    >
+      {siteEmail ? (
+        <li>
+          <EmailLink
+            {...siteEmail}
+            className={`inline-flex items-center gap-3 font-medium [overflow-wrap:anywhere] ${
+              compact ? "text-lg sm:text-xl" : "text-xl sm:text-2xl"
+            } ${contactLink}`}
+          >
+            <Mail aria-hidden size={compact ? 20 : 24} className="shrink-0" />
+            <EmailText {...siteEmail} />
+          </EmailLink>
+        </li>
+      ) : null}
+      <li>
+        <a
+          href={siteContact.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-2.5 ${size} ${contactLink}`}
+        >
+          <ArrowUpRight aria-hidden size={iconSize} />
+          LinkedIn
+        </a>
+      </li>
+      <li>
+        <a
+          href={siteContact.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-2.5 ${size} ${contactLink}`}
+        >
+          <ArrowUpRight aria-hidden size={iconSize} />
+          GitHub
+        </a>
+      </li>
+    </ul>
+  );
+}
 
 /**
  * The saffron contact block: the one loud block on a page, where a visit
- * should end. Email first and largest, then LinkedIn and GitHub.
+ * should end.
  */
 export function ContactBand({
   headingLevel: Heading = "h2",
@@ -37,6 +95,7 @@ export function ContactBand({
   className = "py-20 sm:py-28",
   sectionClassName = "",
   greeting = "before",
+  compact = false,
 }: ContactBandProps) {
   const christmas = siteSeason === "christmas";
 
@@ -44,54 +103,32 @@ export function ContactBand({
     <>
       {christmas && greeting === "before" ? <SeasonsGreeting /> : null}
       <section aria-labelledby={id} className={`band band-accent ${sectionClassName}`}>
-        <Container className={`grid gap-12 md:grid-cols-2 md:items-end md:gap-16 ${className}`}>
-          <div>
+        {compact ? (
+          <Container className="flex flex-col gap-6 py-12 sm:py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <Heading
               id={id}
-              className="font-display text-5xl leading-[0.98] tracking-[-0.035em] text-balance lg:text-6xl"
+              className="font-display text-4xl leading-none tracking-[-0.03em] text-balance lg:whitespace-nowrap"
             >
               {title}
             </Heading>
-            <div className="mt-6 max-w-md space-y-4 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
-              {children}
+            <ContactLinks compact />
+          </Container>
+        ) : (
+          <Container className={`grid gap-12 md:grid-cols-2 md:items-end md:gap-16 ${className}`}>
+            <div>
+              <Heading
+                id={id}
+                className="font-display text-5xl leading-[0.98] tracking-[-0.035em] text-balance lg:text-6xl"
+              >
+                {title}
+              </Heading>
+              <div className="mt-6 max-w-md space-y-4 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+                {children}
+              </div>
             </div>
-          </div>
-          <ul className="flex flex-col gap-4">
-            {siteEmail ? (
-              <li>
-                <EmailLink
-                  {...siteEmail}
-                  className={`inline-flex items-center gap-3 text-xl font-medium [overflow-wrap:anywhere] sm:text-2xl ${contactLink}`}
-                >
-                  <Mail aria-hidden size={24} className="shrink-0" />
-                  <EmailText {...siteEmail} />
-                </EmailLink>
-              </li>
-            ) : null}
-            <li>
-              <a
-                href={siteContact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-3 text-xl ${contactLink}`}
-              >
-                <ArrowUpRight aria-hidden size={22} />
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                href={siteContact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-3 text-xl ${contactLink}`}
-              >
-                <ArrowUpRight aria-hidden size={22} />
-                GitHub
-              </a>
-            </li>
-          </ul>
-        </Container>
+            <ContactLinks compact={false} />
+          </Container>
+        )}
       </section>
       {christmas && greeting === "after" ? <SeasonsGreeting /> : null}
     </>
