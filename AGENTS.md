@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Working on this repo
 
-Niklas Sjödin's personal site (https://www.niklasjodin.se): a static portfolio
+Niklas Sjödin's personal site (https://niklasjodin.se): a static portfolio
 with projects, Lab experiments, notes, a Now page, About and Contact. No
 database, CMS, auth or backend API. All content lives in the repo.
 

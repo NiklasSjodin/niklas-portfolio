@@ -21,7 +21,7 @@ export type NowItem = {
   };
 };
 
-export const nowUpdated = "2026-12-10";
+export const nowUpdated = "2026-12-19";
 
 export const nowItems: NowItem[] = [
   {
@@ -36,7 +36,7 @@ export const nowItems: NowItem[] = [
   {
     label: "Finished",
     summary:
-      "Glass Atlas, my ice cream catalog and tasting journal with weighted ratings, rankings and preference insights.",
+      "Glass Atlas, my ice cream catalogue and tasting journal with weighted ratings, rankings and preference insights.",
     detail:
       "All seven milestones are done, so now it is mostly about using it, one scoop at a time.",
     href: "/projects/glass-atlas",

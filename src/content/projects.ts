@@ -146,7 +146,7 @@ export const projects: readonly Project[] = [
     slug: "home-inventory",
     title: "Home Inventory",
     summary:
-      "A local-first home inventory system for organizing, tracking and finding household belongings. Supports nested categories, custom tags, grouped items, image management and powerful search.",
+      "A local-first home inventory system for organising, tracking and finding household belongings. Supports nested categories, custom tags, grouped items, image management and powerful search.",
     metaDescription:
       "A local-first household inventory app, starting with the Christmas decorations. Built with Next.js, Prisma and PostgreSQL on my own computer.",
     description:
@@ -234,9 +234,9 @@ export const projects: readonly Project[] = [
     slug: "glass-atlas",
     title: "Glass Atlas",
     summary:
-      "A personal ice cream catalog and tasting journal with weighted ratings, rankings, price history and preference insights.",
+      "A personal ice cream catalogue and tasting journal with weighted ratings, rankings, price history and preference insights.",
     metaDescription:
-      "A private ice cream catalog and tasting journal with weighted scores, rankings and preference insights. Next.js, ASP.NET Core on .NET 10 and PostgreSQL.",
+      "A private ice cream catalogue and tasting journal with weighted scores, rankings and preference insights. Next.js, ASP.NET Core on .NET 10 and PostgreSQL.",
     description:
       "A private, single-user app for cataloguing ice cream and keeping a tasting journal. Every scoop gets a weighted score, and the dashboard turns the journal into rankings, price history and preference insights. Next.js on the front, ASP.NET Core on .NET 10 behind it, PostgreSQL underneath.",
     status: "completed",
@@ -247,14 +247,14 @@ export const projects: readonly Project[] = [
     stack: ["Next.js", "ASP.NET Core", ".NET 10", "PostgreSQL"],
     cover: {
       src: "/projects/glass-atlas/cover.jpg",
-      alt: "The Glass Atlas catalog: ice cream cards for Coconut Lime Bar, Raspberry Ripple, Hazelnut Praline, Blueberry Cone, Oat Vanilla and Mint Chip.",
+      alt: "The Glass Atlas catalogue: ice cream cards for Coconut Lime Bar, Raspberry Ripple, Hazelnut Praline, Blueberry Cone, Oat Vanilla and Mint Chip.",
       width: 2253,
       height: 1408,
     },
     images: [
       {
           src: "/projects/glass-atlas/dashboard.jpg",
-          alt: "The Glass Atlas dashboard: totals for ice creams, tastings, average rating, brands, favorites and wishlist, above top-rated and recently tasted lists.",
+          alt: "The Glass Atlas dashboard: totals for ice creams, tastings, average rating, brands, favourites and wishlist, above top-rated and recently tasted lists.",
           width: 2560,
           height: 2480,
           caption: "The dashboard. All screenshots use demo data, not my real tasting journal.",
@@ -263,10 +263,10 @@ export const projects: readonly Project[] = [
     sections: [
       {
         heading: "What it does",
-        body: "Glass Atlas keeps a catalog of ice creams and a journal of every time I have one: the date, what I paid and where, notes, and up to five ratings. The catalog can be searched, filtered by brand, category and flavor or attribute tags, and sorted. Favorites and a wishlist sit alongside it.\n\nIt is a single-user app on purpose. It is built for one very dedicated taster, which keeps the scope small enough to make every part of it feel finished.",
+        body: "Glass Atlas keeps a catalogue of ice creams and a journal of every time I have one: the date, what I paid and where, notes, and up to five ratings. The catalogue can be searched, filtered by brand, category and flavour or attribute tags, and sorted. Favourites and a wishlist sit alongside it.\n\nIt is a single-user app on purpose. It is built for one very dedicated taster, which keeps the scope small enough to make every part of it feel finished.",
         image: {
           src: "/projects/glass-atlas/catalog.jpg",
-          alt: "The Glass Atlas catalog: a grid of ice cream cards with brand, tags, category, number of tastings and average score.",
+          alt: "The Glass Atlas catalogue: a grid of ice cream cards with brand, tags, category, number of tastings and average score.",
           width: 2560,
           height: 1960,
         },
@@ -276,14 +276,14 @@ export const projects: readonly Project[] = [
         body: "Each tasting can rate taste, texture, sweetness, appearance and value from 1 to 10 in half points, all optional. The overall score is a weighted average of the qualities actually rated: taste 35%, texture 25%, sweetness 15%, appearance 10% and value 15%, with the weights rescaled when something is left out. The same formula runs in C# and inside PostgreSQL, and a shared test fixture checks that both give identical results.\n\nThe product page also tracks what I paid over time, and \u201cTaste again\u201d starts a new tasting prefilled from the last one.",
         image: {
           src: "/projects/glass-atlas/product.jpg",
-          alt: "A Glass Atlas product page: the product photo, flavor tags and actions, above a price history with lowest, latest and average price and a line chart.",
+          alt: "A Glass Atlas product page: the product photo, flavour tags and actions, above a price history with lowest, latest and average price and a line chart.",
           width: 2560,
           height: 2000,
         },
       },
       {
         heading: "Rankings and insights",
-        body: "Six leaderboards (best rated, best taste, best texture, best value, most tasted and lowest rated) can be filtered by category, brand and tags, and the whole view lives in the URL. An ice cream needs at least two rated tastings to be ranked on a rating, so one lucky scoop can\u2019t top the chart.\n\nThe dashboard adds preference insights: how I rate each flavor, attributes such as vegan compared with everything else, taste against texture, brands and stores. Each insight shows its sample size and says \u201cNot enough data yet\u201d rather than guessing.",
+        body: "Six leaderboards (best rated, best taste, best texture, best value, most tasted and lowest rated) can be filtered by category, brand and tags, and the whole view lives in the URL. An ice cream needs at least two rated tastings to be ranked on a rating, so one lucky scoop can\u2019t top the chart.\n\nThe dashboard adds preference insights: how I rate each flavour, attributes such as vegan compared with everything else, taste against texture, brands and stores. Each insight shows its sample size and says \u201cNot enough data yet\u201d rather than guessing.",
         image: {
           src: "/projects/glass-atlas/rankings.jpg",
           alt: "The Glass Atlas rankings page: leaderboard tabs and filters above a ranked list of ice creams with their average scores.",
