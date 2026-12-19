@@ -25,7 +25,7 @@ export function SnowToggle() {
       type="button"
       onClick={() => setSnowMode(next)}
       title={label}
-      className={`seasonal inline-flex items-center justify-center rounded-md p-2 transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+      className={`seasonal inline-flex items-center justify-center rounded-md size-11 transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
         mode === "off" ? "text-text-muted hover:text-text" : "text-accent"
       }`}
     >

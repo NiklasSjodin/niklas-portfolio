@@ -15,7 +15,7 @@ type Slide = { key: string; tone: StoryTone; content: ReactNode };
 type Mode = "playing" | "paused" | "stopped";
 
 const control =
-  "inline-flex size-10 items-center justify-center rounded-full border border-border text-text-muted transition-colors hover:border-accent hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:border-border aria-disabled:hover:text-text-muted";
+  "inline-flex size-11 items-center justify-center rounded-full border border-border text-text-muted transition-colors hover:border-accent hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:border-border aria-disabled:hover:text-text-muted";
 
 /**
  * The year as a story card, the way the Wrapped tools tell one: a segmented
@@ -149,7 +149,7 @@ export function YearStory({
           className={control}
           onClick={() => go(index - 1)}
           aria-disabled={index === 0}
-          aria-label="Previous"
+          aria-label="Previous slide"
         >
           <ChevronLeft aria-hidden size={18} />
         </button>
@@ -166,7 +166,7 @@ export function YearStory({
           className={control}
           onClick={() => go(index + 1)}
           aria-disabled={index === last}
-          aria-label="Next"
+          aria-label="Next slide"
         >
           <ChevronRight aria-hidden size={18} />
         </button>
