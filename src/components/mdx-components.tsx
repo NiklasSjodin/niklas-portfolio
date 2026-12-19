@@ -114,7 +114,7 @@ function CodeBlock({ children, ...rest }: ComponentPropsWithoutRef<"pre">) {
   return (
     <figure className="mt-8 overflow-hidden rounded-lg border border-border bg-black/25">
       {language ? (
-        <figcaption className="border-b border-border bg-surface px-4 py-2 font-mono text-[0.6875rem] tracking-[0.2em] text-text-muted uppercase">
+        <figcaption className="border-b border-border bg-surface px-4 py-2 font-mono text-xs tracking-[0.2em] text-text-muted uppercase">
           {language}
         </figcaption>
       ) : null}

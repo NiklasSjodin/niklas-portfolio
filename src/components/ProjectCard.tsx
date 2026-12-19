@@ -17,7 +17,7 @@ export function ProjectStatusLabel({ status }: { status: ProjectStatus }) {
 /** "Work" or "Personal", as a small outlined badge. */
 export function ProjectContextBadge({ context }: { context: ProjectContext }) {
   return (
-    <span className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.15em] text-text-muted uppercase">
+    <span className="rounded-full border border-border px-2.5 py-0.5 font-mono text-xs tracking-[0.15em] text-text-muted uppercase">
       {projectContextLabels[context]}
     </span>
   );
@@ -25,7 +25,7 @@ export function ProjectContextBadge({ context }: { context: ProjectContext }) {
 
 export function ProjectSampleBadge({ label = "Sample" }: { label?: string }) {
   return (
-    <span className="rounded-full border border-champagne/50 px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.15em] text-champagne uppercase">
+    <span className="rounded-full border border-champagne/50 px-2.5 py-0.5 font-mono text-xs tracking-[0.15em] text-champagne uppercase">
       {label}
     </span>
   );
@@ -46,7 +46,7 @@ export function ProjectStack({
       {stack.map((item) => (
         <li
           key={item}
-          className="rounded-md border border-border bg-surface/60 px-2.5 py-1 text-xs text-text-muted"
+          className="rounded-full border border-border bg-surface/60 px-2.5 py-1 text-xs text-text-muted"
         >
           {item}
         </li>
@@ -58,7 +58,7 @@ export function ProjectStack({
 /** Small badge for a project that fits the Christmas season. */
 export function ProjectSeasonalBadge() {
   return (
-    <span className="seasonal inline-flex items-center gap-1.5 rounded-full border border-berry/70 px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.15em] text-text uppercase">
+    <span className="seasonal inline-flex items-center gap-1.5 rounded-full border border-berry/70 px-2.5 py-0.5 font-mono text-xs tracking-[0.15em] text-text uppercase">
       <span aria-hidden className="size-1.5 rounded-full bg-berry" />
       In season
     </span>

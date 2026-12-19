@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
-import { ProjectSampleBadge } from "@/components/ProjectCard";
+import { ProjectSampleBadge, ProjectStack } from "@/components/ProjectCard";
 import { NextItem, nextAfter } from "@/components/NextItem";
 import { ProjectFigure } from "@/components/ProjectFigure";
 import { Section } from "@/components/Section";
@@ -61,9 +61,12 @@ export async function generateMetadata({
   };
 }
 
+/** The entry's <h1>, which also names the page section. */
+const titleId = "lab-title";
+
 export default function LabEntryPage({ params }: PageProps<"/lab/[slug]">) {
   return (
-    <Section>
+    <Section ariaLabelledBy={titleId}>
       <div className="max-w-3xl">
         <Link
           href="/lab"
@@ -88,7 +91,6 @@ async function LabArticle({ params }: Pick<PageProps<"/lab/[slug]">, "params">) 
     notFound();
   }
 
-  const titleId = "lab-title";
   const next = nextAfter(getLabEntries().filter(hasLabPage), entry.slug);
 
   return (
@@ -108,9 +110,7 @@ async function LabArticle({ params }: Pick<PageProps<"/lab/[slug]">, "params">) 
           {entry.title}
         </h1>
 
-        <p className="mt-5 font-mono text-xs leading-relaxed tracking-wide text-text-muted">
-          {entry.topics.join(" · ")}
-        </p>
+        <ProjectStack stack={entry.topics} className="mt-5" />
 
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
           {entry.summary}

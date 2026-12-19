@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { AdventCandles } from "@/components/AdventCandles";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
@@ -35,6 +34,8 @@ export async function generateMetadata(): Promise<Metadata> {
 const focus = nowItems[0];
 
 const kicker = "font-mono text-xs tracking-[0.2em] text-accent uppercase";
+/** Arrow links lead somewhere else on the site; underlined links are inline or external. */
+const arrowLink = "inline-flex min-h-6 items-center gap-2 font-medium text-champagne";
 const textLink =
   "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne";
 
@@ -54,13 +55,16 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
             imageFirst ? "" : "md:order-last"
           }`}
         >
-          <Image
-            src={cover.src}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 36rem, (min-width: 768px) 55vw, 100vw"
-            className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
-          />
+          {/* A dark mat around every cover, so light screenshots sit as quietly as dark ones. */}
+          <div className="absolute inset-3 overflow-hidden rounded-lg border border-border sm:inset-4">
+            <Image
+              src={cover.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 36rem, (min-width: 768px) 55vw, 100vw"
+              className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
         </div>
       ) : null}
 
@@ -112,8 +116,6 @@ export default async function HomePage() {
   const focusLine = progress
     ? `${focus.summary.split(",")[0]} · ${progress.done + 1} of ${progress.total}`
     : "";
-  // A short taste: the full list is in the How I work card further down.
-  const dailySkills = skillGroups[0].skills.slice(0, 3);
 
   return (
     <>
@@ -143,7 +145,9 @@ export default async function HomePage() {
                 >
                   Hi, I’m Niklas.
                   <br />
-                  <span className="text-champagne">I build things that work.</span>
+                  <span className="block text-balance text-champagne">
+                    I build things that work.
+                  </span>
                 </h1>
                 <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-muted">
                   Most of my days involve building backend services, APIs and
@@ -153,25 +157,25 @@ export default async function HomePage() {
                   necessary.
                 </p>
                 <div className="mt-9 flex flex-wrap gap-3">
-                  <Button href="/about" variant="champagne">
+                  <Button href="#work" variant="champagne">
+                    See my work
+                    <ArrowDown aria-hidden size={16} />
+                  </Button>
+                  <Button href="/about" variant="secondary">
                     About me
                     <ArrowRight aria-hidden size={16} />
-                  </Button>
-                  <Button href={siteContact.linkedin} variant="secondary" external>
-                    LinkedIn profile
-                    <ArrowUpRight aria-hidden size={16} />
                   </Button>
                 </div>
               </div>
 
-              <figure className="m-0 mx-auto w-full max-w-64 md:mx-0 md:max-w-none">
+              <figure className="m-0 w-full max-w-44 sm:max-w-56 md:max-w-none">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-surface">
                   <Image
                     src="/niklas.jpg"
                     alt="Portrait of Niklas Sjödin"
                     fill
                     priority
-                    sizes="(min-width: 1024px) 17rem, (min-width: 768px) 15rem, 100vw"
+                    sizes="(min-width: 1024px) 17rem, (min-width: 768px) 15rem, (min-width: 640px) 14rem, 11rem"
                     className="object-cover object-[center_20%]"
                   />
                 </div>
@@ -188,21 +192,8 @@ export default async function HomePage() {
         </div>
 
         <Container>
-          <div className="relative flex flex-col gap-3 border-y border-border py-5 font-mono text-[0.8125rem] text-text-muted lg:flex-row lg:items-center lg:gap-10">
+          <div className="relative flex flex-col gap-3 border-y border-border py-5 font-mono text-[0.8125rem] text-text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-10">
             {siteSeason === "christmas" ? <Snowbank /> : null}
-            <p>
-              <span className="text-text">Every day</span>
-              {/* Lines break between skills, never inside one. */}
-              {dailySkills.map((skill, position) => (
-                <Fragment key={skill}>
-                  {" "}
-                  <span className="whitespace-nowrap">
-                    {position > 0 ? "· " : ""}
-                    {skill}
-                  </span>
-                </Fragment>
-              ))}
-            </p>
             {focus && progress ? (
               <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="text-text">Now</span>
@@ -291,7 +282,7 @@ export default async function HomePage() {
             </h2>
             {skillGroups.map((group) => (
               <div key={group.label} className="mt-7">
-                <h3 className="font-mono text-[0.6875rem] tracking-[0.16em] text-accent uppercase">
+                <h3 className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
                   {group.label}
                 </h3>
                 <ul className="mt-2.5 flex flex-wrap gap-2">
@@ -311,8 +302,13 @@ export default async function HomePage() {
               </div>
             ))}
             <p className="mt-auto pt-8">
-              <Link href="/about" className={`inline-flex min-h-6 items-center ${textLink}`}>
+              <Link href="/about" className={`group/link ${arrowLink}`}>
                 More about me
+                <ArrowRight
+                  aria-hidden
+                  size={16}
+                  className="transition-transform group-hover/link:translate-x-1"
+                />
               </Link>
             </p>
           </div>
@@ -325,7 +321,7 @@ export default async function HomePage() {
             <p className="mt-5 max-w-md text-lg leading-relaxed text-text-muted">
               Questions, ideas or just saying hello: the inbox is open.
             </p>
-            <ul className="mt-auto flex flex-col gap-3 pt-8 text-lg">
+            <ul className="mt-8 flex flex-col gap-3 text-lg">
               {siteEmail ? (
                 <li>
                   <EmailLink {...siteEmail} className={`inline-flex items-center gap-3 [overflow-wrap:anywhere] ${textLink}`}>

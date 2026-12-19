@@ -87,7 +87,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - **Site settings** live in `src/lib/site.ts`: URL, name, headline, contact,
   `siteAvailability` (badge, `undefined` hides it), `siteSeason`.
 - **Seasonal theme:** `siteSeason = "christmas"` turns on snow, sleigh, lights,
-  Advent candles and the footer greeting. An inline script (`src/lib/season.ts`)
+  Advent candles and the greeting band above the footer. An inline script (`src/lib/season.ts`)
   also hides them by the visitor's date outside 27 Nov – 13 Jan via
   `html[data-season="off"]`. Seasonal elements carry the `.seasonal` class.
 
@@ -147,7 +147,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   - **hero / intro** — top of the homepage, `src/app/page.tsx` (`#hero-heading`);
     headline and tagline from `site.ts`
   - **intro strip** — the line under the intro: first Now item (with
-    milestone bar if it has `progress`) and the first skill group (`skills.ts`)
+    milestone bar if it has `progress`) and, in season, the Advent candles
   - **Selected work** — the project rows on the homepage (`#work`), every
     project from `projects.ts` in file order, image alternating sides
   - **facts box** — status, context, year, stack, role, outcome at the top of

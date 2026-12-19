@@ -44,7 +44,7 @@ export function NoteCategoryLabel({ category }: Pick<Note, "category">) {
 
 export function NoteDraftBadge() {
   return (
-    <span className="rounded-full border border-champagne/50 px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.15em] text-champagne uppercase">
+    <span className="rounded-full border border-champagne/50 px-2.5 py-0.5 font-mono text-xs tracking-[0.15em] text-champagne uppercase">
       Starter draft
     </span>
   );

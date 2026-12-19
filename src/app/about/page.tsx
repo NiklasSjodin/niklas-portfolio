@@ -96,14 +96,14 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <figure className="m-0 mx-auto w-full max-w-64 md:mx-0 md:max-w-none">
+          <figure className="m-0 w-full max-w-44 sm:max-w-56 md:max-w-none">
             <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-surface">
               <Image
                 src="/niklas.jpg"
                 alt="Portrait of Niklas Sjödin"
                 fill
                 priority
-                sizes="(min-width: 1024px) 20rem, (min-width: 768px) 18rem, 100vw"
+                sizes="(min-width: 1024px) 20rem, (min-width: 768px) 18rem, (min-width: 640px) 14rem, 11rem"
                 className="object-cover"
               />
             </div>
@@ -113,6 +113,9 @@ export default function AboutPage() {
 
       <Section ariaLabelledBy="at-work-heading" className="border-t border-border">
         <div className="max-w-2xl">
+          <p className="mb-4 font-mono text-xs tracking-[0.22em] text-accent uppercase">
+            The day job
+          </p>
           <h2
             id="at-work-heading"
             className="font-display text-3xl leading-tight tracking-tight text-text sm:text-4xl"

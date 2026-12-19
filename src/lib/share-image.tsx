@@ -46,7 +46,7 @@ export function renderShareImage({ eyebrow, title, subtitle }: ShareImageProps) 
             style={{
               fontSize: 28,
               letterSpacing: 6,
-              color: "#7c9580",
+              color: "#849d88",
               textTransform: "uppercase",
             }}
           >

@@ -10,19 +10,14 @@ const footerLinkClass =
 type FooterProps = {
   /** The RSS link is shown only once there are notes to subscribe to. */
   hasNotes: boolean;
-  /** Adds a seasonal greeting after the copyright line. */
-  season?: "christmas";
 };
 
-export function Footer({ hasNotes, season }: FooterProps) {
+export function Footer({ hasNotes }: FooterProps) {
   return (
     <footer className="mt-auto border-t border-border">
       <Container className="flex flex-col gap-4 py-8 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
           © <CurrentYear /> {siteName}.
-          {season === "christmas" ? (
-            <span className="seasonal text-champagne"> Merry Christmas!</span>
-          ) : null}
         </p>
         <nav aria-label="Contact and feeds" className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {siteEmail ? (
