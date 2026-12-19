@@ -75,7 +75,7 @@ export function YearStory({
             <span
               // A new key restarts the fill whenever this segment becomes current again.
               key={position === index ? `${index}-${mode === "stopped" ? "s" : "p"}` : position}
-              className="story-fill block h-full bg-text"
+              className="story-fill block h-full bg-accent"
               data-state={
                 position < index
                   ? "done"

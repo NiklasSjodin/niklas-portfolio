@@ -26,8 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const textLink =
-  "text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent";
+/** Links on the raspberry contact block: ink on raspberry, underlined. */
+const contactLink =
+  "underline decoration-[color:var(--band-line)] decoration-2 underline-offset-[0.25em] transition-colors hover:decoration-current";
 
 /** Outlined pill in the colour of the band it sits on. */
 const bandPill =
@@ -92,7 +93,7 @@ function ProjectBand({ project, index }: { project: Project; index: number }) {
           <p className="mt-8">
             <Link
               href={`/projects/${project.slug}`}
-              className="text-lg font-medium text-[color:var(--band-accent)] underline decoration-[color:var(--band-line)] decoration-2 underline-offset-[0.3em] outline-none transition-colors hover:decoration-current after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[color:var(--band-ink)]"
+              className="text-lg font-medium underline decoration-[color:var(--band-accent)] decoration-2 underline-offset-[0.3em] outline-none transition-colors hover:decoration-current after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[color:var(--band-ink)]"
             >
               View {project.title}
             </Link>
@@ -217,24 +218,27 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* How I work, and how to reach me. */}
-      <section aria-label="How I work and contact" className="border-t border-border py-20 sm:py-28">
-        <Container className="grid gap-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-20">
-          <div className="min-w-0">
-            <h2 className="font-display text-4xl leading-[1.02] tracking-[-0.03em] text-text text-balance sm:text-5xl lg:text-6xl">
-              Integrations that fail loudly and are boring to operate.
-            </h2>
+      {/* How I work: linen, continuing the rhythm of the bands. */}
+      <section aria-labelledby="how-heading" className="band band-linen">
+        <Container className="py-20 sm:py-28">
+          <h2
+            id="how-heading"
+            className="max-w-3xl font-display text-4xl leading-[1.02] tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl"
+          >
+            Integrations that fail loudly and are boring to operate.
+          </h2>
+          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             {skillGroups.map((group) => (
-              <div key={group.label} className="mt-9">
-                <h3 className="text-sm text-text-muted">{group.label}</h3>
+              <div key={group.label}>
+                <h3 className="text-sm text-[color:var(--band-muted)]">{group.label}</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <li
                       key={skill}
                       className={`rounded-full px-3.5 py-1.5 text-sm ${
                         group === skillGroups[0]
-                          ? "bg-surface text-text"
-                          : "border border-border text-text-muted"
+                          ? "bg-[color:var(--band-line)]"
+                          : "border border-[color:var(--band-line)] text-[color:var(--band-muted)]"
                       }`}
                     >
                       {skill}
@@ -243,56 +247,67 @@ export default async function HomePage() {
                 </ul>
               </div>
             ))}
-            <p className="mt-10">
-              <Link href="/about" className={`text-lg font-medium ${textLink}`}>
-                More about me
-              </Link>
-            </p>
           </div>
+          <p className="mt-12">
+            <Link
+              href="/about"
+              className="text-lg font-medium underline decoration-[color:var(--band-accent)] decoration-2 underline-offset-[0.3em] transition-colors hover:decoration-current"
+            >
+              More about me
+            </Link>
+          </p>
+        </Container>
+      </section>
 
-          <div className="min-w-0 md:pt-2">
-            <h2 className="font-display text-3xl leading-[1.05] tracking-[-0.02em] text-text sm:text-4xl">
+      {/* Contact: the one loud block on the page, where a visit should end. */}
+      <section aria-labelledby="contact-heading" className="band band-accent">
+        <Container className="grid gap-12 py-20 sm:py-28 md:grid-cols-2 md:items-end md:gap-16">
+          <div>
+            <h2
+              id="contact-heading"
+              className="font-display text-5xl leading-[0.98] tracking-[-0.035em] text-balance lg:text-6xl"
+            >
               Have something in mind?
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-text-muted">
+            <p className="mt-6 max-w-md text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
               Questions, ideas or just saying hello: the inbox is open.
             </p>
-            <ul className="mt-8 flex flex-col gap-4 text-xl">
-              {siteEmail ? (
-                <li>
-                  <EmailLink
-                    {...siteEmail}
-                    className={`inline-flex items-center gap-3 [overflow-wrap:anywhere] ${textLink}`}
-                  >
-                    <Mail aria-hidden size={20} className="shrink-0" />
-                    <EmailText {...siteEmail} />
-                  </EmailLink>
-                </li>
-              ) : null}
-              <li>
-                <a
-                  href={siteContact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-3 ${textLink}`}
-                >
-                  <ArrowUpRight aria-hidden size={20} />
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteContact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-3 ${textLink}`}
-                >
-                  <ArrowUpRight aria-hidden size={20} />
-                  GitHub
-                </a>
-              </li>
-            </ul>
           </div>
+          <ul className="flex flex-col gap-4">
+            {siteEmail ? (
+              <li>
+                <EmailLink
+                  {...siteEmail}
+                  className={`inline-flex items-center gap-3 text-xl font-medium [overflow-wrap:anywhere] sm:text-2xl ${contactLink}`}
+                >
+                  <Mail aria-hidden size={24} className="shrink-0" />
+                  <EmailText {...siteEmail} />
+                </EmailLink>
+              </li>
+            ) : null}
+            <li>
+              <a
+                href={siteContact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-3 text-xl ${contactLink}`}
+              >
+                <ArrowUpRight aria-hidden size={22} />
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteContact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-3 text-xl ${contactLink}`}
+              >
+                <ArrowUpRight aria-hidden size={22} />
+                GitHub
+              </a>
+            </li>
+          </ul>
         </Container>
       </section>
     </>
