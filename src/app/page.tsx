@@ -35,10 +35,10 @@ export default async function HomePage() {
     <>
       {/* Hero: who I am, and the year so far as a story card. */}
       <section aria-labelledby="hero-heading" className="relative overflow-x-clip">
-        <div className="relative pt-10 pb-16 sm:pt-16 sm:pb-20 lg:pt-20">
+        <div className="relative pt-10 pb-10 sm:pt-16 sm:pb-20 lg:pt-20">
           {christmas ? <Snowfall /> : null}
           <Container>
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-center lg:gap-16">
+            <div className="grid gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-center lg:gap-16">
               <div>
                 <h1
                   id="hero-heading"
@@ -77,7 +77,7 @@ export default async function HomePage() {
 
               <section
                 aria-labelledby="story-heading"
-                className="w-full max-w-sm justify-self-center lg:max-w-none"
+                className="w-full max-w-[14rem] justify-self-center sm:max-w-sm lg:max-w-none"
               >
                 <YearStory heading={`${story.year} so far`} name={siteName} slides={story.slides} />
               </section>
@@ -95,7 +95,7 @@ export default async function HomePage() {
 
       {/* Work: every project as a band in its own colour. */}
       <section id="work" aria-labelledby="work-heading" className="scroll-mt-16">
-        <Container className="border-t border-border pt-16 pb-12 sm:pt-24 sm:pb-16">
+        <Container className="border-t border-border pt-12 pb-10 sm:pt-24 sm:pb-16">
           <h2
             id="work-heading"
             className="font-display text-5xl leading-none tracking-[-0.03em] text-text sm:text-7xl"
@@ -160,7 +160,7 @@ export default async function HomePage() {
           <p className="mt-12">
             <Link
               href="/about"
-              className="text-lg font-medium underline decoration-[color:var(--band-accent)] decoration-2 underline-offset-[0.3em] transition-colors hover:decoration-current"
+              className="inline-flex min-h-6 items-center text-lg font-medium underline decoration-[color:var(--band-accent)] decoration-2 underline-offset-[0.3em] transition-colors hover:decoration-current"
             >
               More about me
             </Link>

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk, Geist_Mono, Newsreader } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { SeasonsGreeting } from "@/components/SeasonsGreeting";
 import { getLabEntries } from "@/lib/lab";
 import { getNavItems } from "@/lib/navigation";
 import { getAllNotes } from "@/lib/notes";
@@ -102,7 +101,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main-content" className="flex-1">
           {children}
         </main>
-        {siteSeason === "christmas" ? <SeasonsGreeting /> : null}
         <Footer hasNotes={notes.length > 0} />
       </body>
     </html>

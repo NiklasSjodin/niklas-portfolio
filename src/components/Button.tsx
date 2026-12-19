@@ -24,8 +24,10 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
     "bg-accent text-background hover:bg-accent focus-visible:bg-accent",
+  // Hover mixes the accent towards the background, so it shows on ink (darker
+  // saffron) and on linen, where the accent is the ink (lighter ink).
   accent:
-    "bg-accent text-background hover:bg-text focus-visible:bg-text",
+    "bg-accent text-background hover:bg-[color-mix(in_srgb,var(--accent)_78%,var(--background))] focus-visible:bg-[color-mix(in_srgb,var(--accent)_78%,var(--background))]",
   secondary:
     "border border-border bg-surface text-text hover:border-accent hover:text-accent",
   ghost: "text-text-muted hover:bg-surface hover:text-text",

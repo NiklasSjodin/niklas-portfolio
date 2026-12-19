@@ -207,21 +207,20 @@ export default function AboutPage() {
         ariaLabelledBy="curiosity-heading"
         className="border-t border-border"
       >
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="max-w-3xl">
           <h2
             id="curiosity-heading"
-            className="font-display text-3xl leading-snug text-text sm:text-4xl"
+            className="font-display text-3xl leading-[1.15] tracking-[-0.02em] text-text text-pretty sm:text-4xl"
           >
             I’m always interested in discovering something new, whether it’s a
             technical idea, a different way of thinking or something completely
             unrelated to software.
           </h2>
-          <p className="mt-8 text-lg leading-relaxed text-text-muted">
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-text-muted">
             I believe curiosity makes life more interesting — and makes us
             better at what we do.
           </p>
-          <div aria-hidden className="mx-auto mt-12 h-px w-16 bg-accent/60" />
-          <p className="mt-10 font-display text-2xl text-text sm:text-3xl">
+          <p className="mt-8 font-display text-2xl leading-snug text-text">
             Always learning. Always building.
             <br />
             Occasionally eating ice cream.

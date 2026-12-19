@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ContactBand } from "@/components/ContactBand";
 import { NoteContent } from "@/components/NoteContent";
 import { NoteHeader } from "@/components/NoteHeader";
 import { RelatedNotes } from "@/components/RelatedNotes";
@@ -51,11 +52,15 @@ export async function generateMetadata({
 
 export default function NotePage({ params }: PageProps<"/notes/[slug]">) {
   return (
-    <Section>
-      <Suspense fallback={<NoteArticleFallback />}>
-        <NoteArticle params={params} />
-      </Suspense>
-    </Section>
+    <>
+      <Section>
+        <Suspense fallback={<NoteArticleFallback />}>
+          <NoteArticle params={params} />
+        </Suspense>
+      </Section>
+
+      <ContactBand />
+    </>
   );
 }
 

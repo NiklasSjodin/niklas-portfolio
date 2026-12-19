@@ -75,7 +75,7 @@ export function ProjectBand({ project, index, headingLevel: Heading = "h3" }: Pr
           <p className="mt-8">
             <Link
               href={`/projects/${project.slug}`}
-              className="text-lg font-medium underline decoration-[color:var(--band-accent)] decoration-2 underline-offset-[0.3em] outline-none transition-colors hover:decoration-current after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[color:var(--band-ink)]"
+              className="inline-flex min-h-6 items-center text-lg font-medium underline decoration-[color:var(--band-accent)] decoration-2 underline-offset-[0.3em] outline-none transition-colors hover:decoration-current after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[color:var(--band-ink)]"
             >
               View {project.title}
             </Link>

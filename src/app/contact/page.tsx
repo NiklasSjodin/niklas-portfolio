@@ -12,7 +12,13 @@ export const metadata: Metadata = {
 /** The contact page is the saffron block itself: the loud colour where a visit ends. */
 export default function ContactPage() {
   return (
-    <ContactBand headingLevel="h1" className="py-20 sm:py-32 lg:py-40">
+    <ContactBand
+      headingLevel="h1"
+      greeting="after"
+      // A strip of ink at the top keeps the string of lights visible in season.
+      sectionClassName="mt-10 sm:mt-12"
+      className="py-20 sm:py-28 lg:py-36"
+    >
       <p>
         Questions about my work or one of the projects here, an idea, or just
         saying hello: the inbox is open.

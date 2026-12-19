@@ -88,7 +88,8 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - **Site settings** live in `src/lib/site.ts`: URL, name, headline, contact,
   `siteAvailability` (badge, `undefined` hides it), `siteSeason`.
 - **Seasonal theme:** `siteSeason = "christmas"` turns on snow, sleigh, lights,
-  Advent candles and the greeting band above the footer. An inline script (`src/lib/season.ts`)
+  Advent candles and the greeting band, which `ContactBand` and `NextItem` render
+  just before the saffron block so every page still ends on saffron. An inline script (`src/lib/season.ts`)
   also hides them by the visitor's date outside 27 Nov – 13 Jan via
   `html[data-season="off"]`. Seasonal elements carry the `.seasonal` class.
 
@@ -114,8 +115,8 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   The story slides use linen, saffron and surface.
 - Every page follows one rhythm: an ink title, linen for the facts or the list
   (`ProjectBand` rows alternate linen and ink), and one saffron block where a
-  visit ends: `ContactBand` on Home, Projects, About, Lab, Now and Contact (where
-  it is the page), `NextItem` on project and Lab pages. Keep it to one per page.
+  visit ends: `ContactBand` on Home, Projects, About, Lab, Now, Notes, the 404
+  pages and Contact (where it is the page), `NextItem` on project and Lab pages. Keep it to one per page.
 - Dark theme only. Layout width comes from `Container` (`max-w-5xl`) and
   vertical rhythm from `Section`; reuse them instead of new wrappers.
 - Headings use `font-display`. Outside the bands, keep the quiet look: no new
