@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redesign examples · niklasjodin.se</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* Only the site's existing tokens. */
+  :root{
+    --background:#151a18; --surface:#202925; --accent:#849d88; --champagne:#d8c6a0;
+    --berry:#a3524a; --text:#f0eee7;
+    --muted:color-mix(in srgb,var(--text) 68%,transparent);
+    --border:color-mix(in srgb,var(--accent) 28%,transparent);
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--background);color:var(--text);font:16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem}
+  .serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+  .mono{font-family:"Geist Mono",monospace}
+  .muted{color:var(--muted)}
+  a{color:var(--champagne);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--champagne) 40%,transparent);text-underline-offset:4px}
+  a:hover{text-decoration-color:var(--champagne)}
+  hr{border:0;border-top:1px solid var(--border)}
+
+  /* Annotation bands: these explain the example and would not ship. */
+  .note{border:1px dashed var(--border);border-radius:.75rem;padding:1rem 1.25rem;margin:3rem 0 1.5rem;font-size:.9rem;color:var(--muted)}
+  .note b{color:var(--champagne);font-weight:500}
+  .need{background:color-mix(in srgb,var(--berry) 22%,transparent);border-bottom:1px dashed var(--berry);color:var(--text);padding:0 .25rem;border-radius:.2rem}
+
+  /* Header */
+  header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+  header nav{display:flex;gap:1.75rem;font-size:.9rem}
+  header nav a{color:var(--muted);text-decoration:none}
+  header .cta{color:var(--background);background:var(--champagne);padding:.4rem .9rem;border-radius:999px;text-decoration:none;font-weight:500}
+
+  /* 1. Hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:4rem;align-items:end;padding:5rem 0 3rem}
+  .hero h1{font-size:clamp(2.75rem,6vw,4.75rem);line-height:.98}
+  .hero h1 em{color:var(--champagne)}
+  .hero .lede{margin-top:1.75rem;font-size:1.15rem;max-width:36rem;color:var(--muted)}
+  .hero .lede strong{color:var(--text);font-weight:400}
+  .portrait{aspect-ratio:4/5;border-radius:1rem;border:1px solid var(--border);overflow:hidden;background:var(--surface)}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+  .actions{display:flex;gap:.75rem;margin-top:2.25rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 1.25rem;border-radius:999px;font-weight:500;text-decoration:none;font-size:.95rem}
+  .btn.primary{background:var(--champagne);color:var(--background)}
+  .btn.ghost{border:1px solid var(--border);color:var(--text)}
+
+  /* Facts row: the six-second recruiter scan */
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--border)}
+  .facts div{padding:1.1rem 1.25rem 1.1rem 0}
+  .facts div+div{padding-left:1.25rem;border-left:1px solid var(--border)}
+  .facts dt{font-size:.8rem;color:var(--accent)}
+  .facts dd{margin-top:.2rem}
+
+  /* 2. Featured project */
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;padding:5rem 0 2rem}
+  .section-head h2{font-size:3rem;line-height:1}
+  .feature{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:3rem;align-items:start}
+  .shot{border-radius:1rem;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+  .shot img{display:block;width:100%;height:auto}
+  .tag{font-size:.8rem;color:var(--accent)}
+  .feature h3{font-size:2.75rem;line-height:1;margin-top:.5rem}
+  .feature p.sum{margin-top:1rem;color:var(--muted)}
+  .outcome{margin-top:1.5rem;padding:1rem 1.1rem;border-left:2px solid var(--champagne);background:color-mix(in srgb,var(--surface) 60%,transparent);border-radius:0 .5rem .5rem 0}
+  .outcome dt{font-size:.8rem;color:var(--champagne)}
+  .outcome dd{margin-top:.25rem;font-size:.95rem}
+  .did{margin-top:1.5rem;padding-left:0;list-style:none;font-size:.95rem}
+  .did li{padding:.45rem 0;border-top:1px solid var(--border);display:grid;grid-template-columns:6rem 1fr;gap:1rem}
+  .did li span:first-child{color:var(--accent);font-size:.85rem}
+
+  /* 3. Project index */
+  .index{margin-top:3.5rem;list-style:none;padding:0;border-top:1px solid var(--border)}
+  .index li{display:grid;grid-template-columns:5.5rem 13rem minmax(0,1fr) 11rem 1.5rem;gap:1.5rem;align-items:baseline;padding:1.25rem 0;border-bottom:1px solid var(--border)}
+  .index .name{font-size:1.6rem;line-height:1.1}
+  .index .yr{font-size:.8rem;color:var(--muted)}
+  .index .stack{font-size:.8rem;color:var(--muted)}
+  .index .arrow{color:var(--champagne)}
+  .index .ctx{font-size:.8rem;color:var(--accent)}
+
+  /* 4. How I work */
+  .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--border)}
+  .principles article{padding:1.75rem 1.75rem 1.75rem 0}
+  .principles article+article{padding-left:1.75rem;border-left:1px solid var(--border)}
+  .principles .n{font-size:.8rem;color:var(--accent)}
+  .principles h3{font-size:1.9rem;line-height:1.05;margin-top:.5rem}
+  .principles p{margin-top:.75rem;color:var(--muted);font-size:.95rem}
+  .principles .proof{margin-top:1rem;font-size:.85rem}
+  .stack-table{margin-top:2.5rem;display:grid;grid-template-columns:9rem 1fr;row-gap:.6rem;font-size:.95rem}
+  .stack-table dt{color:var(--accent);font-size:.85rem;padding-top:.1rem}
+
+  /* 5. Contact */
+  .contact{padding:6rem 0 5rem;text-align:left}
+  .contact p.kicker{color:var(--muted)}
+  .contact .mail{display:inline-block;margin-top:.75rem;font-size:clamp(2rem,5vw,3.75rem);line-height:1.05}
+  .contact ul{display:flex;gap:2rem;list-style:none;padding:0;margin-top:2rem}
+  footer{display:flex;justify-content:space-between;padding:1.5rem 0 3rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border)}
+  .xmas{display:inline-flex;gap:.4rem;align-items:center}
+  .xmas i{width:.3rem;height:.42rem;border-radius:999px;display:inline-block;box-shadow:0 0 6px 1px currentColor}
+
+  /* Before/after copy table */
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:1rem}
+  th,td{text-align:left;vertical-align:top;padding:.75rem 1rem .75rem 0;border-top:1px solid var(--border)}
+  th{font-weight:500;color:var(--accent);font-size:.8rem}
+  td.b{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--berry) 70%,transparent)}
+
+  @media (max-width:760px){
+    header nav a:not(.cta){display:none}
+    .hero{grid-template-columns:1fr;gap:2rem;padding-top:2.5rem}
+    .portrait{width:7rem;order:-1}
+    .facts{grid-template-columns:1fr 1fr}
+    .facts div:nth-child(3){padding-left:0;border-left:0}
+    .facts div:nth-child(n+3){border-top:1px solid var(--border)}
+    .feature{grid-template-columns:1fr;gap:1.75rem}
+    .index li{grid-template-columns:1fr;gap:.3rem}
+    .section-head{flex-direction:column;gap:.5rem}
+    .index .sum,.index .stack{grid-column:1/-1}
+    .index .yr{order:2}
+    .index .arrow{display:none}
+    .principles{grid-template-columns:1fr}
+    .principles article,.principles article+article{padding:1.5rem 0;border-left:0;border-top:1px solid var(--border)}
+    .stack-table{grid-template-columns:1fr;row-gap:.1rem}
+    .stack-table dd{margin-bottom:.75rem}
+    .contact ul{flex-wrap:wrap;gap:1rem 1.5rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="note"><b>What this is.</b> Examples of the proposed redesign, built with the site’s own colours and fonts and only facts already on the site. Dashed boxes like this one are annotations. <span class="need">Highlighted text</span> is a placeholder Niklas needs to fill in; I haven’t guessed it.</div>
+
+  <!-- Header: one clear action instead of six equal links -->
+  <header>
+    <span class="serif" style="font-size:1.4rem;color:var(--champagne)">Niklas Sjödin</span>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#">About</a><a href="#">Lab</a><a href="#">Now</a>
+      <a class="cta" href="#contact">Get in touch</a>
+    </nav>
+  </header>
+
+  <!-- 1. HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1" class="serif">I build .NET integrations that <em>fail loudly</em> and are boring to operate.</h1>
+      <p class="lede">I’m Niklas, a <strong>backend engineer</strong> working in C# and .NET: APIs, Azure Functions and the pipelines that move data between systems. I also build the internal tools my colleagues actually use.</p>
+      <div class="actions">
+        <a class="btn primary" href="#work">See selected work ↓</a>
+        <a class="btn ghost" href="#">CV on LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="portrait"><img src="../public/niklas.jpg" alt="Portrait of Niklas Sjödin"></div>
+  </section>
+
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Backend engineer</dd></div>
+    <div><dt>Every day</dt><dd>C#, .NET, Azure</dd></div>
+    <div><dt>Based in</dt><dd><span class="need">City, Sweden</span></dd></div>
+    <div><dt>Open to</dt><dd><span class="need">e.g. Not looking / Chats welcome</span></dd></div>
+  </dl>
+
+  <div class="note"><b>Why.</b> A recruiter decides in a few seconds: what do you do, in what stack, where, and are you available. Today the fold answers none of that: “I build things that work” could be anyone. The new headline is Niklas’s own line from the About page, which is specific and memorable. The facts row gives the scan answers; the CV button replaces the hunt for LinkedIn. The Now bar and Advent candles move off the fold.</div>
+
+  <!-- 2. FEATURED WORK -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h" class="serif">Selected work</h2>
+      <span class="muted" style="font-size:.9rem">2 tools in use at work · 2 personal apps</span>
+    </div>
+
+    <article class="feature" aria-labelledby="dw">
+      <div class="shot"><img src="../public/projects/devops-wrapped/story.jpg" alt="DevOps Wrapped story slides: commits, code clock and developer personality."></div>
+      <div>
+        <span class="tag">At work · 2026</span>
+        <h3 id="dw" class="serif">DevOps Wrapped</h3>
+        <p class="sum">A Spotify Wrapped-style year in review for Azure DevOps: commits, pull requests and pipeline runs as an animated story and shareable cards.</p>
+        <dl class="outcome"><dt>Outcome</dt><dd>In use. Anyone in the organization can install it from the Company Portal or with one command, and the team site is live behind sign-in.</dd></dl>
+        <ul class="did">
+          <li><span>Role</span><span>Idea, design and development</span></li>
+          <li><span>Built with</span><span>C# CLI on .NET 8, plain JS front end, Azure Static Web Apps, Entra ID</span></li>
+          <li><span>Notable</span><span>Private by design: data never leaves the developer’s machine</span></li>
+        </ul>
+        <p style="margin-top:1.5rem"><a href="#">Read the case study →</a></p>
+      </div>
+    </article>
+
+    <ul class="index" aria-label="More projects">
+      <li><span class="ctx">At work</span><span class="name serif">Backlog Wrapped</span><span class="sum muted">Jira year in review for product owners and their team. Used by a cross-functional team.</span><span class="stack mono">C# · .NET · JS · Jira</span><span class="arrow">→</span></li>
+      <li><span class="ctx">Personal</span><span class="name serif">Home Inventory</span><span class="sum muted">Local-first app for everything we own at home. Milestone 6 of 8.</span><span class="stack mono">Next.js · Prisma · Postgres</span><span class="arrow">→</span></li>
+      <li><span class="ctx">Personal</span><span class="name serif">Glass Atlas</span><span class="sum muted">Ice cream catalogue and tasting journal with weighted ratings and rankings.</span><span class="stack mono">ASP.NET Core · .NET 10</span><span class="arrow">→</span></li>
+    </ul>
+  </section>
+
+  <div class="note"><b>Why.</b> Four identical zig-zag rows give an ice cream app the same weight as a tool a whole organisation uses. One feature with the <b>outcome</b> up front (it’s already in <code>projects.ts</code>, just not shown on the homepage) is the strongest proof on the site. The rest become a scannable index: tech people read the stack column, everyone else reads the one-liner. “Completed”, the pill badges and the double-framed thumbnails go: they add noise, not information.</div>
+
+  <!-- 3. HOW I WORK -->
+  <section aria-labelledby="how-h">
+    <div class="section-head"><h2 id="how-h" class="serif">How I work</h2></div>
+    <div class="principles">
+      <article>
+        <span class="n mono">01</span>
+        <h3 class="serif">Fail loudly</h3>
+        <p>An integration that silently drops data is worse than one that stops. Errors should be obvious and early.</p>
+        <p class="proof">Example: DevOps Wrapped’s team build <a href="#">stops with an error</a> if a commit message or email would reach the output.</p>
+      </article>
+      <article>
+        <span class="n mono">02</span>
+        <h3 class="serif">Easy to debug</h3>
+        <p>Reliable, observable and simple to run, so the next person can see what happened without asking me.</p>
+        <p class="proof"><span class="need">A real example from work</span></p>
+      </article>
+      <article>
+        <span class="n mono">03</span>
+        <h3 class="serif">Boring to operate</h3>
+        <p>Pipelines that ship and install with one command. The best integration is the one nobody has to think about.</p>
+        <p class="proof">Example: DevOps Wrapped is packed by an <a href="#">Azure DevOps pipeline</a> and installs with one command.</p>
+      </article>
+    </div>
+    <dl class="stack-table">
+      <dt>Every day</dt><dd>C# / .NET · Backend & APIs · System integrations · Azure Functions · Azure DevOps CI/CD · Docker · Automated testing</dd>
+      <dt>Also use</dt><dd class="muted">SQL / PostgreSQL · Next.js & TypeScript</dd>
+    </dl>
+  </section>
+
+  <div class="note"><b>Why.</b> The chip cloud of skills is the most template-looking element on the site, and it’s the one thing every portfolio has. Niklas’s three principles are not: they’re his words, and each one can point at proof that already exists in a case study. Skills stay, as a plain list that reads in one pass.</div>
+
+  <!-- 4. CONTACT -->
+  <section id="contact" class="contact" aria-labelledby="c-h">
+    <p class="kicker" id="c-h">Questions, ideas or just saying hello: the inbox is open.</p>
+    <a class="mail serif" href="#">niklassjodin@hotmail.com</a>
+    <ul><li><a href="#">LinkedIn ↗</a></li><li><a href="#">GitHub ↗</a></li><li><a href="#">CV ↗</a></li></ul>
+  </section>
+
+  <footer>
+    <span>© 2026 Niklas Sjödin</span>
+    <span class="xmas seasonal"><i style="color:var(--champagne);background:currentColor"></i><i style="color:var(--berry);background:currentColor"></i><i style="color:var(--champagne);background:currentColor"></i>&nbsp;God jul</span>
+  </footer>
+
+  <div class="note"><b>Why.</b> The contact card was mostly empty space next to the skills card. The email itself, set large, is the call to action. The season shrinks to one quiet touch: today the lights, snowbank, candles, sleigh, tree line and greeting take more screen than the contact section on every page.</div>
+
+  <!-- COPY -->
+  <section aria-labelledby="copy-h" style="padding-bottom:5rem">
+    <div class="section-head"><h2 id="copy-h" class="serif">Copy to cut or sharpen</h2></div>
+    <table>
+      <thead><tr><th>Where</th><th>Now</th><th>Proposed</th></tr></thead>
+      <tbody>
+        <tr><td>Home hero</td><td class="b">I build things that work.</td><td>I build .NET integrations that fail loudly and are boring to operate.</td></tr>
+        <tr><td>About, closing</td><td class="b">I’m always interested in discovering something new, whether it’s a technical idea…</td><td>Cut. It repeats the intro and says nothing a reader can check.</td></tr>
+        <tr><td>About, sign-off</td><td class="b">Always learning. Always building. Occasionally eating ice cream.</td><td>Cut. The ice cream joke already lands in the hero and in Glass Atlas.</td></tr>
+        <tr><td>About, heading</td><td class="b">A backend engineer, driven by curiosity.</td><td>Backend engineer, working on integrations at <span class="need">employer or sector</span>.</td></tr>
+        <tr><td>Tagline</td><td class="b">Curious by default.</td><td>Drop it. “Curious” appears four times across the site; show it with the Lab instead.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>
