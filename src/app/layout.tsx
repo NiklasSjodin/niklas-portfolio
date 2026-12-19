@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Familjen_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { SeasonsGreeting } from "@/components/SeasonsGreeting";
 import { getLabEntries } from "@/lib/lab";
 import { getNavItems } from "@/lib/navigation";
 import { getAllNotes } from "@/lib/notes";
@@ -10,25 +9,15 @@ import { rssAlternate, siteContact, siteDescription, siteName, siteSeason, siteU
 import { seasonInitScript } from "@/lib/season";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
+/** One family for everything: a grotesk drawn by a Stockholm studio. */
+const familjen = Familjen_Grotesk({
+  variable: "--font-familjen",
+  subsets: ["latin", "latin-ext"],
 });
 
 /** Phone browsers tint their address bar to match the page background. */
 export const viewport: Viewport = {
-  themeColor: "#151a18",
+  themeColor: "#1b2160",
 };
 
 const baseMetadata: Metadata = {
@@ -79,7 +68,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // The season script may set data-season and data-snow before React hydrates.
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${familjen.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {siteSeason ? (
@@ -95,7 +84,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-champagne focus:outline-2 focus:outline-offset-2 focus:outline-ring"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-signal focus:px-4 focus:py-2 focus:font-bold focus:text-ink"
         >
           Skip to content
         </a>
@@ -103,7 +92,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main-content" className="flex-1">
           {children}
         </main>
-        {siteSeason === "christmas" ? <SeasonsGreeting /> : null}
         <Footer hasNotes={notes.length > 0} />
       </body>
     </html>

@@ -19,11 +19,11 @@ export function ProjectFigure({ image, priority = false, className = "" }: Proje
       <ZoomableImage
         image={image}
         priority={priority}
-        sizes="(min-width: 768px) 48rem, 100vw"
-        className="h-auto max-h-[36rem] w-full rounded-lg border object-cover object-top border-border bg-surface shadow-[0_24px_60px_-30px_rgba(0,0,0,0.7)] transition-[border-color] duration-300 group-hover:border-accent"
+        sizes="(min-width: 1152px) 68rem, 100vw"
+        className="h-auto max-h-[36rem] w-full border-2 border-ink object-cover object-top"
       />
       {image.caption ? (
-        <figcaption className="mt-3 text-sm leading-relaxed text-text-muted">
+        <figcaption className="mt-3 max-w-[60ch] text-base leading-relaxed opacity-75">
           {image.caption}
         </figcaption>
       ) : null}

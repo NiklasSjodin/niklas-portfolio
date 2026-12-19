@@ -4,8 +4,7 @@ type ProjectLinksProps = {
   links?: ProjectLinkFields;
 };
 
-const linkClassName =
-  "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors duration-200 hover:decoration-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+const linkClassName = "link inline-flex min-h-10 items-center text-2xl font-bold";
 
 /**
  * Renders nothing when a project has no repository or demo. Each link is
@@ -23,11 +22,11 @@ export function ProjectLinks({ links }: ProjectLinksProps) {
     <section aria-labelledby="project-links-heading" className="mt-14">
       <h2
         id="project-links-heading"
-        className="text-sm text-accent"
+        className="text-3xl font-bold tracking-[-0.03em]"
       >
         Links
       </h2>
-      <ul className="mt-4 flex flex-col gap-3">
+      <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
         {items.map((item) => (
           <li key={item.label}>
             <a

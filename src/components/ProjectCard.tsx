@@ -6,32 +6,49 @@ import {
   type ProjectStatus,
 } from "@/types/project";
 
-export function ProjectStatusLabel({ status }: { status: ProjectStatus }) {
+/**
+ * "Work project, 2026. Completed." as one plain line. In progress gets a
+ * signal square, so the one live project stands out in a list.
+ */
+export function ProjectFactsLine({
+  context,
+  year,
+  status,
+  className = "",
+}: {
+  context: ProjectContext;
+  year: number;
+  status: ProjectStatus;
+  className?: string;
+}) {
   return (
-    <span className="text-sm text-accent">
-      {projectStatusLabels[status]}
-    </span>
+    <p className={`flex flex-wrap items-center gap-x-2 text-base font-medium ${className}`.trim()}>
+      <span>
+        {projectContextLabels[context]} project, {year}.
+      </span>
+      <ProjectStatusLabel status={status} />
+    </p>
   );
 }
 
-/** "Work" or "Personal", as a small outlined badge. */
-export function ProjectContextBadge({ context }: { context: ProjectContext }) {
+export function ProjectStatusLabel({ status }: { status: ProjectStatus }) {
   return (
-    <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-text-muted">
-      {projectContextLabels[context]}
+    <span className="inline-flex items-center gap-2">
+      {status === "in-progress" ? <span aria-hidden className="size-2.5 bg-signal" /> : null}
+      {projectStatusLabels[status]}
     </span>
   );
 }
 
 export function ProjectSampleBadge({ label = "Sample" }: { label?: string }) {
   return (
-    <span className="rounded-full border border-champagne/50 px-2.5 py-0.5 text-xs text-champagne">
+    <span className="inline-flex items-center border-2 border-dashed border-current px-2 py-0.5 text-sm font-bold">
       {label}
     </span>
   );
 }
 
-/** The main technologies of a project, as small chips. */
+/** The main technologies of a project, as a plain, quiet list. */
 export function ProjectStack({
   stack,
   className = "",
@@ -42,14 +59,9 @@ export function ProjectStack({
   if (stack.length === 0) return null;
 
   return (
-    <ul aria-label="Technologies" className={`flex flex-wrap gap-2 ${className}`}>
+    <ul aria-label="Technologies" className={`flex flex-wrap gap-x-4 gap-y-1 text-base opacity-75 ${className}`.trim()}>
       {stack.map((item) => (
-        <li
-          key={item}
-          className="rounded-full border border-border bg-surface/60 px-2.5 py-1 text-xs text-text-muted"
-        >
-          {item}
-        </li>
+        <li key={item}>{item}</li>
       ))}
     </ul>
   );
@@ -58,8 +70,8 @@ export function ProjectStack({
 /** Small badge for a project that fits the Christmas season. */
 export function ProjectSeasonalBadge() {
   return (
-    <span className="seasonal inline-flex items-center gap-1.5 rounded-full border border-berry/70 px-2.5 py-0.5 text-xs text-text">
-      <span aria-hidden className="size-1.5 rounded-full bg-berry" />
+    <span className="seasonal inline-flex items-center gap-1.5 bg-signal px-2 py-0.5 text-sm font-bold text-ink">
+      <Snowflake aria-hidden size={14} strokeWidth={2.5} />
       In season
     </span>
   );
@@ -74,8 +86,8 @@ export function ProjectSeasonalNote({
   className?: string;
 }) {
   return (
-    <p className={`seasonal flex items-start gap-2.5 text-sm leading-relaxed text-champagne ${className}`}>
-      <Snowflake aria-hidden size={16} className="mt-0.5 shrink-0" />
+    <p className={`seasonal flex items-start gap-2.5 leading-relaxed ${className}`.trim()}>
+      <Snowflake aria-hidden size={18} className="mt-1 shrink-0 text-signal" strokeWidth={2.5} />
       {text}
     </p>
   );

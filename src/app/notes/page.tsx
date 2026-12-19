@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { NoteIndex } from "@/components/NoteIndex";
-import { Section } from "@/components/Section";
+import { Container } from "@/components/Container";
+import { Masthead } from "@/components/Masthead";
 import { getAllNotes } from "@/lib/notes";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,35 +22,33 @@ export default async function NotesPage() {
   const hasDrafts = notes.some((note) => note.status === "draft");
 
   return (
-    <Section ariaLabelledBy="notes-heading">
-      <header className="max-w-2xl">
-        <h1
-          id="notes-heading"
-          className="font-display text-4xl tracking-tight text-text sm:text-5xl"
-        >
-          Notes
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-text-muted">
-          A personal technical notebook. Engineering, tooling, automation and
-          the occasional reflection, written to think things through rather
-          than to publish on a schedule.
-        </p>
-        {hasDrafts ? (
-          <p className="mt-4 text-sm leading-relaxed text-text-muted">
-            Entries marked{" "}
-            <span className="text-champagne">Starter draft</span> are outlines.
-            The writing is still to come.
-          </p>
-        ) : null}
-      </header>
-
-      {notes.length > 0 ? (
-        <NoteIndex notes={notes} />
-      ) : (
-        <p className="mt-14 text-text-muted">
-          Nothing in the notebook yet. Check back soon.
-        </p>
-      )}
-    </Section>
+    <section aria-labelledby="notes-heading">
+      <Masthead
+        id="notes-heading"
+        title="Notes"
+        intro={
+          <>
+            <p>
+              A personal technical notebook. Engineering, tooling, automation
+              and the occasional reflection, written to think things through
+              rather than to publish on a schedule.
+            </p>
+            {hasDrafts ? (
+              <p className="mt-4 text-base">
+                Entries marked Starter draft are outlines. The writing is still
+                to come.
+              </p>
+            ) : null}
+          </>
+        }
+      />
+      <Container className="pb-14 sm:pb-20">
+        {notes.length > 0 ? (
+          <NoteIndex notes={notes} />
+        ) : (
+          <p className="pt-14 text-lg">Nothing in the notebook yet. Check back soon.</p>
+        )}
+      </Container>
+    </section>
   );
 }

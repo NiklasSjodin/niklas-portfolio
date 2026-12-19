@@ -18,7 +18,7 @@ export default async function LabImage({
   const entry = getLabEntryBySlug(slug);
 
   return renderShareImage({
-    eyebrow: `Lab · ${siteName}`,
+    eyebrow: `An experiment by ${siteName}`,
     title: entry?.title ?? "Experiment",
     subtitle: entry ? (entry.metaDescription ?? entry.summary) : undefined,
   });

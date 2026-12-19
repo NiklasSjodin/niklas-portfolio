@@ -19,7 +19,7 @@ export default async function ProjectImage({
   const title = project?.title ?? "Project";
 
   return renderShareImage({
-    eyebrow: `Project · ${siteName}`,
+    eyebrow: `A project by ${siteName}`,
     title,
     subtitle: project?.summary,
   });

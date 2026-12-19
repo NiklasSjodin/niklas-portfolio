@@ -9,6 +9,7 @@ type SectionProps = {
   ariaLabelledBy?: string;
 };
 
+/** A frost band of content with the site's vertical rhythm. */
 export function Section({
   children,
   id,
@@ -20,7 +21,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={ariaLabelledBy}
-      className={`py-16 sm:py-24 ${className}`.trim()}
+      className={`py-14 sm:py-20 ${className}`.trim()}
     >
       <Container className={containerClassName}>{children}</Container>
     </section>

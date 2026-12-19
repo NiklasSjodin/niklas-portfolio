@@ -19,7 +19,7 @@ export default async function NoteImage({
   const note = await getNoteBySlug(slug);
 
   return renderShareImage({
-    eyebrow: `Note · ${siteName}`,
+    eyebrow: `A note by ${siteName}`,
     title: note?.title ?? siteName,
   });
 }

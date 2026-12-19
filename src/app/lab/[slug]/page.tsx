@@ -6,7 +6,8 @@ import { ArrowLeft } from "lucide-react";
 import { ProjectSampleBadge, ProjectStack } from "@/components/ProjectCard";
 import { NextItem, nextAfter } from "@/components/NextItem";
 import { ProjectFigure } from "@/components/ProjectFigure";
-import { Section } from "@/components/Section";
+import { Container } from "@/components/Container";
+import { Masthead } from "@/components/Masthead";
 import { siteName, siteUrl } from "@/lib/site";
 import {
   getLabEntries,
@@ -61,25 +62,14 @@ export async function generateMetadata({
   };
 }
 
-/** The entry's <h1>, which also names the page section. */
+/** The entry's <h1>, which also names the article. */
 const titleId = "lab-title";
 
 export default function LabEntryPage({ params }: PageProps<"/lab/[slug]">) {
   return (
-    <Section ariaLabelledBy={titleId}>
-      <div className="max-w-3xl">
-        <Link
-          href="/lab"
-          className="inline-flex min-h-6 items-center gap-2 rounded-md text-sm text-text-muted transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-        >
-          <ArrowLeft aria-hidden size={16} />
-          All experiments
-        </Link>
-        <Suspense fallback={<div className="mt-12 h-64" aria-hidden />}>
-          <LabArticle params={params} />
-        </Suspense>
-      </div>
-    </Section>
+    <Suspense fallback={<div className="h-96 bg-ink" aria-hidden />}>
+      <LabArticle params={params} />
+    </Suspense>
   );
 }
 
@@ -94,46 +84,52 @@ async function LabArticle({ params }: Pick<PageProps<"/lab/[slug]">, "params">) 
   const next = nextAfter(getLabEntries().filter(hasLabPage), entry.slug);
 
   return (
-    <>
-      <article aria-labelledby={titleId}>
-        <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="text-sm text-accent">
-            {labStatusLabels[entry.status]}
-          </p>
+    <article aria-labelledby={titleId}>
+      <Masthead
+        id={titleId}
+        size="lg"
+        title={entry.title}
+        before={
+          <Link
+            href="/lab"
+            className="group inline-flex min-h-10 items-center gap-2 text-base font-medium text-frost/80 hover:text-frost"
+          >
+            <ArrowLeft
+              aria-hidden
+              size={18}
+              strokeWidth={2.25}
+              className="transition-transform duration-200 group-hover:-translate-x-1"
+            />
+            All experiments
+          </Link>
+        }
+        intro={<p>{entry.summary}</p>}
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t-2 border-frost/25 pt-6">
+          <p className="text-lg font-semibold">{labStatusLabels[entry.status]}</p>
           {entry.draft ? <ProjectSampleBadge label="Draft" /> : null}
+          <ProjectStack stack={entry.topics} className="text-lg" />
         </div>
+      </Masthead>
 
-        <h1
-          id={titleId}
-          className="mt-4 font-display text-4xl tracking-tight text-text text-balance sm:text-5xl md:text-6xl"
-        >
-          {entry.title}
-        </h1>
-
-        <ProjectStack stack={entry.topics} className="mt-5" />
-
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
-          {entry.summary}
-        </p>
-
+      <Container className="py-14 sm:py-20">
         {entry.images && entry.images.length > 0 ? (
-          <div className="mt-10 space-y-10">
+          <div className="space-y-12">
             {entry.images.map((image, position) => (
               <ProjectFigure key={image.src} image={image} priority={position === 0} />
             ))}
           </div>
-        ) : (
-          <div className="mt-10 border-t border-border" />
-        )}
+        ) : null}
 
         {entry.sections?.map((section, position) => (
           <LabSectionBlock key={section.heading} section={section} position={position} />
         ))}
-      </article>
-      {next ? (
-        <NextItem label="Next experiment" title={next.title} href={`/lab/${next.slug}`} />
-      ) : null}
-    </>
+
+        {next ? (
+          <NextItem label="Next experiment" title={next.title} href={`/lab/${next.slug}`} />
+        ) : null}
+      </Container>
+    </article>
   );
 }
 
@@ -141,31 +137,34 @@ function LabSectionBlock({ section, position }: { section: LabSection; position:
   const headingId = `lab-section-${position}`;
 
   return (
-    <section aria-labelledby={headingId} className="mt-12 max-w-2xl">
-      <h2 id={headingId} className="font-display text-3xl tracking-tight text-text">
+    <section
+      aria-labelledby={headingId}
+      className="mt-16 grid gap-4 first:mt-0 sm:mt-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12"
+    >
+      <h2 id={headingId} className="text-3xl leading-[1.02] font-bold tracking-[-0.035em] text-balance sm:text-4xl">
         {section.heading}
       </h2>
-      {section.content.map((block, index) =>
-        typeof block === "string" ? (
-          <p key={index} className="mt-5 text-lg leading-relaxed text-text-muted">
-            {block}
-          </p>
-        ) : (
-          <ul
-            key={index}
-            className="mt-5 list-disc space-y-3 pl-6 text-lg leading-relaxed text-text-muted marker:text-accent"
-          >
-            {block.items.map((item) => (
-              <li key={`${item.label ?? ""}${item.text}`} className="pl-1">
-                {item.label ? (
-                  <strong className="font-medium text-text">{item.label}: </strong>
-                ) : null}
-                {item.text}
-              </li>
-            ))}
-          </ul>
-        ),
-      )}
+      <div className="max-w-[40rem] [&>:first-child]:mt-0">
+        {section.content.map((block, index) =>
+          typeof block === "string" ? (
+            <p key={index} className="mt-5 text-lg leading-[1.7]">
+              {block}
+            </p>
+          ) : (
+            <ul
+              key={index}
+              className="mt-5 list-[square] space-y-3 pl-6 text-lg leading-[1.7] marker:text-signal"
+            >
+              {block.items.map((item) => (
+                <li key={`${item.label ?? ""}${item.text}`} className="pl-1">
+                  {item.label ? <strong className="font-bold">{item.label}: </strong> : null}
+                  {item.text}
+                </li>
+              ))}
+            </ul>
+          ),
+        )}
+      </div>
     </section>
   );
 }

@@ -13,32 +13,32 @@ type LinkRowProps = {
 );
 
 const rowClass =
-  "group flex items-center justify-between gap-6 border-b border-border py-6 transition-colors duration-300 hover:text-champagne focus-visible:text-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+  "group flex items-center justify-between gap-6 border-b-2 border-ink py-6 transition-colors duration-150 hover:bg-signal sm:px-4";
 
 export function LinkRow({ href, email, label, value, external = false }: LinkRowProps) {
   const content = (
     <>
       <span className="flex flex-col gap-2">
-        <span className="text-sm text-accent">
+        <span className="text-base font-medium opacity-75 group-hover:opacity-100">
           {label}
         </span>
-        <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-champagne sm:text-3xl">
+        <span className="text-2xl font-bold tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-4xl">
           {value}
         </span>
       </span>
       {email ? (
         <Mail
           aria-hidden
-          size={24}
-          strokeWidth={1.5}
-          className="shrink-0 text-accent transition-colors duration-300 group-hover:text-champagne group-focus-visible:text-champagne"
+          size={32}
+          strokeWidth={2}
+          className="shrink-0"
         />
       ) : (
         <ArrowUpRight
           aria-hidden
-          size={24}
-          strokeWidth={1.5}
-          className="shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-champagne group-focus-visible:text-champagne"
+          size={32}
+          strokeWidth={2}
+          className="shrink-0"
         />
       )}
     </>

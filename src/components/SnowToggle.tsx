@@ -10,7 +10,7 @@ const modeLabels: Record<SnowMode, string> = {
   off: "no snow",
 };
 
-/** Cycles the hero snow: light, then snowstorm, then off. */
+/** Cycles the masthead snow: light, then snowstorm, then off. */
 export function SnowToggle() {
   const mode = useSyncExternalStore(subscribeToSnow, getSnowMode, () => "light" as const);
   const next = snowModes[(snowModes.indexOf(mode) + 1) % snowModes.length];
@@ -22,8 +22,8 @@ export function SnowToggle() {
       type="button"
       onClick={() => setSnowMode(next)}
       title={label}
-      className={`seasonal inline-flex items-center justify-center rounded-md p-2 transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-        mode === "off" ? "text-text-muted hover:text-text" : "text-champagne"
+      className={`seasonal inline-flex size-10 items-center justify-center transition-colors ${
+        mode === "off" ? "text-frost/60 hover:text-frost" : "text-signal"
       }`}
     >
       <span className="sr-only">{label}</span>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "champagne" | "secondary" | "ghost";
+type ButtonVariant = "signal" | "ink" | "outline";
 
 type CommonProps = {
   children: ReactNode;
@@ -21,20 +21,19 @@ type ButtonAsLink = CommonProps & {
 
 type ButtonProps = ButtonAsButton | ButtonAsLink;
 
+/**
+ * signal: the one loud action on a screen. ink: a solid action on frost.
+ * outline: a quieter action, in the colour of the text around it.
+ */
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    "bg-accent text-background hover:bg-champagne focus-visible:bg-champagne",
-  champagne:
-    "bg-champagne text-background hover:bg-text focus-visible:bg-text",
-  secondary:
-    "border border-border bg-surface text-text hover:border-accent hover:text-champagne",
-  ghost: "text-text-muted hover:bg-surface hover:text-text",
+  signal: "bg-signal text-ink hover:bg-frost",
+  ink: "bg-ink text-frost hover:bg-signal hover:text-ink",
+  outline: "border-2 border-current hover:bg-current/10",
 };
 
 function classes(variant: ButtonVariant, className: string) {
   return [
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-wide transition-colors duration-200",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "inline-flex min-h-12 items-center justify-center gap-2 px-6 text-base font-bold transition-colors duration-150",
     "disabled:pointer-events-none disabled:opacity-50",
     variantClasses[variant],
     className,
@@ -49,7 +48,7 @@ function isLinkProps(props: ButtonProps): props is ButtonAsLink {
 
 export function Button(props: ButtonProps) {
   if (isLinkProps(props)) {
-    const { children, className = "", variant = "champagne", href, external } =
+    const { children, className = "", variant = "ink", href, external } =
       props;
     const classNames = classes(variant, className);
 
@@ -76,7 +75,7 @@ export function Button(props: ButtonProps) {
   const {
     children,
     className = "",
-    variant = "champagne",
+    variant = "ink",
     type = "button",
     ...rest
   } = props;

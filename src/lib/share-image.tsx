@@ -5,12 +5,17 @@ import { ImageResponse } from "next/og";
 export const shareImageSize = { width: 1200, height: 630 };
 
 // Read synchronously so the images are prerendered at build time.
-const serif = readFileSync(
-  path.join(process.cwd(), "src/assets/InstrumentSerif-Regular.ttf"),
+const grotesk = readFileSync(
+  path.join(process.cwd(), "src/assets/FamiljenGrotesk-Bold.ttf"),
 );
 const portrait = `data:image/jpeg;base64,${readFileSync(
   path.join(process.cwd(), "public/niklas.jpg"),
 ).toString("base64")}`;
+
+/** The site's three colours. The image can't read CSS, so they are repeated here. */
+const ink = "#1b2160";
+const frost = "#eef1f5";
+const signal = "#ff4f00";
 
 type ShareImageProps = {
   /** Small label above the title, e.g. "Project". */
@@ -20,8 +25,8 @@ type ShareImageProps = {
 };
 
 /**
- * The 1200×630 preview shown when a link to the site is shared, in the site's
- * colours and serif, with the portrait on the right.
+ * The 1200×630 preview shown when a link to the site is shared: an ink card
+ * with the title in big type, the portrait, and the signal line along the foot.
  */
 export function renderShareImage({ eyebrow, title, subtitle }: ShareImageProps) {
   return new ImageResponse(
@@ -31,59 +36,53 @@ export function renderShareImage({ eyebrow, title, subtitle }: ShareImageProps) 
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 64,
-          padding: "0 96px",
-          background:
-            "radial-gradient(circle at 30% 0%, #2a3530 0%, #151a18 60%)",
-          color: "#f0eee7",
-          fontFamily: "Instrument Serif",
+          flexDirection: "column",
+          background: ink,
+          color: frost,
+          fontFamily: "Familjen Grotesk",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div
-            style={{
-              fontSize: 28,
-              letterSpacing: 6,
-              color: "#849d88",
-              textTransform: "uppercase",
-            }}
-          >
-            {eyebrow}
-          </div>
-          <div
-            style={{
-              fontSize: title.length > 28 ? 80 : 104,
-              lineHeight: 1.05,
-              marginTop: 24,
-            }}
-          >
-            {title}
-          </div>
-          {subtitle ? (
-            <div style={{ fontSize: 44, color: "#d8c6a0", marginTop: 24 }}>
-              {subtitle}
-            </div>
-          ) : null}
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img only */}
-        <img
-          src={portrait}
-          alt=""
-          width={280}
-          height={280}
+        <div
           style={{
-            borderRadius: 9999,
-            objectFit: "cover",
-            border: "2px solid rgba(120, 145, 125, 0.45)",
+            flex: 1,
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: 56,
+            padding: "72px 80px 64px",
           }}
-        />
+        >
+          <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+            <div style={{ fontSize: 34, color: frost, opacity: 0.75 }}>{eyebrow}</div>
+            <div
+              style={{
+                fontSize: title.length > 28 ? 84 : 116,
+                lineHeight: 0.92,
+                letterSpacing: "-0.045em",
+                marginTop: 20,
+              }}
+            >
+              {title}
+            </div>
+            {subtitle ? (
+              <div style={{ fontSize: 40, marginTop: 28, opacity: 0.85 }}>{subtitle}</div>
+            ) : null}
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img only */}
+          <img
+            src={portrait}
+            alt=""
+            width={240}
+            height={300}
+            style={{ objectFit: "cover", filter: "grayscale(1)" }}
+          />
+        </div>
+        <div style={{ height: 24, background: signal }} />
       </div>
     ),
     {
       ...shareImageSize,
-      fonts: [{ name: "Instrument Serif", data: serif, weight: 400 }],
+      fonts: [{ name: "Familjen Grotesk", data: grotesk, weight: 700 }],
     },
   );
 }

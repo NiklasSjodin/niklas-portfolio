@@ -27,7 +27,7 @@ export function ZoomableImage({ image, priority, sizes, className }: ZoomableIma
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        className="group block w-full cursor-zoom-in rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className="block w-full cursor-zoom-in text-left"
       >
         <Image
           src={image.src}
@@ -48,15 +48,15 @@ export function ZoomableImage({ image, priority, sizes, className }: ZoomableIma
           // A click on the dialog element itself (not its content) is the backdrop.
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="m-auto max-h-[95dvh] max-w-[95vw] overflow-auto rounded-lg border border-border bg-background p-0 backdrop:bg-black/80"
+        className="m-auto max-h-[95dvh] max-w-[95vw] overflow-auto border-2 border-ink bg-frost p-0 backdrop:bg-ink/90"
       >
         <form method="dialog" className="fixed top-4 right-4 z-10">
           <button
             type="submit"
             aria-label="Close"
-            className="rounded-full border border-border bg-background/90 p-2 text-text transition-colors hover:text-champagne focus-visible:outline-2 focus-visible:outline-ring"
+            className="inline-flex size-12 items-center justify-center bg-signal text-ink"
           >
-            <X aria-hidden size={18} strokeWidth={1.5} />
+            <X aria-hidden size={24} strokeWidth={2.5} />
           </button>
         </form>
         {/* Full-resolution original: the point of the dialog is legible detail. */}

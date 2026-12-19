@@ -1,35 +1,28 @@
 @import "tailwindcss";
 
+/*
+ * Three colours, nothing else. Ink and frost are the two main colours and
+ * swap roles between light and dark bands; signal is the loud one and does
+ * the work: the line that carries you down the page, the current item, the
+ * call to act. Signal is never used for small text on frost (too little
+ * contrast); on frost it marks lines, blocks and underlines.
+ */
 :root {
-  --background: #151a18;
-  --surface: #202925;
-  --accent: #849d88;
-  --champagne: #d8c6a0;
-  --berry: #a3524a;
-  --text: #f0eee7;
-  --text-muted: color-mix(in srgb, var(--text) 68%, transparent);
-  --border: color-mix(in srgb, var(--accent) 28%, transparent);
-  --ring: color-mix(in srgb, var(--champagne) 70%, transparent);
+  --ink: #1b2160;
+  --frost: #eef1f5;
+  --signal: #ff4f00;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-accent: var(--accent);
-  --color-champagne: var(--champagne);
-  --color-berry: var(--berry);
-  --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-instrument-serif);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-frost: var(--frost);
+  --color-signal: var(--signal);
+  --font-sans: var(--font-familjen);
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: color-mix(in srgb, var(--ink) 16%, transparent);
   }
 
   html {
@@ -37,20 +30,65 @@
   }
 
   body {
-    @apply bg-background text-text font-sans antialiased;
+    @apply bg-frost text-ink font-sans antialiased;
+    font-feature-settings: "ss01";
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--accent) 45%, transparent);
-    color: var(--text);
+    background: var(--signal);
+    color: var(--ink);
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ring;
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* On the ink bands the ring turns loud, so it stays visible. */
+  .on-ink :focus-visible {
+    outline-color: var(--signal);
   }
 }
 
-/* Seasonal: hero snow (see Snowfall.tsx) and Advent candles. */
+@layer components {
+  /* The signal line under every masthead, drawn once when the page loads. */
+  .signal-line {
+    height: 0.5rem;
+    background: var(--signal);
+    transform-origin: left center;
+    animation: signal-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both;
+  }
+
+  /* A link in running text: ink words, a thick signal underline. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness 150ms;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 0.3em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .signal-line {
+      animation: none;
+    }
+  }
+}
+
+@keyframes signal-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Seasonal: snow over the homepage masthead and the Advent candles. */
 @layer components {
   .snowflake-track {
     position: absolute;
@@ -64,67 +102,24 @@
   .snowflake {
     display: block;
     border-radius: 9999px;
-    background: var(--text);
+    background: var(--frost);
     animation: snow-sway var(--flake-duration) ease-in-out infinite alternate;
   }
 
   .advent-flame {
-    width: 0.375rem;
-    height: 0.375rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50% 0 50% 50%;
     transform: rotate(-45deg);
-    transform-origin: center;
   }
 
-  .advent-flame.bg-champagne {
-    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--champagne) 70%, transparent);
+  .advent-flame.lit {
+    background: var(--signal);
     animation: advent-flicker 2.4s ease-in-out infinite alternate;
   }
 
-  .holiday-bulb {
-    width: 0.3125rem;
-    height: 0.4375rem;
-    border-radius: 9999px;
-    box-shadow: 0 0 8px 1px currentColor;
-    animation: bulb-glow 3.2s ease-in-out infinite alternate;
-  }
-
-  .holiday-bulb.bg-champagne {
-    color: color-mix(in srgb, var(--champagne) 75%, transparent);
-  }
-
-  .holiday-bulb.bg-berry {
-    color: color-mix(in srgb, var(--berry) 80%, transparent);
-  }
-
-  .greeting-star {
-    animation: star-twinkle 2.8s ease-in-out infinite alternate;
-  }
-
-  /* Santa's sleigh crosses the sky, then waits off screen before the next pass. */
-  .sleigh {
-    animation: sleigh-fly 34s linear -6s infinite;
-  }
-
-  .sleigh-wave {
-    transform-origin: 50% 60%;
-    animation: sleigh-wave 7s linear infinite;
-  }
-
-  .sleigh-bob {
-    animation: sleigh-bob 1.6s ease-in-out infinite alternate;
-  }
-
-  .sleigh-nose {
-    filter: drop-shadow(0 0 2px var(--berry));
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .advent-flame.bg-champagne,
-    .greeting-star,
-    .sleigh-bob,
-    .sleigh-wave,
-    .holiday-bulb {
+    .advent-flame.lit {
       animation: none;
     }
   }
@@ -143,22 +138,13 @@ html[data-snow="storm"] .snowflake-storm {
   display: flex;
 }
 
-html[data-snow="off"] .snowfall,
-html[data-snow="off"] .snowbank {
+html[data-snow="off"] .snowfall {
   display: none;
 }
 
 /* Outside the season window every decoration takes itself down. */
 html[data-season="off"] .seasonal {
   display: none;
-}
-
-/* On short screens (a phone held sideways) the lights would hang over the
-   little room there is, so they stay packed away. */
-@media (max-height: 500px) {
-  .holiday-lights {
-    display: none;
-  }
 }
 
 /* Text shown instead of a seasonal version outside the season window. */
@@ -174,14 +160,9 @@ html[data-season="off"] .unseasonal {
   .snowfall {
     display: none;
   }
-
-  .sleigh {
-    animation: none;
-    left: 62%;
-  }
 }
 
-/* Flakes fall to the bottom of their area and melt into the snowbank there. */
+/* Flakes fall to the bottom of their area and melt there. */
 @keyframes snow-fall {
   0% {
     transform: translateY(-100%);
@@ -205,95 +186,13 @@ html[data-season="off"] .unseasonal {
   }
 }
 
-@keyframes sleigh-fly {
-  0% {
-    transform: translateX(-10rem);
-  }
-  70%,
-  100% {
-    transform: translateX(calc(100vw + 2rem));
-  }
-}
-
-/* One swoop: climb, level out, dive, level out. Height follows a sine and the
- * tilt follows its slope, so the nose points where the sleigh is heading. */
-@keyframes sleigh-wave {
-  0% {
-    transform: translateY(0) rotate(-7deg);
-  }
-  8.33% {
-    transform: translateY(-0.4rem) rotate(-6.06deg);
-  }
-  16.67% {
-    transform: translateY(-0.69rem) rotate(-3.5deg);
-  }
-  25% {
-    transform: translateY(-0.8rem) rotate(0deg);
-  }
-  33.33% {
-    transform: translateY(-0.69rem) rotate(3.5deg);
-  }
-  41.67% {
-    transform: translateY(-0.4rem) rotate(6.06deg);
-  }
-  50% {
-    transform: translateY(0) rotate(7deg);
-  }
-  58.33% {
-    transform: translateY(0.4rem) rotate(6.06deg);
-  }
-  66.67% {
-    transform: translateY(0.69rem) rotate(3.5deg);
-  }
-  75% {
-    transform: translateY(0.8rem) rotate(0deg);
-  }
-  83.33% {
-    transform: translateY(0.69rem) rotate(-3.5deg);
-  }
-  91.67% {
-    transform: translateY(0.4rem) rotate(-6.06deg);
-  }
-  100% {
-    transform: translateY(0) rotate(-7deg);
-  }
-}
-
-@keyframes sleigh-bob {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes star-twinkle {
-  from {
-    opacity: 0.9;
-  }
-  to {
-    opacity: 0.25;
-  }
-}
-
-@keyframes bulb-glow {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.45;
-    box-shadow: 0 0 2px 0 currentColor;
-  }
-}
-
 @keyframes advent-flicker {
   from {
     opacity: 1;
     transform: rotate(-45deg) scale(1);
   }
   to {
-    opacity: 0.8;
-    transform: rotate(-42deg) scale(0.9);
+    opacity: 0.75;
+    transform: rotate(-42deg) scale(0.88);
   }
 }

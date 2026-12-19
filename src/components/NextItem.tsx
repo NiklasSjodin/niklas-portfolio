@@ -11,19 +11,19 @@ type NextItemProps = {
 /** A link to the next project or experiment, at the end of a detail page. */
 export function NextItem({ label, title, href }: NextItemProps) {
   return (
-    <nav aria-label={label} className="mt-16 border-t border-border pt-8">
+    <nav aria-label={label} className="mt-20">
       <Link
         href={href}
-        className="group inline-flex flex-col gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className="group flex flex-col gap-2 border-t-8 border-signal pt-6"
       >
-        <span className="text-sm text-accent">{label}</span>
-        <span className="inline-flex items-center gap-3 font-display text-3xl tracking-tight text-text transition-colors duration-300 group-hover:text-champagne sm:text-4xl">
+        <span className="text-base font-medium opacity-75">{label}</span>
+        <span className="flex items-center gap-4 text-4xl leading-none font-bold tracking-[-0.04em] sm:text-6xl">
           {title}
           <ArrowRight
             aria-hidden
-            size={24}
-            strokeWidth={1.5}
-            className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+            size={40}
+            strokeWidth={2.25}
+            className="shrink-0 transition-transform duration-200 group-hover:translate-x-2"
           />
         </span>
       </Link>

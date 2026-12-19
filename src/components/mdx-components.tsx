@@ -11,7 +11,7 @@ type MDXComponents = NonNullable<MDXRemoteProps["components"]>;
 function Heading2(props: ComponentPropsWithoutRef<"h2">) {
   return (
     <h2
-      className="mt-16 font-display text-3xl tracking-tight text-text text-balance sm:text-4xl"
+      className="mt-16 text-3xl leading-[1.02] font-bold tracking-[-0.035em] text-balance sm:text-4xl"
       {...props}
     />
   );
@@ -19,19 +19,18 @@ function Heading2(props: ComponentPropsWithoutRef<"h2">) {
 
 function Heading3(props: ComponentPropsWithoutRef<"h3">) {
   return (
-    <h3 className="mt-10 text-xl font-medium tracking-tight text-text" {...props} />
+    <h3 className="mt-10 text-2xl font-bold tracking-[-0.025em]" {...props} />
   );
 }
 
 function Paragraph(props: ComponentPropsWithoutRef<"p">) {
   return (
-    <p className="mt-6 text-[1.0625rem] leading-8 text-text/90" {...props} />
+    <p className="mt-6 text-lg leading-[1.7] first:mt-0" {...props} />
   );
 }
 
 function Anchor({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">) {
-  const className =
-    "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors duration-200 hover:decoration-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  const className = "link font-medium";
 
   if (href.startsWith("/") || href.startsWith("#")) {
     return (
@@ -57,7 +56,7 @@ function Anchor({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">)
 function UnorderedList(props: ComponentPropsWithoutRef<"ul">) {
   return (
     <ul
-      className="mt-6 list-disc space-y-2 pl-6 text-[1.0625rem] leading-8 text-text/90 marker:text-accent"
+      className="mt-6 list-[square] space-y-2 pl-6 text-lg leading-[1.7] marker:text-signal"
       {...props}
     />
   );
@@ -66,7 +65,7 @@ function UnorderedList(props: ComponentPropsWithoutRef<"ul">) {
 function OrderedList(props: ComponentPropsWithoutRef<"ol">) {
   return (
     <ol
-      className="mt-6 list-decimal space-y-2 pl-6 text-[1.0625rem] leading-8 text-text/90 marker:font-mono marker:text-accent"
+      className="mt-6 list-decimal space-y-2 pl-6 text-lg leading-[1.7] marker:font-bold"
       {...props}
     />
   );
@@ -79,24 +78,24 @@ function ListItem(props: ComponentPropsWithoutRef<"li">) {
 function Blockquote(props: ComponentPropsWithoutRef<"blockquote">) {
   return (
     <blockquote
-      className="mt-8 border-l-2 border-champagne/60 pl-6 font-display text-2xl leading-snug text-text [&_p]:mt-4 [&_p]:text-[inherit] [&_p]:leading-[inherit] [&>p:first-child]:mt-0"
+      className="mt-8 border-l-8 border-signal pl-6 text-2xl leading-snug font-semibold tracking-[-0.02em] [&_p]:mt-4 [&_p]:text-[inherit] [&_p]:leading-[inherit] [&>p:first-child]:mt-0"
       {...props}
     />
   );
 }
 
 function Strong(props: ComponentPropsWithoutRef<"strong">) {
-  return <strong className="font-semibold text-text" {...props} />;
+  return <strong className="font-bold" {...props} />;
 }
 
 function Rule() {
-  return <hr className="my-14 border-border" />;
+  return <hr className="my-14 border-t-2 border-ink" />;
 }
 
 function InlineCode(props: ComponentPropsWithoutRef<"code">) {
   return (
     <code
-      className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[0.875em] text-champagne"
+      className="bg-ink/10 px-1.5 py-0.5 font-mono text-[0.875em]"
       {...props}
     />
   );
@@ -112,15 +111,15 @@ function CodeBlock({ children, ...rest }: ComponentPropsWithoutRef<"pre">) {
   const language = getLanguage(children);
 
   return (
-    <figure className="mt-8 overflow-hidden rounded-lg border border-border bg-black/25">
+    <figure className="on-ink mt-8 overflow-hidden bg-ink text-frost">
       {language ? (
-        <figcaption className="border-b border-border bg-surface px-4 py-2 font-mono text-xs text-text-muted">
+        <figcaption className="border-b-2 border-frost/20 px-4 py-2 text-sm font-semibold text-frost/75">
           {language}
         </figcaption>
       ) : null}
       <pre
         tabIndex={0}
-        className="overflow-x-auto p-4 font-mono text-sm leading-7 text-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-5 [&>code]:rounded-none [&>code]:border-0 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em] [&>code]:text-inherit"
+        className="overflow-x-auto p-4 font-mono text-sm leading-7 focus-visible:-outline-offset-4 sm:p-5 [&>code]:rounded-none [&>code]:border-0 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em] [&>code]:text-inherit"
         {...rest}
       >
         {children}
@@ -140,11 +139,11 @@ type NeedsInputProps = {
  */
 function NeedsInput({ title, children }: NeedsInputProps) {
   return (
-    <aside className="mt-8 rounded-lg border border-dashed border-champagne/50 bg-champagne/5 p-5 sm:p-6">
-      <p className="text-sm text-champagne">
+    <aside className="mt-8 border-2 border-dashed border-ink p-5 sm:p-6">
+      <p className="text-base font-bold">
         Needs input{title ? `: ${title}` : ""}
       </p>
-      <div className="mt-3 [&>:first-child]:mt-0 [&_p]:mt-3 [&_p]:text-base [&_p]:leading-7 [&_p]:text-text-muted [&_ul]:mt-3 [&_ul]:text-base [&_ul]:leading-7 [&_ul]:text-text-muted">
+      <div className="mt-3 [&>:first-child]:mt-0 [&_p]:mt-3 [&_p]:text-base [&_p]:leading-7 [&_ul]:mt-3 [&_ul]:text-base [&_ul]:leading-7">
         {children}
       </div>
     </aside>

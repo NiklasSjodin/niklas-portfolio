@@ -45,8 +45,9 @@ Node 20+ and npm (the lockfile is npm, don't switch package manager).
 - React 19, TypeScript strict, `@/*` → `src/*`.
 - Tailwind CSS v4, configured in CSS (`src/app/globals.css`), not in a JS config.
 - MDX for notes via `next-mdx-remote/rsc`; frontmatter parsed with `yaml`.
-- Icons: `lucide-react`. Fonts via `next/font`: Geist (body), Instrument Serif
-  (`font-display`, headings), Geist Mono.
+- Icons: `lucide-react`. Font via `next/font`: Familjen Grotesk for
+  everything; `src/assets/FamiljenGrotesk-Bold.ttf` is the static copy the
+  share images use.
 
 ## How it is built
 
@@ -86,21 +87,30 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   `renderShareImage()` in `src/lib/share-image.tsx`. A new route needs one.
 - **Site settings** live in `src/lib/site.ts`: URL, name, headline, contact,
   `siteAvailability` (badge, `undefined` hides it), `siteSeason`.
-- **Seasonal theme:** `siteSeason = "christmas"` turns on snow, sleigh, lights,
-  Advent candles and the greeting band above the footer. An inline script (`src/lib/season.ts`)
+- **Seasonal theme:** `siteSeason = "christmas"` turns on snow over the
+  homepage masthead, the Advent candles and the greeting in the footer. An inline script (`src/lib/season.ts`)
   also hides them by the visitor's date outside 27 Nov – 13 Jan via
   `html[data-season="off"]`. Seasonal elements carry the `.seasonal` class.
 
 ## Design rules
 
-- Colours only from the tokens in `globals.css`: `background`, `surface`,
-  `accent` (sage), `champagne`, `berry`, `text`, `text-muted`, `border`, `ring`.
-  Use them as Tailwind classes (`bg-surface`, `text-champagne`). No raw hex in
-  components (the share image is the exception: it can't read CSS).
-- Dark theme only. Layout width comes from `Container` (`max-w-5xl`) and
-  vertical rhythm from `Section`; reuse them instead of new wrappers.
-- Headings use `font-display`. Keep the quiet, editorial look: no new
-  colours, gradients, shadows or animation libraries without asking.
+- **Two main colours and one loud one, nothing else.** Tokens in
+  `globals.css`: `ink` (deep blue) and `frost` (cool white) are the main pair
+  and swap roles between dark and light bands; `signal` (orange) is the loud
+  one and does the work: the signal line, the current item, the one call to
+  act. Use opacities of these (`text-frost/80`, `bg-ink/15`) for quieter
+  tones. No raw hex in components (the share image is the exception: it can't
+  read CSS). Never set small text in `signal` on `frost`: it fails contrast.
+  Ink text on signal is fine.
+- Every page opens with `Masthead` (an ink band with a big title and the
+  signal line along its foot); content sits on frost below it. Dark bands
+  carry the `on-ink` class so the focus ring turns signal there.
+- Width comes from `Container` (`max-w-6xl`) and vertical rhythm from
+  `Section`; reuse them instead of new wrappers.
+- One typeface, Familjen Grotesk, set big, bold and tight for headings. Square
+  corners, no shadows, no gradients. The only ambient motion is the signal
+  line drawing in once per page (plus the seasonal snow); ask before adding
+  more, or any animation library.
 - Accessibility is a requirement, not polish: semantic landmarks,
   `aria-labelledby` on sections, alt text on every image, visible focus,
   standalone links at least 24px tall, and `prefers-reduced-motion` respected
@@ -144,18 +154,24 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - He may write in Swedish or English. Reply in the language he used; code,
   copy and commits stay in English.
 - He refers to the site by what he sees. Common names and where they live:
-  - **hero / intro** — top of the homepage, `src/app/page.tsx` (`#hero-heading`);
-    headline and tagline from `site.ts`
-  - **intro strip** — the line under the intro: first Now item (with
+  - **hero / masthead** — the ink band at the top of the homepage,
+    `src/app/page.tsx` (`#hero-heading`): big name, duotone portrait, intro;
+    on other pages the ink title band is `Masthead`
+  - **signal line** — the orange line under every masthead; on the homepage
+    it also runs down the left of Selected work as the rail
+  - **Right now strip** — the line under the masthead: first Now item (with
     milestone bar if it has `progress`) and, in season, the Advent candles
   - **Selected work** — the project rows on the homepage (`#work`), every
-    project from `projects.ts` in file order, image alternating sides
-  - **facts box** — status, context, year, stack, role, outcome at the top of
-    a project page
-  - **chips** — the `stack` items on cards and project pages
+    project from `projects.ts` in file order, each hanging off the rail
+  - **orange contact block** — "Have something in mind?" at the end of the
+    homepage
+  - **facts box** — status, context, year, stack, role, outcome in the
+    masthead of a project page
+  - **stack** — the plain list of technologies on project rows and pages
   - **In season badge** — a project's `seasonal` line, shown only in season
   - **Starter draft / Sample label** — what drafts and samples show in dev
-  - **snow toggle, sleigh, lights, candles, greeting** — the Christmas theme
+  - **snow toggle, candles, greeting** — the Christmas theme (the greeting is
+    the footer line)
 - When a request is ambiguous about *which* page or element, say which one you
   picked in one line and continue, rather than stopping to ask.
 - Report what you verified (lint, types, build, screenshot) and what you

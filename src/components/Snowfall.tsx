@@ -61,7 +61,7 @@ function Flakes({ flakes, className = "" }: { flakes: Flake[]; className?: strin
 }
 
 /**
- * Snow behind a section. Decorative only: hidden from assistive tech, set by
+ * Snow behind the homepage masthead. Decorative only: hidden from assistive tech, set by
  * the header snow button and turned off by a reduced-motion preference.
  */
 export function Snowfall() {
@@ -73,22 +73,5 @@ export function Snowfall() {
       <Flakes flakes={lightFlakes} />
       <Flakes flakes={stormFlakes} className="snowflake-storm" />
     </div>
-  );
-}
-
-/** A soft, uneven line of settled snow along the top of its parent. */
-export function Snowbank() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 400 10"
-      preserveAspectRatio="none"
-      className="snowbank seasonal pointer-events-none absolute inset-x-0 bottom-full h-2.5 w-full text-text/55"
-    >
-      <path
-        fill="currentColor"
-        d="M0 10 Q 6 4 14 9.5 Q 24 2 38 9.6 Q 44 7 52 9.8 Q 66 1 84 9.5 Q 92 6 100 9.8 Q 112 3 126 9.6 Q 140 0 160 9.4 Q 168 6 176 9.8 Q 190 2 206 9.6 Q 214 6 222 9.8 Q 236 1 254 9.5 Q 266 4 278 9.7 Q 292 0 312 9.4 Q 320 6 328 9.8 Q 342 2 358 9.6 Q 368 5 378 9.7 Q 390 3 400 9 L 400 10 Z"
-      />
-    </svg>
   );
 }

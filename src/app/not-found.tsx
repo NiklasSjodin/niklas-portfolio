@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Home } from "lucide-react";
 import { Button } from "@/components/Button";
-import { ProjectStatusLabel } from "@/components/ProjectCard";
-import { Section } from "@/components/Section";
-import { Snowfall } from "@/components/Snowfall";
+import { Container } from "@/components/Container";
+import { Masthead } from "@/components/Masthead";
+import { PageList } from "@/components/PageList";
 import { getAllProjects } from "@/lib/projects";
 import { siteSeason } from "@/lib/site";
+import { projectStatusLabels } from "@/types/project";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -18,70 +17,47 @@ export default function NotFound() {
   const seasonal = siteSeason === "christmas";
 
   return (
-    <Section ariaLabelledBy="not-found-heading" className="relative overflow-hidden">
-      {seasonal ? <Snowfall /> : null}
-      <div className="max-w-2xl">
-        <p className="mb-3 text-sm text-accent">
-          Error 404
-        </p>
-        <h1
-          id="not-found-heading"
-          className="font-display text-4xl tracking-tight text-text sm:text-5xl"
-        >
-          {seasonal ? (
+    <section aria-labelledby="not-found-heading">
+      <Masthead
+        id="not-found-heading"
+        size="lg"
+        title={
+          seasonal ? (
             <>
               <span className="seasonal">This page is out delivering presents.</span>
               <span className="unseasonal">That page isn&rsquo;t here.</span>
             </>
           ) : (
             <>That page isn&rsquo;t here.</>
-          )}
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-text-muted">
-          The link may be wrong, or the page may have moved. Try the home page,
-          or pick a project below.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Button href="/">
-            Home
-            <Home aria-hidden size={16} />
+          )
+        }
+        intro={
+          <p>
+            Error 404. The link may be wrong, or the page may have moved. Try
+            the home page, or pick a project below.
+          </p>
+        }
+      >
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href="/" variant="signal">
+            Go to the home page
           </Button>
-          <Button href="/projects" variant="secondary">
-            Projects
-          </Button>
-          <Button href="/contact" variant="secondary">
+          <Button href="/contact" variant="outline">
             Contact
           </Button>
         </div>
-      </div>
-
-      {projects.length > 0 ? (
-        <section aria-labelledby="not-found-projects-heading" className="mt-16 max-w-2xl">
-          <h2
-            id="not-found-projects-heading"
-            className="text-sm text-accent"
-          >
-            Projects
-          </h2>
-          <ul className="mt-4 border-t border-border">
-            {projects.map((project) => (
-              <li key={project.slug} className="border-b border-border">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="group flex items-center justify-between gap-6 py-5 transition-colors duration-300 hover:text-champagne focus-visible:text-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                >
-                  <span className="flex flex-col gap-1.5">
-                    <ProjectStatusLabel status={project.status} />
-                    <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-champagne">
-                      {project.title}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-    </Section>
+      </Masthead>
+      <Container className="max-w-3xl py-14 sm:py-20">
+        <PageList
+          id="not-found-projects-heading"
+          heading="Projects"
+          items={projects.map((project) => ({
+            href: `/projects/${project.slug}`,
+            title: project.title,
+            detail: projectStatusLabels[project.status],
+          }))}
+        />
+      </Container>
+    </section>
   );
 }

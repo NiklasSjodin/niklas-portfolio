@@ -15,11 +15,8 @@ const MIN_NOTES_FOR_FILTER = 8;
 
 function menuItemClass(active: boolean) {
   return [
-    "rounded-sm py-1 text-sm transition-colors duration-300",
-    "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
-    active
-      ? "text-champagne underline decoration-champagne/80 underline-offset-4"
-      : "text-text-muted hover:text-text",
+    "inline-flex min-h-10 items-center px-3 text-base font-semibold transition-colors duration-150",
+    active ? "bg-ink text-frost" : "hover:bg-ink/10",
   ].join(" ");
 }
 
@@ -44,9 +41,9 @@ export function NoteIndex({ notes }: NoteIndexProps) {
   return (
     <>
       {showFilter ? (
-        <nav aria-label="Categories" className="mt-12 max-w-2xl sm:mt-16">
-          <ul className="flex flex-wrap items-baseline gap-x-8 gap-y-4">
-            <li className="flex items-center gap-8">
+        <nav aria-label="Categories" className="mt-12 sm:mt-16">
+          <ul className="flex flex-wrap items-center gap-2">
+            <li className="flex items-center gap-2">
               <button
                 type="button"
                 aria-pressed={filter === "all"}
@@ -55,7 +52,7 @@ export function NoteIndex({ notes }: NoteIndexProps) {
               >
                 All
               </button>
-              <span aria-hidden className="h-3 w-px bg-border" />
+              <span aria-hidden className="mx-2 h-6 w-0.5 bg-ink/25" />
             </li>
             {noteCategories.map((category) => (
               <li key={category}>
@@ -80,7 +77,7 @@ export function NoteIndex({ notes }: NoteIndexProps) {
       {visible.length > 0 ? (
         <ol
           aria-label={filter === "all" ? "All notes" : `Notes in ${filter}`}
-          className={`divide-y divide-border border-y border-border ${showFilter ? "mt-8 sm:mt-10" : "mt-12 sm:mt-16"}`}
+          className={`divide-y-2 divide-ink border-b-2 border-ink ${showFilter ? "mt-8 sm:mt-10" : ""}`}
         >
           {visible.map((note) => (
             <li key={note.slug}>
@@ -89,7 +86,7 @@ export function NoteIndex({ notes }: NoteIndexProps) {
           ))}
         </ol>
       ) : (
-        <p className="mt-10 border-t border-border pt-10 text-text-muted">
+        <p className="mt-10 border-t-2 border-ink pt-10 text-lg">
           {filter === "all"
             ? "Nothing in the notebook yet. Check back soon."
             : `Nothing filed under ${filter} yet.`}

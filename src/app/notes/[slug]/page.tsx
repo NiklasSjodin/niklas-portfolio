@@ -5,7 +5,7 @@ import { NoteContent } from "@/components/NoteContent";
 import { NoteHeader } from "@/components/NoteHeader";
 import { RelatedNotes } from "@/components/RelatedNotes";
 import { RelatedProjects } from "@/components/RelatedProjects";
-import { Section } from "@/components/Section";
+import { Container } from "@/components/Container";
 import { getNoteBySlug, getNoteSlugs, getRelatedNotes } from "@/lib/notes";
 import { getProjectsBySlugs } from "@/lib/projects";
 
@@ -51,11 +51,9 @@ export async function generateMetadata({
 
 export default function NotePage({ params }: PageProps<"/notes/[slug]">) {
   return (
-    <Section>
-      <Suspense fallback={<NoteArticleFallback />}>
-        <NoteArticle params={params} />
-      </Suspense>
-    </Section>
+    <Suspense fallback={<NoteArticleFallback />}>
+      <NoteArticle params={params} />
+    </Suspense>
   );
 }
 
@@ -76,34 +74,43 @@ async function NoteArticle({
 
   return (
     <>
-      <article aria-labelledby={titleId} className="max-w-3xl">
+      <article aria-labelledby={titleId}>
         <NoteHeader note={note} titleId={titleId} />
 
-        <div className="mt-12 max-w-2xl sm:mt-16">
-          <NoteContent source={note.content} />
-        </div>
-
-        <RelatedProjects projects={relatedProjects} />
+        <Container className="pt-12 sm:pt-16">
+          <div className="max-w-[40rem]">
+            {note.status === "draft" ? (
+              <p className="mb-10 border-2 border-dashed border-ink p-5 text-base leading-relaxed">
+                <strong className="font-bold">Starter draft.</strong> This note
+                is an outline. Sections marked Needs input are waiting for real
+                experience and have not been written yet.
+              </p>
+            ) : null}
+            <NoteContent source={note.content} />
+            <RelatedProjects projects={relatedProjects} />
+          </div>
+        </Container>
       </article>
 
-      <div className="max-w-3xl">
-        <RelatedNotes notes={relatedNotes} />
-      </div>
+      <Container className="pb-14 sm:pb-20">
+        <div className="max-w-[40rem]">
+          <RelatedNotes notes={relatedNotes} />
+        </div>
+      </Container>
     </>
   );
 }
 
 function NoteArticleFallback() {
   return (
-    <div className="max-w-2xl" aria-busy="true">
+    <div className="bg-ink" aria-busy="true">
       <p className="sr-only" role="status">
         Loading note
       </p>
-      <div className="h-3 w-24 rounded-full bg-surface" />
-      <div className="mt-6 h-3 w-32 rounded-full bg-surface" />
-      <div className="mt-6 h-14 w-4/5 rounded bg-surface" />
-      <div className="mt-6 h-4 w-full rounded bg-surface" />
-      <div className="mt-3 h-4 w-3/4 rounded bg-surface" />
+      <Container className="py-16">
+        <div className="h-16 w-2/3 bg-frost/10" />
+        <div className="mt-8 h-5 w-full max-w-xl bg-frost/10" />
+      </Container>
     </div>
   );
 }

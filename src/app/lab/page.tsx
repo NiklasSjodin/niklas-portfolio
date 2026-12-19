@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Container } from "@/components/Container";
 import { LabCard } from "@/components/LabCard";
-import { Section } from "@/components/Section";
+import { Masthead } from "@/components/Masthead";
 import { getLabEntries } from "@/lib/lab";
 
 export function generateMetadata(): Metadata {
@@ -19,37 +20,35 @@ export default function LabPage() {
   const hasDrafts = entries.some((entry) => entry.draft);
 
   return (
-    <Section ariaLabelledBy="lab-heading">
-      <header className="max-w-2xl">
-        <h1
-          id="lab-heading"
-          className="font-display text-4xl tracking-tight text-text sm:text-5xl"
-        >
-          Lab
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-text-muted">
-          A place for smaller experiments and things that don&rsquo;t need a
-          full case study.
-        </p>
-        {hasDrafts ? (
-          <p className="mt-4 text-sm leading-relaxed text-text-muted">
-            Entries marked <span className="text-champagne">Draft</span> are
-            outlines and are hidden on the live site.
-          </p>
-        ) : null}
-      </header>
-
-      {entries.length > 0 ? (
-        <ul className="mt-14 grid gap-4 sm:mt-20 sm:grid-cols-2">
-          {entries.map((entry) => (
-            <LabCard key={entry.slug} entry={entry} />
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-14 text-text-muted">
-          Nothing in the Lab yet. Check back soon.
-        </p>
-      )}
-    </Section>
+    <section aria-labelledby="lab-heading">
+      <Masthead
+        id="lab-heading"
+        title="Lab"
+        intro={
+          <>
+            <p>
+              A place for smaller experiments and things that don&rsquo;t need
+              a full case study.
+            </p>
+            {hasDrafts ? (
+              <p className="mt-4 text-base">
+                Entries marked Draft are outlines and are hidden on the live site.
+              </p>
+            ) : null}
+          </>
+        }
+      />
+      <Container className="py-14 sm:py-20">
+        {entries.length > 0 ? (
+          <ul className="grid gap-x-10 gap-y-16 sm:grid-cols-2">
+            {entries.map((entry) => (
+              <LabCard key={entry.slug} entry={entry} />
+            ))}
+          </ul>
+        ) : (
+          <p className="text-lg">Nothing in the Lab yet. Check back soon.</p>
+        )}
+      </Container>
+    </section>
   );
 }

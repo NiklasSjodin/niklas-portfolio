@@ -65,27 +65,21 @@ export function AdventCandles() {
   );
 
   return (
-    <p className="seasonal flex flex-wrap items-center gap-x-3 gap-y-2 lg:shrink-0 lg:flex-col lg:items-start">
+    <p className="seasonal flex flex-wrap items-center gap-x-4 gap-y-2 text-lg sm:shrink-0">
       <span className="flex items-center gap-3">
-        <span className="text-text">Advent</span>
+        <span className="font-bold">Advent</span>
         <span
           role="img"
           aria-label={`${lit} of 4 Advent candles lit`}
-          className="flex items-end gap-1.5 border-b-2 border-berry px-1"
+          className="flex items-end gap-2 border-b-4 border-ink px-1"
         >
           {Array.from({ length: 4 }, (_, index) => {
             const isLit = index < lit;
 
             return (
-              <span key={index} className="flex flex-col items-center gap-0.5">
-                <span
-                  className={`advent-flame ${
-                    isLit ? "bg-champagne" : "bg-transparent"
-                  }`}
-                />
-                <span
-                  className={`h-3.5 w-1.5 rounded-t-[1px] ${isLit ? "bg-text/85" : "bg-text/30"}`}
-                />
+              <span key={index} className="flex flex-col items-center gap-1">
+                <span className={`advent-flame ${isLit ? "lit" : ""}`} />
+                <span className={`h-5 w-2 ${isLit ? "bg-ink" : "bg-ink/25"}`} />
               </span>
             );
           })}
