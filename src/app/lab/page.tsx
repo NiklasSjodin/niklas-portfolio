@@ -21,9 +21,6 @@ export default function LabPage() {
   return (
     <Section ariaLabelledBy="lab-heading">
       <header className="max-w-2xl">
-        <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
-          Smaller experiments
-        </p>
         <h1
           id="lab-heading"
           className="font-display text-4xl tracking-tight text-text sm:text-5xl"

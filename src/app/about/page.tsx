@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 };
 
 type Interest = {
-  index: string;
   title: string;
   body: ReactNode;
   icon: typeof Dumbbell;
@@ -23,13 +22,11 @@ type Interest = {
 
 const interests: Interest[] = [
   {
-    index: "01",
     title: "Training",
     body: "Lifting weights is my break from the screen. No big goals, just showing up week after week and getting a little stronger as I go.",
     icon: Dumbbell,
   },
   {
-    index: "02",
     title: "Technology beyond work",
     body: (
       <>
@@ -45,7 +42,6 @@ const interests: Interest[] = [
     icon: House,
   },
   {
-    index: "03",
     title: "A soft spot for ice cream",
     body: (
       <>
@@ -70,9 +66,6 @@ export default function AboutPage() {
       <Section ariaLabelledBy="about-heading" className="pt-14 sm:pt-20">
         <div className="grid gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-20">
           <div>
-            <p className="mb-6 font-mono text-xs tracking-[0.22em] text-accent uppercase">
-              About
-            </p>
             <h1
               id="about-heading"
               className="max-w-2xl font-display text-5xl leading-[1.08] tracking-tight text-text sm:text-6xl"
@@ -113,9 +106,6 @@ export default function AboutPage() {
 
       <Section ariaLabelledBy="at-work-heading" className="border-t border-border">
         <div className="max-w-2xl">
-          <p className="mb-4 font-mono text-xs tracking-[0.22em] text-accent uppercase">
-            The day job
-          </p>
           <h2
             id="at-work-heading"
             className="font-display text-3xl leading-tight tracking-tight text-text sm:text-4xl"
@@ -169,9 +159,6 @@ export default function AboutPage() {
       <Section ariaLabelledBy="more-heading" className="border-t border-border">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-20">
           <div className="md:sticky md:top-28 md:self-start">
-            <p className="mb-4 font-mono text-xs tracking-[0.22em] text-accent uppercase">
-              Beyond the code
-            </p>
             <h2
               id="more-heading"
               className="font-display text-3xl leading-tight tracking-tight text-text sm:text-4xl"
@@ -184,26 +171,23 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <ol className="border-t border-border">
+          <ul className="border-t border-border">
             {interests.map((interest, position) => {
               const Icon = interest.icon;
               const headingId = `interest-${position}`;
 
               return (
                 <li
-                  key={interest.index}
+                  key={interest.title}
                   className="grid grid-cols-[auto_1fr] gap-6 border-b border-border py-10 sm:gap-8 sm:py-12"
                 >
                   <span className="flex size-14 items-center justify-center rounded-full border border-border bg-surface text-champagne">
                     <Icon aria-hidden size={24} strokeWidth={1.5} />
                   </span>
                   <div>
-                    <p className="font-mono text-xs tracking-[0.2em] text-accent">
-                      {interest.index}
-                    </p>
                     <h3
                       id={headingId}
-                      className="mt-2 font-display text-2xl text-text sm:text-3xl"
+                      className="font-display text-2xl text-text sm:text-3xl"
                     >
                       {interest.title}
                     </h3>
@@ -214,7 +198,7 @@ export default function AboutPage() {
                 </li>
               );
             })}
-          </ol>
+          </ul>
         </div>
       </Section>
 
@@ -225,21 +209,18 @@ export default function AboutPage() {
         <div className="mx-auto max-w-2xl text-center">
           <h2
             id="curiosity-heading"
-            className="font-mono text-xs tracking-[0.22em] text-accent uppercase"
+            className="font-display text-3xl leading-snug text-text sm:text-4xl"
           >
-            What keeps me curious
-          </h2>
-          <p className="mt-8 font-display text-3xl leading-snug text-text sm:text-4xl">
             I’m always interested in discovering something new, whether it’s a
             technical idea, a different way of thinking or something completely
             unrelated to software.
-          </p>
+          </h2>
           <p className="mt-8 text-lg leading-relaxed text-text-muted">
             I believe curiosity makes life more interesting — and makes us
             better at what we do.
           </p>
           <div aria-hidden className="mx-auto mt-12 h-px w-16 bg-champagne/60" />
-          <p className="mt-10 font-display text-2xl text-champagne sm:text-3xl">
+          <p className="mt-10 font-display text-2xl text-text sm:text-3xl">
             Always learning. Always building.
             <br />
             Occasionally eating ice cream.

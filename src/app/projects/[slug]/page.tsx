@@ -200,7 +200,7 @@ async function ProjectArticle({
 
 /** Year, work or personal, status and stack, at a glance. */
 function ProjectFacts({ project }: { project: Project }) {
-  const term = "font-mono text-xs tracking-[0.2em] text-accent uppercase";
+  const term = "text-sm text-accent";
   const value = "mt-2 text-text";
 
   return (

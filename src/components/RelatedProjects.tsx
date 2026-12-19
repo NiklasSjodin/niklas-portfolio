@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types/project";
 
 type RelatedProjectsProps = {
@@ -17,7 +16,7 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
     <section aria-labelledby="related-projects-heading" className="mt-20">
       <h2
         id="related-projects-heading"
-        className="font-mono text-xs tracking-[0.2em] text-accent uppercase"
+        className="text-sm text-accent"
       >
         Related projects
       </h2>
@@ -34,12 +33,6 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
                   {project.summary}
                 </span>
               </span>
-              <ArrowUpRight
-                aria-hidden
-                size={20}
-                strokeWidth={1.5}
-                className="shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-champagne"
-              />
             </Link>
           </li>
         ))}

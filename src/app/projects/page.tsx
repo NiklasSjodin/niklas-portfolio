@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import {
   ProjectContextBadge,
   ProjectSeasonalBadge,
@@ -27,9 +26,6 @@ export default function ProjectsPage() {
   return (
     <Section ariaLabelledBy="projects-heading">
       <header className="max-w-2xl">
-        <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
-          Selected work
-        </p>
         <h1
           id="projects-heading"
           className="font-display text-4xl tracking-tight text-text sm:text-5xl"
@@ -49,18 +45,15 @@ export default function ProjectsPage() {
       </header>
 
       {projects.length > 0 ? (
-        <ol className="mt-14 border-b border-border sm:mt-20">
-          {projects.map((project, index) => {
+        <ul className="mt-14 border-b border-border sm:mt-20">
+          {projects.map((project) => {
             const cover = project.cover ?? project.images?.[0];
 
             return (
               <li
                 key={project.slug}
-                className="group relative grid gap-5 border-t border-border py-8 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6 md:grid-cols-[3rem_minmax(0,1fr)_15rem] md:items-center md:py-10"
+                className="group relative grid gap-5 border-t border-border py-8 sm:gap-6 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:py-10"
               >
-                <span className="font-mono text-sm text-text-muted sm:pt-1 md:self-start">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <ProjectStatusLabel status={project.status} />
@@ -81,19 +74,14 @@ export default function ProjectsPage() {
                   </p>
                   <ProjectStack stack={project.stack} className="mt-5" />
                   {/* A visible cue: the whole row is the link, via the title's ::after. */}
-                  <p
-                    aria-hidden
-                    className="mt-6 inline-flex items-center gap-2 font-medium text-champagne"
-                  >
-                    View {project.title}
-                    <ArrowRight
-                      size={16}
-                      className="transition-transform group-hover:translate-x-1"
-                    />
+                  <p aria-hidden className="mt-6">
+                    <span className="font-medium text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors group-hover:decoration-champagne">
+                      View {project.title}
+                    </span>
                   </p>
                 </div>
                 {cover ? (
-                  <div className="pointer-events-none relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface max-sm:order-first sm:col-start-2 md:col-start-auto">
+                  <div className="pointer-events-none relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface max-md:order-first">
                     {/* The same dark mat as the homepage covers. */}
                     <div className="absolute inset-2 overflow-hidden rounded-md border border-border sm:inset-3 md:inset-2">
                       <Image
@@ -109,7 +97,7 @@ export default function ProjectsPage() {
               </li>
             );
           })}
-        </ol>
+        </ul>
       ) : (
         <p className="mt-14 text-text-muted">
           No projects listed yet. Check back soon.

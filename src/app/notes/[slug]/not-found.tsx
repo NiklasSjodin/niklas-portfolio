@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/Button";
 import { NoteCategoryLabel } from "@/components/NoteMetadata";
 import { Section } from "@/components/Section";
@@ -16,8 +15,8 @@ export default async function NoteNotFound() {
   return (
     <Section ariaLabelledBy="note-not-found-heading">
       <div className="max-w-2xl">
-        <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
-          404 · Note not found
+        <p className="mb-3 text-sm text-accent">
+          Error 404
         </p>
         <h1
           id="note-not-found-heading"
@@ -38,7 +37,7 @@ export default async function NoteNotFound() {
         <section aria-labelledby="latest-notes-heading" className="mt-16 max-w-2xl">
           <h2
             id="latest-notes-heading"
-            className="font-mono text-xs tracking-[0.2em] text-accent uppercase"
+            className="text-sm text-accent"
           >
             Latest notes
           </h2>
@@ -55,12 +54,6 @@ export default async function NoteNotFound() {
                       {note.title}
                     </span>
                   </span>
-                  <ArrowRight
-                    aria-hidden
-                    size={20}
-                    strokeWidth={1.5}
-                    className="shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-champagne"
-                  />
                 </Link>
               </li>
             ))}

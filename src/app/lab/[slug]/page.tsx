@@ -97,8 +97,8 @@ async function LabArticle({ params }: Pick<PageProps<"/lab/[slug]">, "params">) 
     <>
       <article aria-labelledby={titleId}>
         <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
-            Lab · {labStatusLabels[entry.status]}
+          <p className="text-sm text-accent">
+            {labStatusLabels[entry.status]}
           </p>
           {entry.draft ? <ProjectSampleBadge label="Draft" /> : null}
         </div>

@@ -16,7 +16,7 @@ export function NextItem({ label, title, href }: NextItemProps) {
         href={href}
         className="group inline-flex flex-col gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
-        <span className="font-mono text-xs tracking-[0.2em] text-accent uppercase">{label}</span>
+        <span className="text-sm text-accent">{label}</span>
         <span className="inline-flex items-center gap-3 font-display text-3xl tracking-tight text-text transition-colors duration-300 group-hover:text-champagne sm:text-4xl">
           {title}
           <ArrowRight

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/Button";
 import { ProjectStatusLabel } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
@@ -16,8 +15,8 @@ export default function ProjectNotFound() {
   return (
     <Section ariaLabelledBy="project-not-found-heading">
       <div className="max-w-2xl">
-        <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
-          404 · Project not found
+        <p className="mb-3 text-sm text-accent">
+          Error 404
         </p>
         <h1
           id="project-not-found-heading"
@@ -38,7 +37,7 @@ export default function ProjectNotFound() {
         <section aria-labelledby="listed-projects-heading" className="mt-16 max-w-2xl">
           <h2
             id="listed-projects-heading"
-            className="font-mono text-xs tracking-[0.2em] text-accent uppercase"
+            className="text-sm text-accent"
           >
             Projects
           </h2>
@@ -55,12 +54,6 @@ export default function ProjectNotFound() {
                       {project.title}
                     </span>
                   </span>
-                  <ArrowRight
-                    aria-hidden
-                    size={20}
-                    strokeWidth={1.5}
-                    className="shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-champagne"
-                  />
                 </Link>
               </li>
             ))}

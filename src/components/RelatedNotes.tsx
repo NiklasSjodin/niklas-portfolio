@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { Note } from "@/lib/notes";
 import { NoteCategoryLabel } from "@/components/NoteMetadata";
 
@@ -14,7 +13,7 @@ export function RelatedNotes({ notes }: RelatedNotesProps) {
     <section aria-labelledby="related-notes-heading" className="mt-20">
       <h2
         id="related-notes-heading"
-        className="font-mono text-xs tracking-[0.2em] text-accent uppercase"
+        className="text-sm text-accent"
       >
         More from the notebook
       </h2>
@@ -32,12 +31,6 @@ export function RelatedNotes({ notes }: RelatedNotesProps) {
                   {note.title}
                 </span>
               </span>
-              <ArrowRight
-                aria-hidden
-                size={20}
-                strokeWidth={1.5}
-                className="shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-champagne"
-              />
             </Link>
           </li>
         ))}

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { ProjectSampleBadge, ProjectStack } from "@/components/ProjectCard";
 import { hasLabPage, labStatusLabels, type LabEntry } from "@/lib/lab";
 
@@ -23,7 +22,7 @@ export function LabCard({ entry }: { entry: LabEntry }) {
         </div>
       ) : null}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
+        <p className="text-sm text-accent">
           {labStatusLabels[entry.status]}
         </p>
         {entry.draft ? <ProjectSampleBadge label="Draft" /> : null}
@@ -43,12 +42,10 @@ export function LabCard({ entry }: { entry: LabEntry }) {
       <p className="mt-3 leading-relaxed text-text-muted">{entry.summary}</p>
       <ProjectStack stack={entry.topics} className="mt-5" />
       {linked ? (
-        <p
-          aria-hidden
-          className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-champagne"
-        >
-          Read more
-          <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+        <p aria-hidden className="mt-auto pt-6 text-sm">
+          <span className="font-medium text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors group-hover:decoration-champagne">
+            Read more
+          </span>
         </p>
       ) : null}
     </li>

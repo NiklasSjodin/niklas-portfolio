@@ -19,7 +19,7 @@ export function LinkRow({ href, email, label, value, external = false }: LinkRow
   const content = (
     <>
       <span className="flex flex-col gap-2">
-        <span className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
+        <span className="text-sm text-accent">
           {label}
         </span>
         <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-champagne sm:text-3xl">
