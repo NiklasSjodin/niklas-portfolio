@@ -54,13 +54,16 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
             imageFirst ? "" : "md:order-last"
           }`}
         >
-          <Image
-            src={cover.src}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 36rem, (min-width: 768px) 55vw, 100vw"
-            className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
-          />
+          {/* A dark mat around every cover, so light screenshots sit as quietly as dark ones. */}
+          <div className="absolute inset-3 overflow-hidden rounded-lg border border-border sm:inset-4">
+            <Image
+              src={cover.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 36rem, (min-width: 768px) 55vw, 100vw"
+              className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
         </div>
       ) : null}
 
@@ -143,7 +146,9 @@ export default async function HomePage() {
                 >
                   Hi, I’m Niklas.
                   <br />
-                  <span className="text-champagne">I build things that work.</span>
+                  <span className="block text-balance text-champagne">
+                    I build things that work.
+                  </span>
                 </h1>
                 <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-muted">
                   Most of my days involve building backend services, APIs and
