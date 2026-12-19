@@ -36,12 +36,11 @@
   --color-text-muted: var(--text-muted);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  /* Familjen Grotesk, drawn by a Stockholm studio, for everything you scan;
-     Newsreader for long reading. Headings use the grotesk at a heavier weight. */
+  /* One family: Familjen Grotesk, drawn by a Stockholm studio. Headings use it
+     at a heavier weight. */
   --font-sans: var(--font-familjen);
   --font-display: var(--font-familjen);
   --font-display--font-variation-settings: "wght" 620;
-  --font-serif: var(--font-newsreader);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -96,6 +95,12 @@
   background-color: var(--band-bg);
   color: var(--band-ink);
 }
+/* After a project or Lab write-up the article's own bottom padding is enough;
+   without this the greeting adds a second gap of plain spruce. */
+article + .seasons-greeting {
+  padding-top: 0;
+}
+
 /* A page whose last block fills the space above the footer (Contact). */
 main:has(> .fill-main) {
   display: flex;

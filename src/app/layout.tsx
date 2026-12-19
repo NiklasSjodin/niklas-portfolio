@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Familjen_Grotesk, Geist_Mono, Newsreader } from "next/font/google";
+import { Familjen_Grotesk, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getLabEntries } from "@/lib/lab";
@@ -14,19 +14,16 @@ const familjen = Familjen_Grotesk({
   subsets: ["latin"],
 });
 
+// Only code in notes uses the mono face, so it isn't preloaded on every page.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
+  preload: false,
 });
 
 /** Phone browsers tint their address bar to match the page background. */
 export const viewport: Viewport = {
-  themeColor: "#151a18",
+  themeColor: "#13201a",
 };
 
 const baseMetadata: Metadata = {
@@ -77,7 +74,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // The season script may set data-season and data-snow before React hydrates.
       suppressHydrationWarning
-      className={`${familjen.variable} ${geistMono.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${familjen.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {siteSeason ? (

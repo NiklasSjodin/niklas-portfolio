@@ -122,7 +122,7 @@ function SantaSleigh() {
  */
 export function SeasonsGreeting() {
   return (
-    <section aria-labelledby="seasons-greeting-heading" className="seasonal relative overflow-hidden pt-16 sm:pt-20">
+    <section aria-labelledby="seasons-greeting-heading" className="seasons-greeting seasonal relative overflow-hidden pt-16 sm:pt-20">
       <Container className="relative text-center">
         <h2
           id="seasons-greeting-heading"

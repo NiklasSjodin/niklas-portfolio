@@ -46,8 +46,8 @@ Node 20+ and npm (the lockfile is npm, don't switch package manager).
 - Tailwind CSS v4, configured in CSS (`src/app/globals.css`), not in a JS config.
 - MDX for notes via `next-mdx-remote/rsc`; frontmatter parsed with `yaml`.
 - Icons: `lucide-react`. Fonts via `next/font`: Familjen Grotesk (body and,
-  heavier, `font-display` headings), Newsreader (`font-serif`, long reading),
-  Geist Mono (code).
+  heavier, `font-display` headings) and Geist Mono (code in notes, not
+  preloaded). One family on purpose; don't add a second without asking.
 
 ## How it is built
 
@@ -85,6 +85,9 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   matched against loaded slugs, never used to build a file path. Keep it that way.
 - **Share images:** each route has an `opengraph-image.tsx` that calls
   `renderShareImage()` in `src/lib/share-image.tsx`. A new route needs one.
+  It repeats the palette as hex (it can't read CSS) and uses the static
+  Familjen Grotesk WOFF files in `src/assets/`; keep both in step with
+  `globals.css`.
 - **Site settings** live in `src/lib/site.ts`: URL, name, headline, contact,
   `siteAvailability` (badge, `undefined` hides it), `siteSeason`.
 - **Seasonal theme:** `siteSeason = "christmas"` turns on snow, sleigh, lights,

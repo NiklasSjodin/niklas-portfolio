@@ -9,6 +9,6 @@ export default function ProjectsOpengraphImage() {
   return renderShareImage({
     eyebrow: "Projects",
     title: siteName,
-    subtitle: "Side projects and what they are built with",
+    subtitle: "Things I’ve built, at work and in my own time",
   });
 }
