@@ -44,7 +44,7 @@ const focus = nowItems[0];
 const label = "text-sm text-accent";
 const textLink =
   "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne";
-const sectionHeading = "font-display text-5xl leading-none tracking-tight text-text sm:text-6xl";
+const sectionHeading = "font-display text-5xl leading-none tracking-tight text-text sm:text-7xl";
 
 /**
  * "Work · 2026", plus "In progress" when it isn't finished. The context takes
@@ -102,20 +102,21 @@ function FeaturedProject({ project }: { project: Project }) {
   return (
     <article
       aria-labelledby={headingId}
-      className="group relative grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12"
+      className="group relative"
     >
       {cover ? (
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-surface">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-border bg-surface">
           <Image
             src={cover.src}
             alt=""
             fill
-            sizes="(min-width: 1024px) 36rem, 100vw"
+            sizes="(min-width: 1024px) 64rem, 100vw"
             className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </div>
       ) : null}
 
+      <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-2 lg:gap-16">
       <div className="min-w-0">
         <p className="flex flex-wrap items-center gap-3">
           <ProjectLabel project={project} />
@@ -123,14 +124,16 @@ function FeaturedProject({ project }: { project: Project }) {
         </p>
         <h3
           id={headingId}
-          className="mt-3 font-display text-4xl leading-none tracking-tight text-text transition-colors group-hover:text-champagne sm:text-5xl"
+          className="mt-3 font-display text-5xl leading-none tracking-tight text-text transition-colors group-hover:text-champagne sm:text-6xl"
         >
           {project.title}
         </h3>
-        <p className="mt-4 leading-relaxed text-text-muted">{project.summary}</p>
+        <p className="mt-5 text-lg leading-relaxed text-text-muted">{project.summary}</p>
+      </div>
 
+      <div className="min-w-0">
         {project.outcome ? (
-          <div className="mt-6 rounded-r-lg border-l-2 border-champagne bg-surface/60 px-5 py-4">
+          <div className="rounded-r-lg border-l-2 border-champagne bg-surface/60 px-5 py-4">
             <p className="text-sm text-champagne">Outcome</p>
             <p className="mt-1 leading-relaxed text-text">{project.outcome}</p>
           </div>
@@ -163,6 +166,7 @@ function FeaturedProject({ project }: { project: Project }) {
           </Link>
         </p>
       </div>
+      </div>
     </article>
   );
 }
@@ -170,7 +174,7 @@ function FeaturedProject({ project }: { project: Project }) {
 /** One scannable row per remaining project. The whole row is the link. */
 function ProjectRow({ project }: { project: Project }) {
   return (
-    <li className="group relative grid gap-x-6 gap-y-1.5 py-5 md:grid-cols-[9.5rem_11rem_minmax(0,1fr)_10rem_1rem] md:items-baseline">
+    <li className="group relative grid gap-x-6 gap-y-1.5 py-7 md:grid-cols-[9.5rem_11rem_minmax(0,1fr)_10rem_1rem] md:items-baseline">
       <ProjectLabel project={project} stackStatus />
       <h3 className="font-display text-3xl leading-tight tracking-tight text-text transition-colors group-hover:text-champagne">
         <Link
@@ -216,12 +220,8 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section aria-labelledby="hero-heading" className="relative overflow-x-clip pb-4">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-72 left-1/2 -z-10 h-[34rem] w-full max-w-4xl -translate-x-1/2 rounded-full bg-accent/10 blur-[80px] sm:blur-[120px]"
-        />
         {/* The snow falls over this part and lands on the facts row below it. */}
-        <div className="relative pt-10 pb-12 sm:pt-20 sm:pb-16">
+        <div className="relative pt-12 pb-14 sm:pt-28 sm:pb-24">
           {siteSeason === "christmas" ? <Snowfall /> : null}
           <Container>
             <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_13rem] md:items-end md:gap-14 lg:grid-cols-[minmax(0,1fr)_15rem]">
@@ -241,19 +241,17 @@ export default async function HomePage() {
               <div>
                 <h1
                   id="hero-heading"
-                  className="max-w-3xl font-display text-5xl leading-[0.98] tracking-tight text-balance text-text sm:text-6xl lg:text-7xl"
+                  className="max-w-4xl font-display text-5xl leading-[0.95] tracking-tight text-balance text-text sm:text-7xl lg:text-8xl"
                 >
-                  I build .NET integrations that{" "}
-                  <em className="text-champagne">fail loudly</em> and are boring
-                  to operate.
+                  I build .NET integrations that fail loudly and are boring to
+                  operate.
                 </h1>
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-muted">
+                <p className="mt-8 max-w-2xl text-xl leading-snug text-text-muted sm:text-2xl">
                   I’m Niklas, a <span className="text-text">backend engineer</span>{" "}
-                  working in C# and .NET: APIs, Azure Functions and the
-                  integrations that move data between systems. I also build the
-                  internal tools my colleagues use, and a few apps for home.
+                  working in C# and .NET. I also build the internal tools my
+                  colleagues use, and a few apps for home.
                 </p>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-10 flex flex-wrap gap-3">
                   <Button href="#work" variant="champagne">
                     See selected work
                     <ArrowDown aria-hidden size={16} />
@@ -275,9 +273,9 @@ export default async function HomePage() {
       </section>
 
       {/* Work */}
-      <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 py-16 sm:py-24">
+      <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 py-20 sm:py-36">
         <Container>
-          <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+          <div className="mb-12 flex flex-col gap-2 sm:mb-16 sm:flex-row sm:items-baseline sm:justify-between">
             <h2 id="work-heading" className={sectionHeading}>
               Selected work
             </h2>
@@ -289,7 +287,7 @@ export default async function HomePage() {
           {featured ? <FeaturedProject project={featured} /> : null}
 
           {rest.length > 0 ? (
-            <ul aria-label="More projects" className="mt-14 divide-y divide-border border-y border-border">
+            <ul aria-label="More projects" className="mt-20 divide-y divide-border border-y border-border">
               {rest.map((project) => (
                 <ProjectRow key={project.slug} project={project} />
               ))}
@@ -353,12 +351,12 @@ export default async function HomePage() {
       ) : null}
 
       {/* How I work */}
-      <section aria-labelledby="how-heading" className="bg-moss py-16 sm:py-24">
+      <section aria-labelledby="how-heading" className="bg-moss py-20 sm:py-36">
         <Container>
           <h2 id="how-heading" className={sectionHeading}>
             How I work
           </h2>
-          <ul className="mt-10 grid border-t border-border md:grid-cols-3">
+          <ul className="mt-12 grid border-t border-border sm:mt-16 md:grid-cols-3">
             {principles.map((principle, index) => (
               <li
                 key={principle.title}
@@ -402,22 +400,22 @@ export default async function HomePage() {
       </section>
 
       {/* Contact */}
-      <section aria-labelledby="contact-heading" className="border-t border-border py-16 sm:py-28">
+      <section aria-labelledby="contact-heading" className="py-24 text-center sm:py-44">
         <Container>
-          <h2 id="contact-heading" className="text-lg text-text-muted">
+          <h2 id="contact-heading" className="text-lg text-text-muted sm:text-xl">
             Questions, ideas or just saying hello: the inbox is open.
           </h2>
           {siteEmail ? (
-            <p className="mt-4">
+            <p className="mt-5">
               <EmailLink
                 {...siteEmail}
-                className="font-display text-4xl leading-tight tracking-tight text-champagne underline decoration-champagne/30 decoration-1 underline-offset-[0.2em] transition-colors [overflow-wrap:anywhere] hover:decoration-champagne sm:text-6xl"
+                className="font-display text-4xl leading-tight tracking-tight text-champagne sm:text-7xl underline decoration-champagne/30 decoration-1 underline-offset-[0.2em] transition-colors [overflow-wrap:anywhere] hover:decoration-champagne"
               >
                 <EmailText {...siteEmail} />
               </EmailLink>
             </p>
           ) : null}
-          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+          <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
             <li>
               <a
                 href={siteContact.linkedin}
