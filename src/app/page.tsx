@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { AdventCandles } from "@/components/AdventCandles";
+import { YearStory } from "@/components/YearStory";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { EmailLink, EmailText } from "@/components/EmailLink";
@@ -14,10 +15,10 @@ import {
   ProjectStack,
   ProjectStatusLabel,
 } from "@/components/ProjectCard";
-import { nowItems } from "@/content/now";
 import { skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
 import { getAllProjects, type Project } from "@/lib/projects";
+import { getYearInReview } from "@/lib/year-in-review";
 import { rssAlternate, siteAvailability, siteContact, siteEmail, siteSeason } from "@/lib/site";
 
 /** The page's own alternates replace the layout's, so the feed is repeated here. */
@@ -30,8 +31,6 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   };
 }
-
-const focus = nowItems[0];
 
 /** A small label that names what follows: plain text, sentence case. */
 const label = "text-sm text-accent";
@@ -101,11 +100,7 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
 export default async function HomePage() {
   const [latestNote] = await getAllNotes();
   const projects = getAllProjects();
-  const progress = focus?.progress;
-  // e.g. "Home Inventory, milestone 6 of 8": the milestone being worked on.
-  const focusLine = progress
-    ? `${focus.summary.split(",")[0]}, milestone ${progress.done + 1} of ${progress.total}`
-    : "";
+  const story = getYearInReview();
 
   return (
     <>
@@ -180,43 +175,14 @@ export default async function HomePage() {
         </div>
 
         <Container>
-          <div className="relative flex flex-col gap-3 border-y border-border py-5 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+          <section
+            aria-labelledby="story-heading"
+            className="relative flex flex-col gap-8 border-y border-border py-7 sm:py-9 lg:flex-row lg:items-start lg:gap-16"
+          >
             {siteSeason === "christmas" ? <Snowbank /> : null}
-            {focus && progress ? (
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="text-text">Now</span>
-                {focus.href ? (
-                  <Link
-                    href={focus.href}
-                    className="-my-1 inline-flex min-h-6 items-center py-1 transition-colors hover:text-champagne"
-                  >
-                    {focusLine}
-                  </Link>
-                ) : (
-                  <span>{focusLine}</span>
-                )}
-                <span
-                  role="img"
-                  aria-label={`${progress.done} of ${progress.total} milestones done`}
-                  className="flex w-24 gap-1"
-                >
-                  {Array.from({ length: progress.total }, (_, index) => (
-                    <span
-                      key={index}
-                      className={`h-1.5 flex-1 rounded-full ${
-                        index < progress.done
-                          ? "bg-accent"
-                          : index === progress.done
-                            ? "bg-champagne"
-                            : "bg-accent/20"
-                      }`}
-                    />
-                  ))}
-                </span>
-              </p>
-            ) : null}
+            <YearStory heading={`${story.year} so far`} slides={story.slides} />
             {siteSeason === "christmas" ? <AdventCandles /> : null}
-          </div>
+          </section>
         </Container>
       </section>
 

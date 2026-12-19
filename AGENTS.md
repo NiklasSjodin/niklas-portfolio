@@ -146,8 +146,10 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - He refers to the site by what he sees. Common names and where they live:
   - **hero / intro** — top of the homepage, `src/app/page.tsx` (`#hero-heading`);
     headline and tagline from `site.ts`
-  - **intro strip** — the line under the intro: first Now item (with
-    milestone bar if it has `progress`) and, in season, the Advent candles
+  - **year story** (was the intro strip) — the "2026 so far" band under the
+    intro: Wrapped-style slides computed from content in
+    `src/lib/year-in-review.tsx`, played by `YearStory`; in season the
+    Advent candles sit beside it
   - **Selected work** — the project rows on the homepage (`#work`), every
     project from `projects.ts` in file order, image alternating sides
   - **facts box** — status, context, year, stack, role, outcome at the top of
