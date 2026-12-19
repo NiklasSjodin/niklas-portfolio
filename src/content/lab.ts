@@ -58,9 +58,9 @@ export const labEntries: readonly LabEntry[] = [
     title: "Smarter lighting with Home Assistant",
     topics: ["Home automation", "Home Assistant", "YAML", "Smart device integrations"],
     metaDescription:
-      "Automating household lighting with Home Assistant, using environmental conditions and predefined rules, so it adapts without manual interaction.",
+      "Home Assistant automations that turn selected lights on when it gets dark, using the sun integration and a few extra conditions.",
     summary:
-      "Automating household lighting based on environmental conditions and predefined rules. The goal is to create a more intelligent lighting setup that adapts to changing conditions without requiring manual interaction.",
+      "Home Assistant automations that turn selected lights on when it gets dark outside. They use the sun integration and a few extra conditions, so the lights come on when they are needed without anyone reaching for a switch.",
     status: "in-use",
     draft: false,
     images: [
@@ -77,7 +77,7 @@ export const labEntries: readonly LabEntry[] = [
       {
         heading: "The idea",
         content: [
-          "I wanted to make everyday lighting more context-aware. Rather than relying on fixed schedules or manual controls, I wanted the system to consider environmental conditions and other relevant inputs before activating selected lights.",
+          "I wanted lighting that reacts to what is actually happening, not to a fixed schedule or a switch. Before a light comes on, the automation checks whether it is dark outside and whether a few other conditions are met.",
         ],
       },
       {
@@ -122,14 +122,14 @@ export const labEntries: readonly LabEntry[] = [
       {
         heading: "The interesting part",
         content: [
-          "The interesting part isn't switching a light on or off. It's combining multiple conditions to make automations behave appropriately in different situations.",
+          "Switching a light on is the easy part. The work is in combining conditions so that each automation does the right thing in different situations.",
           "By separating triggering conditions from the actual actions, the automations become easier to understand, maintain and extend.",
         ],
       },
       {
         heading: "The result",
         content: [
-          "A more context-aware lighting setup that adapts to environmental conditions and reduces the need for manual interaction.",
+          "Selected lights come on by themselves when it gets dark, and the automations stay easy to read and change.",
         ],
       },
     ],
@@ -139,9 +139,9 @@ export const labEntries: readonly LabEntry[] = [
     title: "Building a smarter Home Assistant dashboard",
     topics: ["Home automation", "Home Assistant", "Mushroom", "Browser Mod"],
     metaDescription:
-      "A customized Home Assistant dashboard with compact controls, contextual popups and device integrations that make the smart home simpler to use.",
+      "A Home Assistant dashboard built with Mushroom cards and browser_mod: compact everyday controls up front, popups for the details.",
     summary:
-      "Customizing the Home Assistant interface to make everyday smart-home interactions simpler and more intuitive. Combining compact controls, contextual popups and device integrations to create a cleaner dashboard.",
+      "A Home Assistant dashboard built with Mushroom cards and browser_mod. The controls I use every day are compact and up front, and everything else opens in a popup, so the main view stays uncluttered.",
     status: "in-use",
     draft: false,
     images: [
@@ -159,8 +159,8 @@ export const labEntries: readonly LabEntry[] = [
         heading: "The idea",
         content: [
           "Home Assistant offers extensive control over connected devices, but having access to every entity doesn't necessarily make the interface easy to use.",
-          "I wanted a dashboard that prioritizes frequently used controls while keeping additional functionality accessible without overwhelming the main interface.",
-          "The goal was to make everyday interactions straightforward while maintaining the flexibility that makes Home Assistant so powerful.",
+          "I wanted a dashboard that prioritises frequently used controls while keeping additional functionality accessible without overwhelming the main interface.",
+          "Everyday things should be quick, without losing what makes Home Assistant flexible.",
         ],
       },
       {
@@ -210,7 +210,7 @@ export const labEntries: readonly LabEntry[] = [
       {
         heading: "The result",
         content: [
-          "A more streamlined smart-home interface that prioritizes frequently used controls and makes device interaction more accessible.",
+          "A cleaner dashboard: the controls I use most sit right on it, and the details are one popup away.",
         ],
       },
     ],

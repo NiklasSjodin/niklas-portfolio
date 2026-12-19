@@ -47,12 +47,12 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
   return (
     <li
       aria-labelledby={headingId}
-      className="group relative grid gap-7 py-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-center md:gap-12 md:py-14"
+      className="group relative grid gap-7 py-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:py-14"
     >
       {cover ? (
         <div
           className={`relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-surface ${
-            imageFirst ? "" : "md:order-last"
+            imageFirst ? "" : "lg:order-last"
           }`}
         >
           {/* A dark mat around every cover, so light screenshots sit as quietly as dark ones. */}
@@ -61,7 +61,7 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
               src={cover.src}
               alt=""
               fill
-              sizes="(min-width: 1024px) 36rem, (min-width: 768px) 55vw, 100vw"
+              sizes="(min-width: 1024px) 36rem, 100vw"
               className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
             />
           </div>

@@ -1,4 +1,4 @@
-export const siteUrl = "https://www.niklasjodin.se";
+export const siteUrl = "https://niklasjodin.se";
 
 export const siteName = "Niklas Sjödin";
 
