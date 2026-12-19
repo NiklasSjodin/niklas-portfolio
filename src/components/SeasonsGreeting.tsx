@@ -120,29 +120,32 @@ function SantaSleigh() {
  * A quiet closing band before the footer: a greeting over a row of fir trees
  * in the snow, in the site's colours.
  */
-export function SeasonsGreeting() {
+export function SeasonsGreeting({ compact = false }: { compact?: boolean }) {
   return (
-    <section aria-labelledby="seasons-greeting-heading" className="seasons-greeting seasonal relative overflow-hidden pt-16 sm:pt-20">
+    <section
+      aria-labelledby="seasons-greeting-heading"
+      className={`seasons-greeting seasonal relative overflow-hidden ${compact ? "pt-10 sm:pt-12" : "pt-16 sm:pt-20"}`}
+    >
       <Container className="relative text-center">
         <h2
           id="seasons-greeting-heading"
-          className="mx-auto max-w-2xl font-display text-4xl leading-[1.05] tracking-tight text-text text-balance sm:text-5xl"
+          className={`mx-auto max-w-2xl font-display leading-[1.05] tracking-tight text-text text-balance ${compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"}`}
         >
           Merry Christmas and a happy New Year.
         </h2>
-        <p className="mx-auto mt-5 max-w-md leading-relaxed text-text-muted">
+        <p className={`mx-auto max-w-md leading-relaxed text-text-muted ${compact ? "mt-3" : "mt-5"}`}>
           Thanks for stopping by this year. I hope the holidays bring you rest,
           good food and a few quiet evenings.
         </p>
       </Container>
 
-      <div className="relative mt-6">
+      <div className={`relative ${compact ? "mt-2" : "mt-6"}`}>
         <SantaSleigh />
         <svg
           aria-hidden
           viewBox={`0 0 ${width} ${height}`}
           preserveAspectRatio="xMidYMax slice"
-          className="block h-36 w-full sm:h-44"
+          className={`block w-full ${compact ? "h-24 sm:h-28" : "h-36 sm:h-44"}`}
         >
           {stars.map((star, index) => (
             <circle

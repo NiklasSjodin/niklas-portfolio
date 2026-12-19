@@ -81,6 +81,8 @@ async function LabArticle({ params }: Pick<PageProps<"/lab/[slug]">, "params">) 
   }
 
   const next = nextAfter(getLabEntries().filter(hasLabPage), entry.slug);
+  // The cover opens the page on linen, so the work shows on the first screen.
+  const [cover, ...moreImages] = entry.images ?? [];
 
   return (
     <>
@@ -116,16 +118,18 @@ async function LabArticle({ params }: Pick<PageProps<"/lab/[slug]">, "params">) 
               </p>
 
               <ProjectStack stack={entry.topics} className="mt-6" />
+
+              {cover ? <ProjectFigure image={cover} priority className="mt-10" /> : null}
             </div>
           </Container>
         </header>
 
         <Container className="pt-14 pb-20 sm:pt-20 sm:pb-28">
           <div className="max-w-3xl">
-            {entry.images && entry.images.length > 0 ? (
+            {moreImages.length > 0 ? (
               <div className="space-y-10">
-                {entry.images.map((image, position) => (
-                  <ProjectFigure key={image.src} image={image} priority={position === 0} />
+                {moreImages.map((image) => (
+                  <ProjectFigure key={image.src} image={image} />
                 ))}
               </div>
             ) : null}

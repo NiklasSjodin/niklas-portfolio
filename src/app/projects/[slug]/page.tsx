@@ -97,11 +97,13 @@ async function ProjectArticle({
   }
 
   const next = nextAfter(getAllProjects(), project.slug);
+  // The cover opens the page on linen, so the work shows on the first screen.
+  const [cover, ...moreImages] = project.images ?? [];
 
   return (
     <>
       <article aria-labelledby={titleId}>
-        {/* The headline and the facts box on linen; the write-up on ink. */}
+        {/* The headline, cover and facts box on linen; the write-up on ink. */}
         {/* The back link stays on ink, clear of the string of lights in season. */}
         <Container className="pt-10 pb-8 sm:pt-12">
           <BackToProjects />
@@ -129,6 +131,8 @@ async function ProjectArticle({
                 <ProjectSeasonalNote text={project.seasonal} className="mt-5 max-w-2xl" />
               ) : null}
 
+              {cover ? <ProjectFigure image={cover} priority className="mt-10" /> : null}
+
               <ProjectFacts project={project} />
             </div>
           </Container>
@@ -136,10 +140,10 @@ async function ProjectArticle({
 
         <Container className="pt-14 pb-20 sm:pt-20 sm:pb-28">
           <div className="max-w-3xl">
-            {project.images && project.images.length > 0 ? (
+            {moreImages.length > 0 ? (
               <div className="space-y-10">
-                {project.images.map((image, position) => (
-                  <ProjectFigure key={image.src} image={image} priority={position === 0} />
+                {moreImages.map((image) => (
+                  <ProjectFigure key={image.src} image={image} />
                 ))}
               </div>
             ) : null}
@@ -214,7 +218,7 @@ function ProjectFacts({ project }: { project: Project }) {
   const value = "mt-2 text-text";
 
   return (
-    <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-[auto_auto_auto_1fr] sm:gap-x-10">
+    <dl className="mt-10 grid grid-cols-3 gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-[auto_auto_auto_1fr] sm:gap-x-10">
       <div>
         <dt className={term}>Year</dt>
         <dd className={value}>{project.year}</dd>
@@ -227,20 +231,20 @@ function ProjectFacts({ project }: { project: Project }) {
         <dt className={term}>Status</dt>
         <dd className={value}>{projectStatusLabels[project.status]}</dd>
       </div>
-      <div className="col-span-2 sm:col-span-1">
+      <div className="col-span-3 sm:col-span-1">
         <dt className={term}>Stack</dt>
         <dd className="mt-2.5">
           <ProjectStack stack={project.stack} />
         </dd>
       </div>
       {project.role ? (
-        <div className="col-span-2 sm:col-span-4">
+        <div className="col-span-3 sm:col-span-4">
           <dt className={term}>My role</dt>
           <dd className={value}>{project.role}</dd>
         </div>
       ) : null}
       {project.outcome ? (
-        <div className="col-span-2 sm:col-span-4">
+        <div className="col-span-3 sm:col-span-4">
           <dt className={term}>Outcome</dt>
           <dd className={value}>{project.outcome}</dd>
         </div>

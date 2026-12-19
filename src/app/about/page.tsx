@@ -75,8 +75,7 @@ export default function AboutPage() {
             </h1>
             <div className="mt-10 max-w-2xl space-y-6 text-lg leading-relaxed text-text-muted">
               <p>
-                I&rsquo;m{" "}
-                <span className="text-text">Niklas</span>, a software engineer
+                I&rsquo;m Niklas, a software engineer
                 focused on backend development and integrations in the .NET
                 ecosystem. I like understanding how systems fit together and
                 making them reliable, observable and simple to run.
@@ -90,14 +89,14 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <figure className="m-0 w-full max-w-44 sm:max-w-56 md:max-w-none">
+          <figure className="m-0 w-full max-w-[14rem] sm:max-w-sm md:max-w-none">
             <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-surface">
               <Image
                 src="/niklas.jpg"
                 alt="Portrait of Niklas Sjödin"
                 fill
                 priority
-                sizes="(min-width: 1024px) 20rem, (min-width: 768px) 18rem, (min-width: 640px) 14rem, 11rem"
+                sizes="(min-width: 1024px) 20rem, (min-width: 768px) 18rem, (min-width: 640px) 24rem, 14rem"
                 className="object-cover"
               />
             </div>
@@ -158,55 +157,50 @@ export default function AboutPage() {
       </Section>
 
       <Section ariaLabelledBy="more-heading">
-        <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-20">
-          <div className="md:sticky md:top-28 md:self-start">
-            <h2
-              id="more-heading"
-              className="font-display text-4xl leading-none tracking-[-0.03em] text-text text-balance sm:text-5xl"
-            >
-              A little more about me
-            </h2>
-            <p className="mt-5 max-w-sm text-lg leading-relaxed text-text-muted">
-              When I’m not working with code, you’ll probably find me doing one
-              of a few things.
-            </p>
-          </div>
-
-          <ul className="border-t border-border">
-            {interests.map((interest, position) => {
-              const Icon = interest.icon;
-              const headingId = `interest-${position}`;
-
-              return (
-                <li
-                  key={interest.title}
-                  className="grid grid-cols-[auto_1fr] gap-6 border-b border-border py-10 sm:gap-8 sm:py-12"
-                >
-                  <span className="flex size-14 items-center justify-center rounded-full border border-border bg-surface text-accent">
-                    <Icon aria-hidden size={24} strokeWidth={1.5} />
-                  </span>
-                  <div>
-                    <h3
-                      id={headingId}
-                      className="font-display text-2xl text-text sm:text-3xl"
-                    >
-                      {interest.title}
-                    </h3>
-                    <p className="mt-4 text-lg leading-relaxed text-text-muted">
-                      {interest.body}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+        <div className="max-w-2xl">
+          <h2
+            id="more-heading"
+            className="font-display text-4xl leading-none tracking-[-0.03em] text-text text-balance sm:text-5xl"
+          >
+            A little more about me
+          </h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-text-muted">
+            When I’m not working with code, you’ll probably find me doing one
+            of a few things.
+          </p>
         </div>
+
+        <ul className="mt-12 grid border-t border-border lg:grid-cols-3 lg:gap-12 lg:border-t-0">
+          {interests.map((interest, position) => {
+            const Icon = interest.icon;
+            const headingId = `interest-${position}`;
+
+            return (
+              <li
+                key={interest.title}
+                className="grid grid-cols-[auto_1fr] gap-6 border-b border-border py-10 sm:gap-8 lg:block lg:border-t lg:border-b-0 lg:py-0 lg:pt-8"
+              >
+                <span className="flex size-14 items-center justify-center rounded-full border border-border bg-surface text-accent">
+                  <Icon aria-hidden size={24} strokeWidth={1.5} />
+                </span>
+                <div className="lg:mt-6">
+                  <h3
+                    id={headingId}
+                    className="font-display text-2xl text-text sm:text-3xl"
+                  >
+                    {interest.title}
+                  </h3>
+                  <p className="mt-4 text-lg leading-relaxed text-text-muted">
+                    {interest.body}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </Section>
 
-      <Section
-        ariaLabelledBy="curiosity-heading"
-        className="border-t border-border"
-      >
+      <Section ariaLabelledBy="curiosity-heading" className="band band-linen">
         <div className="max-w-3xl">
           <h2
             id="curiosity-heading"

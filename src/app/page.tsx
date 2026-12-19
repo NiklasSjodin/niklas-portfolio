@@ -48,7 +48,7 @@ export default async function HomePage() {
                 </h1>
                 <p className="mt-8 max-w-xl text-lg leading-relaxed text-text-muted sm:text-xl sm:leading-relaxed">
                   Most of my days involve building backend services, APIs and
-                  integrations with <span className="text-text">C# and .NET</span>.
+                  integrations with C# and .NET.
                   Outside work, I build personal tools, experiment with automation
                   and occasionally take ice cream ratings more seriously than
                   necessary.

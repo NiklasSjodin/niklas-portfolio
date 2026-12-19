@@ -101,7 +101,7 @@ export function ContactBand({
 
   return (
     <>
-      {christmas && greeting === "before" ? <SeasonsGreeting /> : null}
+      {christmas && greeting === "before" ? <SeasonsGreeting compact={compact} /> : null}
       <section aria-labelledby={id} className={`band band-accent ${sectionClassName}`}>
         {compact ? (
           <Container className="flex flex-col gap-6 py-12 sm:py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
@@ -130,7 +130,7 @@ export function ContactBand({
           </Container>
         )}
       </section>
-      {christmas && greeting === "after" ? <SeasonsGreeting /> : null}
+      {christmas && greeting === "after" ? <SeasonsGreeting compact={compact} /> : null}
     </>
   );
 }

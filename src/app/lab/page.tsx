@@ -46,7 +46,7 @@ export default function LabPage() {
         {entries.length > 0 ? (
           <div className="band band-linen">
             <Container className="py-14 sm:py-20">
-              <ul className="grid gap-4 sm:grid-cols-2">
+              <ul>
                 {entries.map((entry) => (
                   <LabCard key={entry.slug} entry={entry} />
                 ))}
