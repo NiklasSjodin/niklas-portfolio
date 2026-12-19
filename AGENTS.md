@@ -97,11 +97,12 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - Two strong colours and one accent: spruce ink (`background`, `surface`) and
   `linen` (`linen-ink` for text on it), with saffron `accent` kept to about a
   tenth of the page (buttons, links, the current story segment). `accent` is
-  for text on ink; on linen use `accent-deep`. `berry` is a Christmas red
+  for text and fills on spruce. On linen, links and buttons use the linen ink and
+  saffron only underlines (handled in `.band-linen`). `berry` is a Christmas red
   for the seasonal art only (Santa, the red bulbs, the In season dot), never
   for everyday UI. Seasonal art uses `linen` for its warm light.
 - Colours only from the tokens in `globals.css`: `background`, `surface`,
-  `linen`, `linen-ink`, `accent`, `accent-deep`, `berry`, `text`, `text-muted`,
+  `linen`, `linen-ink`, `accent`, `berry`, `text`, `text-muted`,
   `border`, `ring`.
   Use them as Tailwind classes (`bg-surface`, `text-accent`). No raw hex in
   components (the share image is the exception: it can't read CSS).

@@ -43,7 +43,7 @@ export function LabCard({ entry }: { entry: LabEntry }) {
       <ProjectStack stack={entry.topics} className="mt-5" />
       {linked ? (
         <p aria-hidden className="mt-auto pt-6 text-sm">
-          <span className="font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors group-hover:decoration-accent">
+          <span className="font-medium text-accent underline decoration-[color:var(--saffron)] decoration-4 underline-offset-4 transition-colors group-hover:decoration-current">
             Read more
           </span>
         </p>

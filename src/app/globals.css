@@ -5,17 +5,18 @@
      Spruce ink and linen carry the page and alternate in the bands; saffron
      is the accent, kept to about a tenth of the page: buttons, links, the
      current story segment and one saffron block per page. Warm yellow against
-     cold spruce, like the saffron buns of a Swedish December.
+     a muted spruce green, like the saffron buns of a Swedish December.
      Everything else colourful comes from the screenshots. */
-  --background: #151a18;
-  --surface: #202925;
+  --background: #13201a;
+  --surface: #1d2e26;
   --text: #f0eee7;
   --linen: #ece4d6;
   --linen-ink: #2c1f18;
-  /* Reads as text on ink (9.7:1) and as a fill under ink text; on linen use
-     --accent-deep, a brown-gold (4.7:1), since bright yellow vanishes there. */
-  --accent: #f2b632;
-  --accent-deep: #8a5a00;
+  /* Reads as text on spruce (9.3:1) and as a fill under spruce text. Bright
+     yellow can't be read as text on linen, so there saffron only underlines
+     and links and buttons use the linen ink: see .band-linen. */
+  --saffron: #f2b632;
+  --accent: var(--saffron);
   /* Christmas red, for the seasonal art only: Santa, the reindeer's nose, the
      red bulbs and the In season dot. Not part of the everyday palette. */
   --berry: #b0244f;
@@ -28,7 +29,6 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --color-accent-deep: var(--accent-deep);
   --color-linen: var(--linen);
   --color-linen-ink: var(--linen-ink);
   --color-berry: var(--berry);
@@ -56,13 +56,24 @@
 .band-linen {
   --band-bg: var(--linen);
   --band-ink: var(--linen-ink);
-  --band-accent: var(--accent-deep);
+  --band-accent: var(--saffron);
   /* The site tokens follow the band, so ordinary components (chips, figures,
-     buttons, links) read correctly on linen without their own variants. */
+     buttons, links) read correctly on linen without their own variants.
+     The accent becomes the linen ink: buttons and link text go dark. */
   --background: var(--linen);
   --surface: color-mix(in srgb, var(--linen-ink) 6%, var(--linen));
   --text: var(--linen-ink);
-  --accent: var(--accent-deep);
+  --accent: var(--linen-ink);
+}
+/* On linen every link is ink text with a thick saffron underline, so saffron
+   still marks the links. Outside a layer on purpose: it wins over the
+   utilities' own decoration colours. */
+.band-linen a {
+  text-decoration-color: var(--saffron);
+  text-decoration-thickness: 4px;
+}
+.band-linen a:hover {
+  text-decoration-color: currentColor;
 }
 /* The ink slide of the story card sits on the surface, so it stands out from the page. */
 .band-surface {
