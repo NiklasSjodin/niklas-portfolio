@@ -75,8 +75,11 @@ export default async function HomePage() {
                 ) : null}
               </div>
 
+              {/* Announced as a carousel, so screen reader users know the
+                  buttons under the card step through slides. */}
               <section
                 aria-labelledby="story-heading"
+                aria-roledescription="carousel"
                 className="w-full max-w-[14rem] justify-self-start sm:max-w-sm lg:max-w-none lg:justify-self-center"
               >
                 <YearStory heading={`${story.year} so far`} name={siteName} slides={story.slides} />
