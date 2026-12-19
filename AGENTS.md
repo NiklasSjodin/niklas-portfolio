@@ -94,7 +94,9 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 ## Design rules
 
 - Colours only from the tokens in `globals.css`: `background`, `surface`,
-  `accent` (sage), `champagne`, `berry`, `text`, `text-muted`, `border`, `ring`.
+  `moss` (section band), `accent` (sage), `champagne`, `berry`, `fjord`,
+  `heather`, `text`, `text-muted`, `border`, `ring`. Fjord always means a
+  work project and heather a personal one; don't use them decoratively.
   Use them as Tailwind classes (`bg-surface`, `text-champagne`). No raw hex in
   components (the share image is the exception: it can't read CSS).
 - Dark theme only. Layout width comes from `Container` (`max-w-5xl`) and

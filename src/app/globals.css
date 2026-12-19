@@ -6,6 +6,16 @@
   --accent: #849d88;
   --champagne: #d8c6a0;
   --berry: #a3524a;
+  /*
+   * Three colours matched to the palette above, muted like champagne:
+   * fjord (200°) is the cool counterpart to champagne and splits berry's
+   * complement; heather (310°) is sage's complement; moss (150°) is a tone
+   * between background and surface for quiet section bands.
+   * Fjord marks work projects, heather personal ones.
+   */
+  --fjord: #90b7cb;
+  --heather: #cda2c6;
+  --moss: #1d2521;
   --text: #f0eee7;
   --text-muted: color-mix(in srgb, var(--text) 68%, transparent);
   --border: color-mix(in srgb, var(--accent) 28%, transparent);
@@ -18,6 +28,9 @@
   --color-accent: var(--accent);
   --color-champagne: var(--champagne);
   --color-berry: var(--berry);
+  --color-fjord: var(--fjord);
+  --color-heather: var(--heather);
+  --color-moss: var(--moss);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-border: var(--border);

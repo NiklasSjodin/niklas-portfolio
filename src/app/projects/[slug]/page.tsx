@@ -9,6 +9,7 @@ import {
   ProjectSeasonalNote,
   ProjectStatusLabel,
   ProjectStack,
+  projectContextText,
 } from "@/components/ProjectCard";
 import { ProjectFigure } from "@/components/ProjectFigure";
 import { NextItem, nextAfter } from "@/components/NextItem";
@@ -211,7 +212,9 @@ function ProjectFacts({ project }: { project: Project }) {
       </div>
       <div>
         <dt className={term}>Type</dt>
-        <dd className={value}>{projectContextLabels[project.context]}</dd>
+        <dd className={`mt-2 ${projectContextText[project.context]}`}>
+          {projectContextLabels[project.context]}
+        </dd>
       </div>
       <div>
         <dt className={term}>Status</dt>

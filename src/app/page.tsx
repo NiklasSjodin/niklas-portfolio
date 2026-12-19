@@ -8,7 +8,11 @@ import { Container } from "@/components/Container";
 import { EmailLink, EmailText } from "@/components/EmailLink";
 import { SeasonsGreeting } from "@/components/SeasonsGreeting";
 import { Snowbank, Snowfall } from "@/components/Snowfall";
-import { ProjectSeasonalBadge, ProjectSeasonalNote } from "@/components/ProjectCard";
+import {
+  ProjectSeasonalBadge,
+  ProjectSeasonalNote,
+  projectContextText,
+} from "@/components/ProjectCard";
 import { nowItems } from "@/content/now";
 import { principles, skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
@@ -42,11 +46,25 @@ const textLink =
   "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne";
 const sectionHeading = "font-display text-5xl leading-none tracking-tight text-text sm:text-6xl";
 
-/** "Work · 2026", plus "In progress" when it isn't finished. */
-function projectLabel(project: Project) {
-  const parts = [projectContextLabels[project.context], String(project.year)];
-  if (project.status !== "completed") parts.push(projectStatusLabels[project.status]);
-  return parts.join(" · ");
+/**
+ * "Work · 2026", plus "In progress" when it isn't finished. The context takes
+ * its colour (fjord or heather); year and status stay muted.
+ */
+function ProjectLabel({ project, stackStatus = false }: { project: Project; stackStatus?: boolean }) {
+  return (
+    <span className="text-sm text-text-muted">
+      <span className={projectContextText[project.context]}>
+        {projectContextLabels[project.context]}
+      </span>{" "}
+      · {project.year}
+      {project.status !== "completed" ? (
+        <span className={stackStatus ? "md:block" : undefined}>
+          {" "}
+          · {projectStatusLabels[project.status]}
+        </span>
+      ) : null}
+    </span>
+  );
 }
 
 /** The answers a recruiter scans for. Facts without a value are left out. */
@@ -100,7 +118,7 @@ function FeaturedProject({ project }: { project: Project }) {
 
       <div className="min-w-0">
         <p className="flex flex-wrap items-center gap-3">
-          <span className={label}>{projectLabel(project)}</span>
+          <ProjectLabel project={project} />
           {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
         </p>
         <h3
@@ -153,12 +171,7 @@ function FeaturedProject({ project }: { project: Project }) {
 function ProjectRow({ project }: { project: Project }) {
   return (
     <li className="group relative grid gap-x-6 gap-y-1.5 py-5 md:grid-cols-[9.5rem_11rem_minmax(0,1fr)_10rem_1rem] md:items-baseline">
-      <span className={label}>
-        {projectContextLabels[project.context]} · {project.year}
-        {project.status !== "completed" ? (
-          <span className="md:block"> · {projectStatusLabels[project.status]}</span>
-        ) : null}
-      </span>
+      <ProjectLabel project={project} stackStatus />
       <h3 className="font-display text-3xl leading-tight tracking-tight text-text transition-colors group-hover:text-champagne">
         <Link
           href={`/projects/${project.slug}`}
@@ -340,7 +353,7 @@ export default async function HomePage() {
       ) : null}
 
       {/* How I work */}
-      <section aria-labelledby="how-heading" className="border-t border-border py-16 sm:py-24">
+      <section aria-labelledby="how-heading" className="bg-moss py-16 sm:py-24">
         <Container>
           <h2 id="how-heading" className={sectionHeading}>
             How I work

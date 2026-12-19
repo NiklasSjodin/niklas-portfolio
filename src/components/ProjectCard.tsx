@@ -14,10 +14,23 @@ export function ProjectStatusLabel({ status }: { status: ProjectStatus }) {
   );
 }
 
-/** "Work" or "Personal", as a small outlined badge. */
+/** Work is fjord, personal is heather, wherever a project's context is shown. */
+export const projectContextText: Record<ProjectContext, string> = {
+  work: "text-fjord",
+  personal: "text-heather",
+};
+
+const projectContextBorder: Record<ProjectContext, string> = {
+  work: "border-fjord/50",
+  personal: "border-heather/50",
+};
+
+/** "Work" or "Personal", as a small outlined badge in its context colour. */
 export function ProjectContextBadge({ context }: { context: ProjectContext }) {
   return (
-    <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-text-muted">
+    <span
+      className={`rounded-full border px-2.5 py-0.5 text-xs ${projectContextBorder[context]} ${projectContextText[context]}`}
+    >
       {projectContextLabels[context]}
     </span>
   );
