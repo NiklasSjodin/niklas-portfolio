@@ -1,7 +1,7 @@
 import type { ProjectImage } from "@/types/project";
 
 /**
- * Lab: smaller experiments that don't need a full case study.
+ * Lab: smaller experiments that don’t need a full case study.
  *
  * An entry with `sections` gets its own page at `/lab/<slug>`, and its card on
  * `/lab` links there. Entries with `draft: true` are outlines: they show while
@@ -87,7 +87,7 @@ export const labEntries: readonly LabEntry[] = [
           "The setup considers:",
           {
             items: [
-              { label: "Environmental conditions", text: "Whether it's dark outside." },
+              { label: "Environmental conditions", text: "Whether it’s dark outside." },
               {
                 label: "Time of day",
                 text: "Using the sun integration to determine appropriate lighting periods.",
@@ -158,7 +158,7 @@ export const labEntries: readonly LabEntry[] = [
       {
         heading: "The idea",
         content: [
-          "Home Assistant offers extensive control over connected devices, but having access to every entity doesn't necessarily make the interface easy to use.",
+          "Home Assistant offers extensive control over connected devices, but having access to every entity doesn’t necessarily make the interface easy to use.",
           "I wanted a dashboard that prioritises frequently used controls while keeping additional functionality accessible without overwhelming the main interface.",
           "Everyday things should be quick, without losing what makes Home Assistant flexible.",
         ],
@@ -166,7 +166,7 @@ export const labEntries: readonly LabEntry[] = [
       {
         heading: "The implementation",
         content: [
-          "I've been using Mushroom components to create compact and consistent controls for household lighting.",
+          "I’ve been using Mushroom components to create compact and consistent controls for household lighting.",
           "One example is combining Mushroom light chips with browser_mod to provide quick access to controls and more detailed interactions through popups.",
           "This creates two levels of interaction:",
           {

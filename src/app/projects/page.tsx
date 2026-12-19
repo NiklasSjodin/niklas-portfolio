@@ -37,7 +37,7 @@ export default function ProjectsPage() {
           Projects
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-text-muted">
-          Things I&apos;ve built, at work and in my own time. Each entry is a
+          Things I&rsquo;ve built, at work and in my own time. Each entry is a
           short account of what it is, how it is built and where it stands.
         </p>
         {hasSamples ? (

@@ -91,7 +91,7 @@ export function AdventCandles() {
           })}
         </span>
       </span>
-      {line ? <span className="whitespace-nowrap">{line}</span> : null}
+      {line ? <span>{line}</span> : null}
     </p>
   );
 }

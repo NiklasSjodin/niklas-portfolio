@@ -153,6 +153,14 @@ html[data-season="off"] .seasonal {
   display: none;
 }
 
+/* On short screens (a phone held sideways) the lights would hang over the
+   little room there is, so they stay packed away. */
+@media (max-height: 500px) {
+  .holiday-lights {
+    display: none;
+  }
+}
+
 /* Text shown instead of a seasonal version outside the season window. */
 .unseasonal {
   display: none;

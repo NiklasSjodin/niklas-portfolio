@@ -7,7 +7,7 @@ export function generateMetadata(): Metadata {
   return {
     title: "Lab",
     description:
-      "Smaller experiments by Niklas Sjödin: automation, self-hosting, scripts and small tools that don't need a full case study.",
+      "Smaller experiments by Niklas Sjödin: automation, self-hosting, scripts and small tools that don’t need a full case study.",
     alternates: { canonical: "/lab" },
     // An empty Lab is a thin page; keep it out of search until an entry is published.
     robots: getLabEntries().length === 0 ? { index: false, follow: true } : undefined,
@@ -31,7 +31,7 @@ export default function LabPage() {
           Lab
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-text-muted">
-          A place for smaller experiments and things that don&apos;t need a
+          A place for smaller experiments and things that don&rsquo;t need a
           full case study.
         </p>
         {hasDrafts ? (

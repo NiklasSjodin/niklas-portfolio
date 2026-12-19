@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Backend Engineer (C# / .NET)`,
+    default: `${siteName} · Backend engineer, C# / .NET`,
     template: `%s · ${siteName}`,
   },
   description: siteDescription,

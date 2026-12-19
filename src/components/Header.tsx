@@ -72,7 +72,9 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
+      // On short screens (a phone held sideways) the header scrolls away instead of
+      // staying pinned, so it doesn't take a fifth of the screen.
+      className={`sticky top-0 z-40 transition-colors duration-300 [@media(max-height:500px)]:static ${
         blendWithPage
           ? "bg-transparent"
           : "border-b border-border/80 bg-background/80 backdrop-blur-md"
