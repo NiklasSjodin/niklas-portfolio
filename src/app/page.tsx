@@ -358,7 +358,7 @@ export default async function HomePage() {
           <h2 id="how-heading" className={sectionHeading}>
             How I work
           </h2>
-          <ol className="mt-10 grid border-t border-border md:grid-cols-3">
+          <ul className="mt-10 grid border-t border-border md:grid-cols-3">
             {principles.map((principle, index) => (
               <li
                 key={principle.title}
@@ -366,10 +366,7 @@ export default async function HomePage() {
                   index > 0 ? "border-t border-border md:border-t-0 md:border-l md:pl-7" : ""
                 }`}
               >
-                <span aria-hidden className="font-mono text-xs text-accent">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 font-display text-3xl leading-tight tracking-tight text-text">
+                <h3 className="font-display text-3xl leading-tight tracking-tight text-text">
                   {principle.title}
                 </h3>
                 <p className="mt-3 leading-relaxed text-text-muted">{principle.body}</p>
@@ -383,7 +380,7 @@ export default async function HomePage() {
                 ) : null}
               </li>
             ))}
-          </ol>
+          </ul>
 
           <dl className="mt-8 grid gap-x-8 gap-y-2 sm:grid-cols-[8rem_1fr]">
             {skillGroups.map((group, index) => (
