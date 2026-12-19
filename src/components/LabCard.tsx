@@ -36,7 +36,7 @@ export function LabCard({ entry }: { entry: LabEntry }) {
           {linked ? (
             <Link
               href={`/lab/${entry.slug}`}
-              className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
+              className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[color:var(--band-ink,var(--ring))]"
             >
               {entry.title}
             </Link>

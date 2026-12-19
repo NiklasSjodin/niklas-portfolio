@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Container } from "@/components/Container";
 import { HolidayLights } from "@/components/HolidayLights";
 import { SnowToggle } from "@/components/SnowToggle";
@@ -36,11 +36,14 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   // At the top of every page the header blends in; the border and backdrop
   // appear once the page scrolls or the mobile menu opens.
   const blendWithPage = !open && !scrolled;
-  // The snow only falls on the homepage hero, so its button lives there too.
-  const showSnowToggle = season === "christmas" && pathname === "/";
+  // The lights and the greeting are on every page, and the snow button also
+  // stills them, so it is on every page too (WCAG 2.2.2: moving content needs
+  // a way to stop it).
+  const showSnowToggle = season === "christmas";
   // The string of lights hangs under the header on every page.
   const showLights = season === "christmas" && !open && !scrolled;
 
@@ -63,6 +66,9 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        // The menu unmounts on close; without this a focused menu link would
+        // drop keyboard focus back to the top of the page.
+        menuButtonRef.current?.focus();
       }
     };
 
@@ -114,6 +120,7 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
           {showSnowToggle ? <SnowToggle /> : null}
 
           <button
+            ref={menuButtonRef}
             type="button"
             className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden"
             aria-expanded={open}
