@@ -189,7 +189,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     role: "Idea, design and development",
     outcome:
-      "In use. Anyone in the organization can install it with one command from the internal package feed, and the hosted team site is live behind sign-in.",
+      "In use. Anyone in the organization can install it as an app from the Company Portal, or with one command from the internal package feed, and the hosted team site is live behind sign-in.",
     sample: false,
     tags: ["dotnet", "csharp", "javascript", "azure-devops", "privacy"],
     stack: ["C#", ".NET", "JavaScript", "Azure DevOps"],
@@ -206,7 +206,7 @@ export const projects: readonly Project[] = [
     sections: [
       {
         heading: "What it does",
-        body: "Spotify Wrapped and GitHub Wrapped make a year of activity fun to look back on. DevOps Wrapped does the same for Azure DevOps. A command-line tool signs in with the developer's existing credentials and collects their own commits, pull requests, pipeline runs and work items for the year, across every repository they can access. Then it opens a story in the browser.\n\nThe story runs through about 13 slides: total commits and the best month, the first commit of the year, a code clock with night-owl and early-bird counts, the longest streak (weekends forgiven), the biggest day, the home repository, pull requests and median time to merge, the PR buddy you swapped the most reviews with, and pipelines and work items. Slides without data hide themselves. It ends with a developer personality chosen from the patterns above, such as Night Owl, Rapid Merger or Steady Shipper.",
+        body: "Spotify Wrapped and GitHub Wrapped make a year of activity fun to look back on. DevOps Wrapped does the same for Azure DevOps. The tool signs in with the developer's existing credentials and collects their own commits, pull requests, pipeline runs and work items for the year, across every repository they can access. Then it opens a story in the browser.\n\nThe story runs through about 13 slides: total commits and the best month, the first commit of the year, a code clock with night-owl and early-bird counts, the longest streak (weekends forgiven), the biggest day, the home repository, pull requests and median time to merge, the PR buddy you swapped the most reviews with, and pipelines and work items. Slides without data hide themselves. It ends with a developer personality chosen from the patterns above, such as Night Owl, Rapid Merger or Steady Shipper.",
       },
       {
         heading: "Cards worth sharing",
@@ -234,11 +234,11 @@ export const projects: readonly Project[] = [
       },
       {
         heading: "How it is built",
-        body: "The fetcher is a C# command-line tool on .NET 8, shipped as a dotnet tool. It calls the Azure DevOps REST APIs for Git, pull requests, builds, work items and identities, and serves the web page from files embedded in the tool on a localhost-only HTTP listener.\n\nThe front end is plain HTML, CSS and JavaScript with no framework. All statistics, wording and the personality are computed in the browser from the raw data, so the copy can change without fetching again. Fonts are bundled, so the page makes no third-party requests, and cards are exported with an HTML-to-image library.\n\nThe hosted version runs on Azure Static Web Apps with Entra ID sign-in, role-based access by invitation and a strict Content Security Policy. An Azure DevOps pipeline packs the tool and publishes it to a private package feed, so anyone in the organization can install it with one command.",
+        body: "The fetcher is a C# command-line tool on .NET 8, shipped as a dotnet tool. It calls the Azure DevOps REST APIs for Git, pull requests, builds, work items and identities, and serves the web page from files embedded in the tool on a localhost-only HTTP listener.\n\nThe front end is plain HTML, CSS and JavaScript with no framework. All statistics, wording and the personality are computed in the browser from the raw data, so the copy can change without fetching again. Fonts are bundled, so the page makes no third-party requests, and cards are exported with an HTML-to-image library.\n\nThe hosted version runs on Azure Static Web Apps with Entra ID sign-in, role-based access by invitation and a strict Content Security Policy. Anyone in the organization can install it as an app from the Company Portal, with no terminal needed. An Azure DevOps pipeline also packs the tool and publishes it to a private package feed, so it can still be installed with one command.",
       },
       {
         heading: "Where it stands",
-        body: "Version 1 is done and in use, now at 1.0.4, with a user guide covering setup, troubleshooting and common questions. The hosted team site is live behind sign-in. Releases since launch have fixed what real use turned up: layout clipping, a people picker that needed to scroll, and install problems on a colleague's machine.\n\nNext year's list includes a year-over-year comparison, top collaborators, a languages slide and a team quiz. Still to check: macOS and Linux, and an install on a completely clean machine. The code is internal, so there is no public repository.",
+        body: "Version 1 is done and in use, now at 1.0.4 and available to everyone in the organization as an app in the Company Portal, with a user guide covering setup, troubleshooting and common questions. The hosted team site is live behind sign-in. Releases since launch have fixed what real use turned up: layout clipping, a people picker that needed to scroll, and install problems on a colleague's machine.\n\nNext year's list includes a year-over-year comparison, top collaborators, a languages slide and a team quiz. Still to check: macOS and Linux, and an install on a completely clean machine. The code is internal, so there is no public repository.",
       },
     ],
   },
