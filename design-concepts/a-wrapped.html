@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A · 2026, wrapped · Niklas Sjödin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #17201b;
+    --ground-2: #1f2a24;
+    --sage: #8fa892;
+    --champagne: #e2cfa4;
+    --berry: #b0564d;
+    --frost: #bccfd8;
+    --paper: #f3efe6;
+    --ink: #17201b;
+    --muted: color-mix(in srgb, var(--paper) 66%, transparent);
+    --line: color-mix(in srgb, var(--paper) 14%, transparent);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ground);
+    color: var(--paper);
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-optical-sizing: auto;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Header */
+  header { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; }
+  .mark { font-weight: 700; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.02em; }
+  nav ul { display: flex; gap: 1.6rem; list-style: none; padding: 0; }
+  nav a { text-decoration: none; color: var(--muted); font-size: .95rem; padding: .25rem 0; }
+  nav a:hover { color: var(--paper); }
+  @media (max-width: 640px) { nav ul { gap: 1rem; } nav li:nth-child(n+3) { display: none; } }
+
+  /* Intro */
+  .intro { padding: 3.5rem 0 2rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
+  .intro h1 {
+    font-size: clamp(3.6rem, 11vw, 9.5rem);
+    line-height: .86;
+    font-weight: 800;
+    font-stretch: 78%;
+    letter-spacing: -0.03em;
+  }
+  .intro h1 span { display: block; color: var(--champagne); }
+  .intro p { max-width: 26rem; color: var(--muted); font-size: 1.1rem; }
+  .intro p strong { color: var(--paper); font-weight: 500; }
+  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; } }
+
+  /* The story deck */
+  .deck-head { display: flex; justify-content: space-between; align-items: center; margin-top: 2.5rem; }
+  .deck-head p { color: var(--muted); font-size: .95rem; }
+  .deck-controls { display: flex; gap: .5rem; }
+  .deck-controls button {
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    background: transparent; color: var(--paper); border: 1px solid var(--line);
+    font: inherit; font-size: 1.2rem; cursor: pointer;
+  }
+  .deck-controls button:hover { background: var(--ground-2); }
+  .progress { display: flex; gap: .35rem; margin-top: 1rem; }
+  .progress span { flex: 1; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .progress span i { display: block; height: 100%; width: 0; background: var(--paper); transition: width .4s ease; }
+  .progress span.done i { width: 100%; }
+
+  .deck {
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(22rem, 82vw);
+    gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    --gutter: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+    padding: 1.25rem var(--gutter) 2rem; margin: 0 calc(50% - 50vw); scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .deck::-webkit-scrollbar { display: none; }
+  .slide {
+    scroll-snap-align: start;
+    aspect-ratio: 9 / 15;
+    border-radius: 1.5rem;
+    padding: 1.6rem;
+    display: flex; flex-direction: column;
+    color: var(--ink);
+    position: relative; overflow: hidden;
+  }
+  .slide .kicker { font-size: .95rem; font-weight: 500; }
+  .slide .big { font-size: clamp(5rem, 9vw, 7.4rem); line-height: .85; font-weight: 800; font-stretch: 75%; letter-spacing: -0.035em; margin-top: auto; }
+  .slide .what { font-size: 1.35rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; margin-top: .6rem; }
+  .slide .note { font-size: .95rem; margin-top: 1rem; opacity: .78; }
+  .s-sage { background: var(--sage); }
+  .s-champagne { background: var(--champagne); }
+  .s-berry { background: var(--berry); color: var(--paper); }
+  .s-frost { background: var(--frost); }
+  .s-paper { background: var(--paper); }
+  .s-ink { background: var(--ground-2); color: var(--paper); border: 1px solid var(--line); }
+
+  /* slide art */
+  .titles { list-style: none; padding: 0; margin-top: auto; }
+  .titles li { font-size: 1.85rem; font-weight: 700; font-stretch: 80%; letter-spacing: -0.03em; line-height: 1.05; border-top: 1.5px solid currentColor; padding: .45rem 0; }
+  .milestones { display: grid; grid-template-columns: repeat(8, 1fr); gap: .3rem; margin-top: 1.2rem; }
+  .milestones i { height: 2.4rem; border-radius: .35rem; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+  .milestones i.d { background: var(--ink); }
+  .milestones i.n { background: repeating-linear-gradient(-45deg, var(--ink) 0 3px, transparent 3px 7px); }
+  .weights { margin-top: auto; display: flex; flex-direction: column; gap: .45rem; }
+  .weights div { display: grid; grid-template-columns: 6.2rem 1fr 2.6rem; align-items: center; gap: .6rem; font-size: .95rem; font-weight: 500; }
+  .weights b { display: block; height: .9rem; border-radius: 1rem; background: var(--paper); }
+  .weights span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .persona { margin-top: auto; text-align: center; }
+  .persona .card { border: 1.5px solid currentColor; border-radius: 1rem; padding: 1.6rem 1rem; }
+  .persona .card strong { display: block; font-size: 2.6rem; line-height: .95; font-weight: 800; font-stretch: 78%; letter-spacing: -0.04em; color: var(--champagne); }
+  .persona .card p { color: var(--muted); margin-top: .8rem; font-size: .95rem; }
+
+  /* Work */
+  section.work { padding: 4rem 0 2rem; }
+  .sec-title { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: .95; font-weight: 800; font-stretch: 80%; letter-spacing: -0.025em; }
+  .sec-lead { color: var(--muted); margin-top: .8rem; max-width: 34rem; }
+  .tracks { list-style: none; padding: 0; margin-top: 2.5rem; border-top: 1px solid var(--line); }
+  .track {
+    display: grid; grid-template-columns: 2.5rem minmax(0, 1.1fr) minmax(0, 1fr) 15rem;
+    gap: 1.5rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .track .n { font-size: 1.6rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .track h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1; font-weight: 700; font-stretch: 82%; letter-spacing: -0.03em; }
+  .track h3 a { text-decoration: none; }
+  .track h3 a::after { content: ""; position: absolute; inset: 0; }
+  .track:hover h3 { color: var(--champagne); }
+  .track .meta { font-size: .92rem; color: var(--muted); margin-top: .35rem; }
+  .track p.sum { color: var(--muted); font-size: .98rem; }
+  .track img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: left top; border-radius: .75rem; display: block; }
+  .chip { display: inline-block; font-size: .8rem; padding: .1rem .55rem; border-radius: 1rem; margin-left: .35rem; vertical-align: .2em; }
+  .chip.on { background: var(--sage); color: var(--ink); }
+  .chip.done { border: 1px solid var(--line); color: var(--muted); }
+  @media (max-width: 860px) {
+    .track { grid-template-columns: 2rem 1fr; }
+    .track p.sum { grid-column: 2; }
+    .track img { grid-column: 1 / -1; }
+  }
+
+  /* Outro */
+  .outro { margin: 4rem 0 0; padding: 4rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: end; }
+  .outro h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: .9; font-weight: 800; font-stretch: 78%; letter-spacing: -0.03em; }
+  .outro h2 span { color: var(--champagne); }
+  .outro ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .4rem; font-size: 1.25rem; }
+  .outro ul a { display: inline-block; padding: .2rem 0; text-decoration-color: color-mix(in srgb, var(--champagne) 50%, transparent); text-underline-offset: .25em; }
+  .outro ul a:hover { color: var(--champagne); }
+  .outro .portrait { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; color: var(--muted); }
+  .outro .portrait img { width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+  @media (max-width: 760px) { .outro { grid-template-columns: 1fr; } }
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .progress span i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="mark" href="#">Niklas Sjödin</a>
+    <nav aria-label="Primary"><ul>
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Now</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="hero">
+      <h1 id="hero">2026,<span>wrapped.</span></h1>
+      <p>I’m <strong>Niklas</strong>, a backend engineer in C# and .NET. This year I built two year-in-review tools for colleagues, so here is my own.</p>
+    </section>
+
+    <section aria-label="My year in slides">
+      <div class="deck-head">
+        <p>Swipe, or use the arrows</p>
+        <div class="deck-controls">
+          <button type="button" data-dir="-1" aria-label="Previous slide">←</button>
+          <button type="button" data-dir="1" aria-label="Next slide">→</button>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><span class="done"><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+
+      <ol class="deck" role="list">
+        <li class="slide s-champagne">
+          <p class="kicker">Things I built this year</p>
+          <ul class="titles">
+            <li>DevOps Wrapped</li>
+            <li>Backlog Wrapped</li>
+            <li>Home Inventory</li>
+            <li>Glass Atlas</li>
+          </ul>
+          <p class="note">Two for work, two for home.</p>
+        </li>
+        <li class="slide s-sage">
+          <p class="kicker">Tests guarding Home Inventory</p>
+          <p class="big">~1,000</p>
+          <p class="what">Unit, integration and end-to-end, for an app that tracks Christmas decorations.</p>
+          <p class="note">Rules are enforced twice: in code and in the database.</p>
+        </li>
+        <li class="slide s-frost">
+          <p class="kicker">Currently building</p>
+          <p class="big">6 / 8</p>
+          <p class="what">Storage locations: every item gets a place and every box a list.</p>
+          <div class="milestones" role="img" aria-label="5 of 8 milestones done, working on milestone 6"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></div>
+        </li>
+        <li class="slide s-berry">
+          <p class="kicker">How an ice cream gets scored</p>
+          <div class="weights">
+            <div><span>Taste</span><b style="width:100%"></b><span>35%</span></div>
+            <div><span>Texture</span><b style="width:71%"></b><span>25%</span></div>
+            <div><span>Sweetness</span><b style="width:43%"></b><span>15%</span></div>
+            <div><span>Value</span><b style="width:43%"></b><span>15%</span></div>
+            <div><span>Appearance</span><b style="width:29%"></b><span>10%</span></div>
+          </div>
+          <p class="note">Same formula in C# and in PostgreSQL, with a test that they agree.</p>
+        </li>
+        <li class="slide s-paper">
+          <p class="kicker">Latest release on the internal feed</p>
+          <p class="big">1.0.12</p>
+          <p class="what">Backlog Wrapped, used by product owners, an analyst and a developer.</p>
+        </li>
+        <li class="slide s-ink">
+          <p class="kicker">Your builder personality</p>
+          <div class="persona">
+            <div class="card">
+              <strong>The Curious Builder</strong>
+              <p>Learns by doing. Ships one milestone at a time. Takes ice cream more seriously than necessary.</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 class="sec-title" id="work-title">The full tracklist</h2>
+      <p class="sec-lead">Each one has a write-up: what it does, how it is built and where it stands.</p>
+      <ol class="tracks" role="list">
+        <li class="track">
+          <span class="n">1</span>
+          <div><h3><a href="#">DevOps Wrapped</a></h3><p class="meta">Work <span class="chip done">In use</span></p></div>
+          <p class="sum">An animated year in review for Azure DevOps, from commits, pull requests and pipeline runs.</p>
+          <img src="../public/projects/devops-wrapped/story.jpg" alt="">
+        </li>
+        <li class="track">
+          <span class="n">2</span>
+          <div><h3><a href="#">Backlog Wrapped</a></h3><p class="meta">Work <span class="chip done">In use</span></p></div>
+          <p class="sum">The same idea for product owners: a year of Jira as a sprint-board story with team awards.</p>
+          <img src="../public/projects/backlog-wrapped/story.jpg" alt="">
+        </li>
+        <li class="track">
+          <span class="n">3</span>
+          <div><h3><a href="#">Home Inventory</a></h3><p class="meta">Personal <span class="chip on">Building</span></p></div>
+          <p class="sum">A local-first record of what we own, starting with the Christmas decorations.</p>
+          <img src="../public/projects/home-inventory/cover.jpg" alt="">
+        </li>
+        <li class="track">
+          <span class="n">4</span>
+          <div><h3><a href="#">Glass Atlas</a></h3><p class="meta">Personal <span class="chip done">Finished</span></p></div>
+          <p class="sum">An ice cream catalogue and tasting journal with weighted scores and rankings.</p>
+          <img src="../public/projects/glass-atlas/cover.jpg" alt="">
+        </li>
+      </ol>
+    </section>
+
+    <section class="outro" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">See you in <span>2027.</span></h2>
+      <div>
+        <div class="portrait"><img src="../public/niklas.jpg" alt="Portrait of Niklas Sjödin"><span>Questions, ideas or just hello: the inbox is open.</span></div>
+        <ul>
+          <li><a href="#">niklassjodin@hotmail.com</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Niklas Sjödin</footer>
+</div>
+<script>
+  const deck = document.querySelector('.deck');
+  const bars = [...document.querySelectorAll('.progress span')];
+  const step = () => deck.querySelector('.slide').getBoundingClientRect().width + 16;
+  document.querySelectorAll('.deck-controls button').forEach(b =>
+    b.addEventListener('click', () => deck.scrollBy({ left: step() * +b.dataset.dir, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+  deck.addEventListener('scroll', () => {
+    const i = Math.round(deck.scrollLeft / step());
+    bars.forEach((s, j) => s.classList.toggle('done', j <= i));
+  }, { passive: true });
+</script>
+</body>
+</html>
