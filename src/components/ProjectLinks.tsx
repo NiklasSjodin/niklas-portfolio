@@ -23,7 +23,7 @@ export function ProjectLinks({ links }: ProjectLinksProps) {
     <section aria-labelledby="project-links-heading" className="mt-14">
       <h2
         id="project-links-heading"
-        className="font-mono text-xs tracking-[0.2em] text-accent uppercase"
+        className="text-sm text-accent"
       >
         Links
       </h2>

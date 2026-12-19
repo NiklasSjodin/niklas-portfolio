@@ -23,9 +23,6 @@ export default async function NotesPage() {
   return (
     <Section ariaLabelledBy="notes-heading">
       <header className="max-w-2xl">
-        <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
-          Notebook
-        </p>
         <h1
           id="notes-heading"
           className="font-display text-4xl tracking-tight text-text sm:text-5xl"

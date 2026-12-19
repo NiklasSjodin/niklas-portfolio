@@ -114,7 +114,7 @@ function CodeBlock({ children, ...rest }: ComponentPropsWithoutRef<"pre">) {
   return (
     <figure className="mt-8 overflow-hidden rounded-lg border border-border bg-black/25">
       {language ? (
-        <figcaption className="border-b border-border bg-surface px-4 py-2 font-mono text-xs tracking-[0.2em] text-text-muted uppercase">
+        <figcaption className="border-b border-border bg-surface px-4 py-2 font-mono text-xs text-text-muted">
           {language}
         </figcaption>
       ) : null}
@@ -141,8 +141,8 @@ type NeedsInputProps = {
 function NeedsInput({ title, children }: NeedsInputProps) {
   return (
     <aside className="mt-8 rounded-lg border border-dashed border-champagne/50 bg-champagne/5 p-5 sm:p-6">
-      <p className="font-mono text-xs tracking-[0.2em] text-champagne uppercase">
-        Needs input{title ? ` · ${title}` : ""}
+      <p className="text-sm text-champagne">
+        Needs input{title ? `: ${title}` : ""}
       </p>
       <div className="mt-3 [&>:first-child]:mt-0 [&_p]:mt-3 [&_p]:text-base [&_p]:leading-7 [&_p]:text-text-muted [&_ul]:mt-3 [&_ul]:text-base [&_ul]:leading-7 [&_ul]:text-text-muted">
         {children}

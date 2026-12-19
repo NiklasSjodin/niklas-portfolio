@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { AdventCandles } from "@/components/AdventCandles";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
@@ -33,9 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const focus = nowItems[0];
 
-const kicker = "font-mono text-xs tracking-[0.2em] text-accent uppercase";
-/** Arrow links lead somewhere else on the site; underlined links are inline or external. */
-const arrowLink = "inline-flex min-h-6 items-center gap-2 font-medium text-champagne";
+/** A small label that names what follows: plain text, sentence case. */
+const label = "text-sm text-accent";
 const textLink =
   "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne";
 
@@ -70,9 +69,6 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
 
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="font-mono text-sm text-text-muted">
-            {String(index + 1).padStart(2, "0")}
-          </span>
           <ProjectStatusLabel status={project.status} />
           <ProjectContextBadge context={project.context} />
           {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
@@ -92,14 +88,9 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
         <p className="mt-7">
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-2 font-medium text-champagne outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
+            className="font-medium text-champagne underline decoration-champagne/40 underline-offset-4 outline-none transition-colors group-hover:decoration-champagne after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
           >
             View {project.title}
-            <ArrowRight
-              aria-hidden
-              size={16}
-              className="transition-transform group-hover:translate-x-1"
-            />
           </Link>
         </p>
       </div>
@@ -110,11 +101,10 @@ function ProjectShowcase({ project, index }: { project: Project; index: number }
 export default async function HomePage() {
   const [latestNote] = await getAllNotes();
   const projects = getAllProjects();
-  const workCount = projects.filter((project) => project.context === "work").length;
   const progress = focus?.progress;
-  // e.g. "Home Inventory · 6 of 8": the milestone being worked on.
+  // e.g. "Home Inventory, milestone 6 of 8": the milestone being worked on.
   const focusLine = progress
-    ? `${focus.summary.split(",")[0]} · ${progress.done + 1} of ${progress.total}`
+    ? `${focus.summary.split(",")[0]}, milestone ${progress.done + 1} of ${progress.total}`
     : "";
 
   return (
@@ -138,10 +128,9 @@ export default async function HomePage() {
           <Container>
             <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
               <div>
-                <p className={kicker}>Backend engineer · C# / .NET</p>
                 <h1
                   id="hero-heading"
-                  className="mt-6 font-display text-6xl leading-[0.92] tracking-tight text-text sm:text-7xl lg:text-8xl"
+                  className="font-display text-6xl leading-[0.92] tracking-tight text-text sm:text-7xl lg:text-8xl"
                 >
                   Hi, I’m Niklas.
                   <br />
@@ -163,7 +152,6 @@ export default async function HomePage() {
                   </Button>
                   <Button href="/about" variant="secondary">
                     About me
-                    <ArrowRight aria-hidden size={16} />
                   </Button>
                 </div>
               </div>
@@ -192,7 +180,7 @@ export default async function HomePage() {
         </div>
 
         <Container>
-          <div className="relative flex flex-col gap-3 border-y border-border py-5 font-mono text-[0.8125rem] text-text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+          <div className="relative flex flex-col gap-3 border-y border-border py-5 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-10">
             {siteSeason === "christmas" ? <Snowbank /> : null}
             {focus && progress ? (
               <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -242,9 +230,6 @@ export default async function HomePage() {
             >
               Selected work
             </h2>
-            <p className={`mt-4 ${kicker}`}>
-              {projects.length} projects · {workCount} work · {projects.length - workCount} personal
-            </p>
           </div>
           <ul className="mt-6 divide-y divide-border">
             {projects.map((project, index) => (
@@ -258,14 +243,14 @@ export default async function HomePage() {
       {latestNote ? (
         <section aria-labelledby="note-heading" className="border-t border-border py-12">
           <Container className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
-            <p className={kicker}>Latest note · {latestNote.category}</p>
+            <p className={label}>Latest note, in {latestNote.category}</p>
             <h2 id="note-heading" className="font-display text-3xl tracking-tight text-text sm:flex-1">
               <Link href={`/notes/${latestNote.slug}`} className="transition-colors hover:text-champagne">
                 {latestNote.title}
               </Link>
             </h2>
             <p className="font-mono text-xs text-text-muted">
-              {formatNoteDate(latestNote.date)} · {latestNote.readingTimeMinutes} min read
+              {formatNoteDate(latestNote.date)}, {latestNote.readingTimeMinutes} min read
             </p>
           </Container>
         </section>
@@ -275,14 +260,12 @@ export default async function HomePage() {
       <section aria-label="How I work and contact" className="border-t border-border py-16 sm:py-24">
         <Container className="grid gap-4 md:grid-cols-2 md:gap-6">
           <div className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
-            <p className={kicker}>How I work</p>
-            <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
-              Integrations that fail loudly and are{" "}
-              <span className="text-champagne">boring to operate.</span>
+            <h2 className="font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
+              Integrations that fail loudly and are boring to operate.
             </h2>
             {skillGroups.map((group) => (
               <div key={group.label} className="mt-7">
-                <h3 className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
+                <h3 className={label}>
                   {group.label}
                 </h3>
                 <ul className="mt-2.5 flex flex-wrap gap-2">
@@ -302,20 +285,14 @@ export default async function HomePage() {
               </div>
             ))}
             <p className="mt-auto pt-8">
-              <Link href="/about" className={`group/link ${arrowLink}`}>
+              <Link href="/about" className={`font-medium ${textLink}`}>
                 More about me
-                <ArrowRight
-                  aria-hidden
-                  size={16}
-                  className="transition-transform group-hover/link:translate-x-1"
-                />
               </Link>
             </p>
           </div>
 
           <div className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
-            <p className={kicker}>Contact</p>
-            <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
+            <h2 className="font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
               Have something in mind?
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-text-muted">

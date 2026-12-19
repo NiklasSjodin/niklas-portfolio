@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/Section";
 import { nowItems, nowUpdated } from "@/content/now";
 import { formatNoteDate } from "@/lib/note-model";
@@ -16,9 +15,6 @@ export default function NowPage() {
   return (
     <Section ariaLabelledBy="now-heading" className="pt-14 sm:pt-20">
       <div className="max-w-3xl">
-        <p className="mb-6 font-mono text-xs tracking-[0.22em] text-accent uppercase">
-          Now
-        </p>
         <h1
           id="now-heading"
           className="font-display text-5xl leading-[1.08] tracking-tight text-text sm:text-6xl"
@@ -42,7 +38,7 @@ export default function NowPage() {
               key={item.label}
               className="grid gap-3 border-b border-border py-10 sm:grid-cols-[8rem_1fr] sm:gap-8"
             >
-              <span className="font-mono text-xs tracking-[0.2em] text-accent uppercase sm:pt-2">
+              <span className="text-sm text-accent sm:pt-2">
                 {item.label}
               </span>
               <div>
@@ -57,15 +53,10 @@ export default function NowPage() {
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className="group mt-5 inline-flex min-h-6 items-center gap-2 text-sm text-champagne transition-colors hover:text-text"
+                    className="mt-5 inline-flex min-h-6 items-center text-sm text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne"
                   >
                     Read more
-                    <span className="sr-only"> about {item.summary.split(",")[0]}</span>
-                    <ArrowRight
-                      aria-hidden
-                      size={16}
-                      className="transition-transform duration-300 group-hover:translate-x-0.5"
-                    />
+                    <span className="sr-only">&nbsp;about {item.summary.split(",")[0]}</span>
                   </Link>
                 ) : null}
               </div>

@@ -7,7 +7,7 @@ type PageIntroProps = {
 export function PageIntro({ id, title, description }: PageIntroProps) {
   return (
     <div className="max-w-2xl">
-      <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
+      <p className="mb-3 text-sm text-accent">
         Coming soon
       </p>
       <h1

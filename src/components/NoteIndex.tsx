@@ -15,7 +15,7 @@ const MIN_NOTES_FOR_FILTER = 8;
 
 function menuItemClass(active: boolean) {
   return [
-    "rounded-sm py-1 font-mono text-xs tracking-[0.2em] uppercase transition-colors duration-300",
+    "rounded-sm py-1 text-sm transition-colors duration-300",
     "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
     active
       ? "text-champagne underline decoration-champagne/80 underline-offset-4"

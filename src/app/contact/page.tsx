@@ -16,9 +16,6 @@ export default function ContactPage() {
     <Section ariaLabelledBy="contact-heading" className="pt-14 sm:pt-20">
       <div className="grid gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-20">
         <div>
-          <p className="mb-6 font-mono text-xs tracking-[0.22em] text-accent uppercase">
-            Contact
-          </p>
           <h1
             id="contact-heading"
             className="font-display text-5xl leading-[1.08] tracking-tight text-text sm:text-6xl"
@@ -39,8 +36,8 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="md:pt-24">
-          <h2 className="mb-2 font-mono text-xs tracking-[0.22em] text-accent uppercase">
+        <div className="md:pt-4">
+          <h2 className="mb-2 text-sm text-accent">
             Get in touch
           </h2>
           <ul className="border-t border-border">

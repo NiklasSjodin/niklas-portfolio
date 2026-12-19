@@ -124,14 +124,11 @@ export function SeasonsGreeting() {
   return (
     <section aria-labelledby="seasons-greeting-heading" className="seasonal relative overflow-hidden pt-6 sm:pt-10">
       <Container className="relative text-center">
-        <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
-          Season&rsquo;s greetings
-        </p>
         <h2
           id="seasons-greeting-heading"
-          className="mx-auto mt-4 max-w-2xl font-display text-4xl leading-[1.05] tracking-tight text-text text-balance sm:text-5xl"
+          className="mx-auto max-w-2xl font-display text-4xl leading-[1.05] tracking-tight text-text text-balance sm:text-5xl"
         >
-          Merry Christmas <span className="text-champagne">and a happy New Year.</span>
+          Merry Christmas and a happy New Year.
         </h2>
         <p className="mx-auto mt-5 max-w-md leading-relaxed text-text-muted">
           Thanks for stopping by this year. I hope the holidays bring you rest,
