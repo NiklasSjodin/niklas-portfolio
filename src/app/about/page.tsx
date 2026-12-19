@@ -113,6 +113,9 @@ export default function AboutPage() {
 
       <Section ariaLabelledBy="at-work-heading" className="border-t border-border">
         <div className="max-w-2xl">
+          <p className="mb-4 font-mono text-xs tracking-[0.22em] text-accent uppercase">
+            The day job
+          </p>
           <h2
             id="at-work-heading"
             className="font-display text-3xl leading-tight tracking-tight text-text sm:text-4xl"

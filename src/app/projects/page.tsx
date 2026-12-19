@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import {
   ProjectContextBadge,
   ProjectSeasonalBadge,
@@ -79,16 +80,30 @@ export default function ProjectsPage() {
                     {project.summary}
                   </p>
                   <ProjectStack stack={project.stack} className="mt-5" />
+                  {/* A visible cue: the whole row is the link, via the title's ::after. */}
+                  <p
+                    aria-hidden
+                    className="mt-6 inline-flex items-center gap-2 font-medium text-champagne"
+                  >
+                    View {project.title}
+                    <ArrowRight
+                      size={16}
+                      className="transition-transform group-hover:translate-x-1"
+                    />
+                  </p>
                 </div>
                 {cover ? (
-                  <div className="pointer-events-none relative aspect-[16/10] overflow-hidden rounded-xl border border-border sm:col-start-2 md:col-start-auto">
-                    <Image
-                      src={cover.src}
-                      alt=""
-                      fill
-                      sizes="(min-width: 768px) 15rem, 100vw"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
+                  <div className="pointer-events-none relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface max-sm:order-first sm:col-start-2 md:col-start-auto">
+                    {/* The same dark mat as the homepage covers. */}
+                    <div className="absolute inset-2 overflow-hidden rounded-md border border-border sm:inset-3 md:inset-2">
+                      <Image
+                        src={cover.src}
+                        alt=""
+                        fill
+                        sizes="(min-width: 768px) 15rem, 100vw"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    </div>
                   </div>
                 ) : null}
               </li>

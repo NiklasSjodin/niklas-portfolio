@@ -168,14 +168,14 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              <figure className="m-0 mx-auto w-full max-w-64 md:mx-0 md:max-w-none">
+              <figure className="m-0 w-full max-w-44 sm:max-w-56 md:max-w-none">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-surface">
                   <Image
                     src="/niklas.jpg"
                     alt="Portrait of Niklas Sjödin"
                     fill
                     priority
-                    sizes="(min-width: 1024px) 17rem, (min-width: 768px) 15rem, 100vw"
+                    sizes="(min-width: 1024px) 17rem, (min-width: 768px) 15rem, (min-width: 640px) 14rem, 11rem"
                     className="object-cover object-[center_20%]"
                   />
                 </div>

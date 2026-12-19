@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { EmailLink, type EmailParts } from "@/components/EmailLink";
 
 type LinkRowProps = {
@@ -26,12 +26,21 @@ export function LinkRow({ href, email, label, value, external = false }: LinkRow
           {value}
         </span>
       </span>
-      <ArrowUpRight
-        aria-hidden
-        size={24}
-        strokeWidth={1.5}
-        className="shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-champagne group-focus-visible:text-champagne"
-      />
+      {email ? (
+        <Mail
+          aria-hidden
+          size={24}
+          strokeWidth={1.5}
+          className="shrink-0 text-accent transition-colors duration-300 group-hover:text-champagne group-focus-visible:text-champagne"
+        />
+      ) : (
+        <ArrowUpRight
+          aria-hidden
+          size={24}
+          strokeWidth={1.5}
+          className="shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-champagne group-focus-visible:text-champagne"
+        />
+      )}
     </>
   );
 
