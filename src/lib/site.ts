@@ -5,20 +5,26 @@ export const siteName = "Niklas Sjödin";
 /** Primary line on the home hero, below the name. */
 export const siteHeadline = "Backend engineer";
 
-/** Secondary home hero line, smaller type. */
-export const siteTagline = "Curious by default.";
+/** One line on what I do, for the share image and meta description. */
+export const siteTagline = "I build .NET integrations that fail loudly and are boring to operate.";
 
 /**
- * Shown as a small badge on the homepage portrait and on About and Contact.
- * Set to `undefined` to hide it.
+ * Shown in the homepage facts row ("Open to") and on About and Contact,
+ * e.g. "Not looking, happy to chat". Set to `undefined` to hide it.
  */
 export const siteAvailability: string | undefined = undefined;
+
+/**
+ * Where I'm based, shown in the homepage facts row ("Based in"),
+ * e.g. "Stockholm, Sweden". Set to `undefined` to hide it.
+ */
+export const siteLocation: string | undefined = undefined;
 
 /** Combined line for root OG image subtitle. */
 export const siteHeroLine = `${siteHeadline}. ${siteTagline}`;
 
 /** Default meta description for the site (layout, JSON-LD). */
-export const siteDescription = `The personal site of ${siteName}. Backend engineer · .NET & integrations. ${siteTagline} Side projects and how to get in touch.`;
+export const siteDescription = `The personal site of ${siteName}, a backend engineer who builds .NET integrations. Selected work, side projects and how to get in touch.`;
 
 export const siteContact: {
   /** Shown on the Contact page when set. */

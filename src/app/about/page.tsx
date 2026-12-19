@@ -70,7 +70,7 @@ export default function AboutPage() {
               id="about-heading"
               className="max-w-2xl font-display text-5xl leading-[1.08] tracking-tight text-text sm:text-6xl"
             >
-              A backend engineer, driven by curiosity.
+              A backend engineer who builds integrations.
             </h1>
             <div className="mt-10 max-w-2xl space-y-6 text-lg leading-relaxed text-text-muted">
               <p>
@@ -202,31 +202,6 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section
-        ariaLabelledBy="curiosity-heading"
-        className="border-t border-border"
-      >
-        <div className="mx-auto max-w-2xl text-center">
-          <h2
-            id="curiosity-heading"
-            className="font-display text-3xl leading-snug text-text sm:text-4xl"
-          >
-            I’m always interested in discovering something new, whether it’s a
-            technical idea, a different way of thinking or something completely
-            unrelated to software.
-          </h2>
-          <p className="mt-8 text-lg leading-relaxed text-text-muted">
-            I believe curiosity makes life more interesting — and makes us
-            better at what we do.
-          </p>
-          <div aria-hidden className="mx-auto mt-12 h-px w-16 bg-champagne/60" />
-          <p className="mt-10 font-display text-2xl text-text sm:text-3xl">
-            Always learning. Always building.
-            <br />
-            Occasionally eating ice cream.
-          </p>
-        </div>
-      </Section>
     </>
   );
 }

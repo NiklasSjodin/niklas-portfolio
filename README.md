@@ -39,7 +39,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/content/projects.ts` — project entries
 - `src/content/lab.ts` — Lab entries, the smaller experiments on `/lab`
 - `src/content/now.ts` — the Now list (homepage tile and `/now`)
-- `src/content/skills.ts` — the skill groups in the homepage's How I work card
+- `src/content/skills.ts` — the homepage's How I work section: three principles (each with an optional `proof` linking to a real project) and the skill groups
 - `src/types/project.ts` — the `Project` model
 - `src/lib` — shared constants (navigation, site), the notes/projects loaders, and the share-image renderer
 - `src/app/opengraph-image.tsx`, `src/app/*/[slug]/opengraph-image.tsx` — link preview images
@@ -117,9 +117,10 @@ A project page can have a write-up and screenshots:
 Screenshots on project pages open at full size when clicked.
 
 The homepage shows every project under "Selected work", in the same order as
-the file, as a large image beside its summary and stack chips. The image
-alternates sides from one project to the next. On the homepage and on
-`/projects`, the whole row, image included, links to the project.
+the file. The first project is featured: a large image beside its summary,
+`outcome`, `role` and stack, so put the project you most want seen first. The
+rest follow as one-line rows (label, title, summary, stack). On the homepage
+and on `/projects`, the whole row links to the project.
 
 ## Lab
 
@@ -142,14 +143,17 @@ published.
 ## Now page
 
 Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. The
-homepage shows the first item in the strip under the intro, with a milestone
+homepage shows the first item in a line under Selected work, with a milestone
 bar when the item has `progress`; `/now` shows the whole list.
 
 ## Availability
 
-`siteAvailability` in `src/lib/site.ts` is the small badge on the homepage
-portrait, the About page and the Contact page, e.g. "Not looking, happy to
-chat". Set it to `undefined` to hide it.
+`siteAvailability` in `src/lib/site.ts` is the "Open to" entry in the facts
+row under the homepage intro, and a small badge on the About and Contact
+pages, e.g. "Not looking, happy to chat". Set it to `undefined` to hide it.
+
+`siteLocation` is the "Based in" entry in the same facts row, e.g.
+"Stockholm, Sweden". Set it to `undefined` to hide it.
 
 ## Contact email
 

@@ -17,6 +17,16 @@ function linkClasses(active: boolean) {
   ].join(" ");
 }
 
+function contactClasses(active: boolean) {
+  return [
+    "inline-flex min-h-8 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    active
+      ? "border border-champagne text-champagne"
+      : "bg-champagne text-background hover:bg-text",
+  ].join(" ");
+}
+
 type HeaderProps = {
   navItems: readonly NavItem[];
   /**
@@ -94,15 +104,17 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
             <ul className="flex items-center gap-1">
               {navItems.map((item) => {
                 const active = isActive(pathname, item.href);
+                // Contact is the one action the header asks for, so it stands out.
+                const isContact = item.href === "/contact";
 
                 return (
-                  <li key={item.href}>
+                  <li key={item.href} className={isContact ? "ml-2" : undefined}>
                     <Link
                       href={item.href}
-                      className={linkClasses(active)}
+                      className={isContact ? contactClasses(active) : linkClasses(active)}
                       aria-current={active ? "page" : undefined}
                     >
-                      {item.label}
+                      {isContact ? "Get in touch" : item.label}
                     </Link>
                   </li>
                 );
