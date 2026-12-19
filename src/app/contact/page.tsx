@@ -33,12 +33,8 @@ export default function ContactPage() {
           ) : null}
           <div className="mt-10 max-w-xl space-y-6 text-lg leading-relaxed text-text-muted">
             <p>
-              I’m always happy to connect with people who share an interest in
-              technology, software development or just enjoy exchanging ideas.
-            </p>
-            <p>
-              Have a project in mind, a question, or simply want to say hello?
-              Feel free to reach out.
+              Questions about my work or one of the projects here, an idea, or
+              just saying hello: the inbox is open.
             </p>
           </div>
         </div>
