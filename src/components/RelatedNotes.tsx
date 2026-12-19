@@ -13,7 +13,7 @@ export function RelatedNotes({ notes }: RelatedNotesProps) {
     <section aria-labelledby="related-notes-heading" className="mt-20">
       <h2
         id="related-notes-heading"
-        className="text-sm text-accent"
+        className="text-sm text-text-muted"
       >
         More from the notebook
       </h2>
@@ -23,11 +23,11 @@ export function RelatedNotes({ notes }: RelatedNotesProps) {
           <li key={note.slug} className="border-b border-border">
             <Link
               href={`/notes/${note.slug}`}
-              className="group flex items-center justify-between gap-6 py-5 transition-colors duration-300 hover:text-champagne focus-visible:text-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="group flex items-center justify-between gap-6 py-5 transition-colors duration-300 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               <span className="flex flex-col gap-1.5">
                 <NoteCategoryLabel category={note.category} />
-                <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-champagne">
+                <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-accent">
                   {note.title}
                 </span>
               </span>

@@ -13,7 +13,7 @@ function linkClasses(active: boolean) {
   return [
     "rounded-md px-2 py-1 text-sm tracking-wide transition-colors duration-200",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-    active ? "text-champagne" : "text-text-muted hover:text-text",
+    active ? "text-accent" : "text-text-muted hover:text-text",
   ].join(" ");
 }
 
@@ -77,13 +77,14 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
       className={`sticky top-0 z-40 transition-colors duration-300 [@media(max-height:500px)]:static ${
         blendWithPage
           ? "bg-transparent"
-          : "border-b border-border/80 bg-background/80 backdrop-blur-md"
+          : // Solid spruce: a see-through header turns a muddy grey over linen.
+            "border-b border-border/80 bg-background"
       }`}
     >
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex min-h-6 items-center font-display text-2xl leading-none tracking-tight text-champagne transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex min-h-6 items-center font-display text-2xl leading-none tracking-tight text-text transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           onClick={() => setOpen(false)}
         >
           {siteName}
@@ -129,10 +130,10 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
       {showLights ? <HolidayLights /> : null}
 
       {open ? (
-        <div id={menuId} className="border-t border-border bg-surface md:hidden">
+        <div id={menuId} className="border-t border-border bg-background md:hidden">
           <nav aria-label="Mobile">
-            <Container className="py-4">
-              <ul className="flex flex-col gap-1">
+            <Container className="pt-4 pb-8">
+              <ul className="flex flex-col">
                 {navItems.map((item) => {
                   const active = isActive(pathname, item.href);
 
@@ -140,7 +141,10 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className={`${linkClasses(active)} block py-2`}
+                        // Large, in the heading face: the menu is the whole screen's job here.
+                        className={`block rounded-md py-2.5 font-display text-3xl tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                          active ? "text-accent" : "text-text hover:text-accent"
+                        }`}
                         aria-current={active ? "page" : undefined}
                         onClick={() => setOpen(false)}
                       >

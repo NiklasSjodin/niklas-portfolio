@@ -31,7 +31,7 @@ function Paragraph(props: ComponentPropsWithoutRef<"p">) {
 
 function Anchor({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">) {
   const className =
-    "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors duration-200 hover:decoration-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+    "text-accent underline decoration-accent/40 underline-offset-4 transition-colors duration-200 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
   if (href.startsWith("/") || href.startsWith("#")) {
     return (
@@ -57,7 +57,7 @@ function Anchor({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">)
 function UnorderedList(props: ComponentPropsWithoutRef<"ul">) {
   return (
     <ul
-      className="mt-6 list-disc space-y-2 pl-6 text-[1.0625rem] leading-8 text-text/90 marker:text-accent"
+      className="mt-6 list-disc space-y-2 pl-6 text-[1.0625rem] leading-8 text-text/90 marker:text-text-muted"
       {...props}
     />
   );
@@ -66,7 +66,7 @@ function UnorderedList(props: ComponentPropsWithoutRef<"ul">) {
 function OrderedList(props: ComponentPropsWithoutRef<"ol">) {
   return (
     <ol
-      className="mt-6 list-decimal space-y-2 pl-6 text-[1.0625rem] leading-8 text-text/90 marker:font-mono marker:text-accent"
+      className="mt-6 list-decimal space-y-2 pl-6 text-[1.0625rem] leading-8 text-text/90 marker:font-mono marker:text-text-muted"
       {...props}
     />
   );
@@ -79,7 +79,7 @@ function ListItem(props: ComponentPropsWithoutRef<"li">) {
 function Blockquote(props: ComponentPropsWithoutRef<"blockquote">) {
   return (
     <blockquote
-      className="mt-8 border-l-2 border-champagne/60 pl-6 font-display text-2xl leading-snug text-text [&_p]:mt-4 [&_p]:text-[inherit] [&_p]:leading-[inherit] [&>p:first-child]:mt-0"
+      className="mt-8 border-l-2 border-accent/60 pl-6 font-display text-2xl leading-snug text-text [&_p]:mt-4 [&_p]:text-[inherit] [&_p]:leading-[inherit] [&>p:first-child]:mt-0"
       {...props}
     />
   );
@@ -96,7 +96,7 @@ function Rule() {
 function InlineCode(props: ComponentPropsWithoutRef<"code">) {
   return (
     <code
-      className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[0.875em] text-champagne"
+      className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[0.875em] text-accent"
       {...props}
     />
   );
@@ -140,8 +140,8 @@ type NeedsInputProps = {
  */
 function NeedsInput({ title, children }: NeedsInputProps) {
   return (
-    <aside className="mt-8 rounded-lg border border-dashed border-champagne/50 bg-champagne/5 p-5 sm:p-6">
-      <p className="text-sm text-champagne">
+    <aside className="mt-8 rounded-lg border border-dashed border-accent/50 bg-accent/5 p-5 sm:p-6">
+      <p className="text-sm text-accent">
         Needs input{title ? `: ${title}` : ""}
       </p>
       <div className="mt-3 [&>:first-child]:mt-0 [&_p]:mt-3 [&_p]:text-base [&_p]:leading-7 [&_p]:text-text-muted [&_ul]:mt-3 [&_ul]:text-base [&_ul]:leading-7 [&_ul]:text-text-muted">

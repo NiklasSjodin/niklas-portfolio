@@ -5,7 +5,7 @@ import { EmailLink } from "@/components/EmailLink";
 import { siteContact, siteEmail, siteName } from "@/lib/site";
 
 const footerLinkClass =
-  "inline-flex min-h-6 items-center gap-2 py-1 text-sm text-accent transition-colors hover:text-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex min-h-6 items-center gap-2 py-1 text-sm text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 type FooterProps = {
   /** The RSS link is shown only once there are notes to subscribe to. */

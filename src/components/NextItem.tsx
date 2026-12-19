@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Container } from "@/components/Container";
+import { SeasonsGreeting } from "@/components/SeasonsGreeting";
+import { siteSeason } from "@/lib/site";
 
 type NextItemProps = {
   /** What the next item is, e.g. "Next project". */
@@ -8,26 +11,34 @@ type NextItemProps = {
   href: string;
 };
 
-/** A link to the next project or experiment, at the end of a detail page. */
+/**
+ * The saffron block at the end of a detail page: a link to the next project
+ * or experiment, so the page's one loud moment is where to go next.
+ */
 export function NextItem({ label, title, href }: NextItemProps) {
   return (
-    <nav aria-label={label} className="mt-16 border-t border-border pt-8">
-      <Link
-        href={href}
-        className="group inline-flex flex-col gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-      >
-        <span className="text-sm text-accent">{label}</span>
-        <span className="inline-flex items-center gap-3 font-display text-3xl tracking-tight text-text transition-colors duration-300 group-hover:text-champagne sm:text-4xl">
-          {title}
-          <ArrowRight
-            aria-hidden
-            size={24}
-            strokeWidth={1.5}
-            className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-          />
-        </span>
-      </Link>
-    </nav>
+    <>
+      {/* In season the greeting comes first, so the page still ends on saffron. */}
+      {siteSeason === "christmas" ? <SeasonsGreeting /> : null}
+      <nav aria-label={label} className="band band-accent">
+        <Container className="py-16 sm:py-24">
+          <Link
+            href={href}
+            className="group inline-flex flex-col gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-8"
+          >
+            <span className="text-lg text-[color:var(--band-muted)]">{label}</span>
+            <span className="inline-flex items-center gap-4 font-display text-5xl leading-[0.98] tracking-[-0.035em] text-balance underline decoration-transparent decoration-2 underline-offset-[0.2em] transition-colors group-hover:decoration-current sm:text-7xl">
+              {title}
+              <ArrowRight
+                aria-hidden
+                strokeWidth={1.75}
+                className="size-9 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none sm:size-12"
+              />
+            </span>
+          </Link>
+        </Container>
+      </nav>
+    </>
   );
 }
 

@@ -1,30 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #151a18;
-  --surface: #202925;
-  --accent: #849d88;
-  --champagne: #d8c6a0;
-  --berry: #a3524a;
+  /* Two strong colours and one accent.
+     Spruce ink and linen carry the page and alternate in the bands; saffron
+     is the accent, kept to about a tenth of the page: buttons, links, the
+     current story segment and one saffron block per page. Warm yellow against
+     a muted spruce green, like the saffron buns of a Swedish December.
+     Everything else colourful comes from the screenshots. */
+  --background: #13201a;
+  --surface: #1d2e26;
   --text: #f0eee7;
+  --linen: #ece4d6;
+  --linen-ink: #2c1f18;
+  /* Reads as text on spruce (9.3:1) and as a fill under spruce text. Bright
+     yellow can't be read as text on linen, so there saffron only underlines
+     and links and buttons use the linen ink: see .band-linen. */
+  --saffron: #f2b632;
+  --accent: var(--saffron);
+  /* Christmas red, for the seasonal art only: Santa, the reindeer's nose, the
+     red bulbs and the In season dot. Not part of the everyday palette. */
+  --berry: #b0244f;
   --text-muted: color-mix(in srgb, var(--text) 68%, transparent);
-  --border: color-mix(in srgb, var(--accent) 28%, transparent);
-  --ring: color-mix(in srgb, var(--champagne) 70%, transparent);
+  --border: color-mix(in srgb, var(--text) 14%, transparent);
+  --ring: color-mix(in srgb, var(--accent) 85%, transparent);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --color-champagne: var(--champagne);
+  --color-linen: var(--linen);
+  --color-linen-ink: var(--linen-ink);
   --color-berry: var(--berry);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-instrument-serif);
+  /* One family: Familjen Grotesk, drawn by a Stockholm studio. Headings use it
+     at a heavier weight. */
+  --font-sans: var(--font-familjen);
+  --font-display: var(--font-familjen);
+  --font-display--font-variation-settings: "wght" 620;
   --font-mono: var(--font-geist-mono);
+}
+
+/* Bands: the project rows on the homepage alternate linen and ink, and the
+   year story's slides use linen, saffron and ink. Inside a band, colour
+   text and lines from these variables, not from the site tokens. */
+.band-ink {
+  --band-bg: var(--background);
+  --band-ink: var(--text);
+  --band-accent: var(--accent);
+}
+.band-linen {
+  --band-bg: var(--linen);
+  --band-ink: var(--linen-ink);
+  --band-accent: var(--saffron);
+  /* The site tokens follow the band, so ordinary components (chips, figures,
+     buttons, links) read correctly on linen without their own variants.
+     The accent becomes the linen ink: buttons and link text go dark. */
+  --background: var(--linen);
+  --surface: color-mix(in srgb, var(--linen-ink) 6%, var(--linen));
+  --text: var(--linen-ink);
+  --accent: var(--linen-ink);
+}
+/* On linen every link is ink text with a thick saffron underline, so saffron
+   still marks the links. Outside a layer on purpose: it wins over the
+   utilities' own decoration colours. */
+.band-linen a {
+  text-decoration-color: var(--saffron);
+  text-decoration-thickness: 4px;
+}
+.band-linen a:hover {
+  text-decoration-color: currentColor;
+}
+/* The ink slide of the story card sits on the surface, so it stands out from the page. */
+.band-surface {
+  --band-bg: var(--surface);
+  --band-ink: var(--text);
+  --band-accent: var(--accent);
+}
+.band-accent {
+  --band-bg: var(--accent);
+  --band-ink: var(--background);
+  --band-accent: var(--background);
+  --text: var(--background);
+}
+.band {
+  --band-muted: color-mix(in srgb, var(--band-ink) 80%, transparent);
+  --band-line: color-mix(in srgb, var(--band-ink) 28%, transparent);
+  /* Recomputed here so they use the band's --text, not the page's. */
+  --text-muted: color-mix(in srgb, var(--text) 74%, transparent);
+  --border: color-mix(in srgb, var(--text) 16%, transparent);
+  background-color: var(--band-bg);
+  color: var(--band-ink);
+}
+/* After a project or Lab write-up the article's own bottom padding is enough;
+   without this the greeting adds a second gap of plain spruce. */
+article + .seasons-greeting {
+  padding-top: 0;
+}
+
+/* A page whose last block fills the space above the footer (Contact). */
+main:has(> .fill-main) {
+  display: flex;
+  flex-direction: column;
+}
+.fill-main {
+  flex: 1 0 auto;
+}
+
+/* The saffron focus ring can disappear on a band; use the band's ink. */
+.band :focus-visible {
+  outline-color: var(--band-ink);
 }
 
 @layer base {
@@ -76,8 +164,8 @@
     transform-origin: center;
   }
 
-  .advent-flame.bg-champagne {
-    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--champagne) 70%, transparent);
+  .advent-flame.bg-linen {
+    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--linen) 70%, transparent);
     animation: advent-flicker 2.4s ease-in-out infinite alternate;
   }
 
@@ -89,8 +177,8 @@
     animation: bulb-glow 3.2s ease-in-out infinite alternate;
   }
 
-  .holiday-bulb.bg-champagne {
-    color: color-mix(in srgb, var(--champagne) 75%, transparent);
+  .holiday-bulb.bg-linen {
+    color: color-mix(in srgb, var(--linen) 75%, transparent);
   }
 
   .holiday-bulb.bg-berry {
@@ -120,7 +208,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .advent-flame.bg-champagne,
+    .advent-flame.bg-linen,
     .greeting-star,
     .sleigh-bob,
     .sleigh-wave,
@@ -158,6 +246,47 @@ html[data-season="off"] .seasonal {
 @media (max-height: 500px) {
   .holiday-lights {
     display: none;
+  }
+}
+
+/* The year story on the homepage: the current segment fills over six seconds,
+   then the story moves on (YearStory listens for animationend). Hover, or
+   keyboard focus on a link in a slide, holds it; with reduced motion nothing
+   moves and the visitor steps through by hand. */
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.story-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.story-fill[data-state="done"] {
+  transform: scaleX(1);
+}
+
+.story-fill[data-state="playing"],
+.story-fill[data-state="paused"] {
+  animation: story-fill 6s linear forwards;
+}
+
+.story-fill[data-state="paused"],
+.story:hover .story-fill,
+.story:has(.story-slides :focus-visible) .story-fill {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-fill[data-state="playing"],
+  .story-fill[data-state="paused"] {
+    animation: none;
+    transform: scaleX(1);
   }
 }
 

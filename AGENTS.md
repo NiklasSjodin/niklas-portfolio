@@ -45,8 +45,9 @@ Node 20+ and npm (the lockfile is npm, don't switch package manager).
 - React 19, TypeScript strict, `@/*` → `src/*`.
 - Tailwind CSS v4, configured in CSS (`src/app/globals.css`), not in a JS config.
 - MDX for notes via `next-mdx-remote/rsc`; frontmatter parsed with `yaml`.
-- Icons: `lucide-react`. Fonts via `next/font`: Geist (body), Instrument Serif
-  (`font-display`, headings), Geist Mono.
+- Icons: `lucide-react`. Fonts via `next/font`: Familjen Grotesk (body and,
+  heavier, `font-display` headings) and Geist Mono (code in notes, not
+  preloaded). One family on purpose; don't add a second without asking.
 
 ## How it is built
 
@@ -84,27 +85,51 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   matched against loaded slugs, never used to build a file path. Keep it that way.
 - **Share images:** each route has an `opengraph-image.tsx` that calls
   `renderShareImage()` in `src/lib/share-image.tsx`. A new route needs one.
+  It repeats the palette as hex (it can't read CSS) and uses the static
+  Familjen Grotesk WOFF files in `src/assets/`; keep both in step with
+  `globals.css`.
 - **Site settings** live in `src/lib/site.ts`: URL, name, headline, contact,
   `siteAvailability` (badge, `undefined` hides it), `siteSeason`.
 - **Seasonal theme:** `siteSeason = "christmas"` turns on snow, sleigh, lights,
-  Advent candles and the greeting band above the footer. An inline script (`src/lib/season.ts`)
+  Advent candles and the greeting band, which `ContactBand` and `NextItem` render
+  just before the saffron block so every page still ends on saffron. An inline script (`src/lib/season.ts`)
   also hides them by the visitor's date outside 27 Nov – 13 Jan via
   `html[data-season="off"]`. Seasonal elements carry the `.seasonal` class.
 
 ## Design rules
 
+- Two strong colours and one accent: spruce ink (`background`, `surface`) and
+  `linen` (`linen-ink` for text on it), with saffron `accent` kept to about a
+  tenth of the page (buttons, links, the current story segment). `accent` is
+  for text and fills on spruce. On linen, links and buttons use the linen ink and
+  saffron only underlines (handled in `.band-linen`). `berry` is a Christmas red
+  for the seasonal art only (Santa, the red bulbs, the In season dot), never
+  for everyday UI. Seasonal art uses `linen` for its warm light.
 - Colours only from the tokens in `globals.css`: `background`, `surface`,
-  `accent` (sage), `champagne`, `berry`, `text`, `text-muted`, `border`, `ring`.
-  Use them as Tailwind classes (`bg-surface`, `text-champagne`). No raw hex in
+  `linen`, `linen-ink`, `accent`, `berry`, `text`, `text-muted`,
+  `border`, `ring`.
+  Use them as Tailwind classes (`bg-surface`, `text-accent`). No raw hex in
   components (the share image is the exception: it can't read CSS).
+- Bands (`band band-linen`, `-ink`, `-surface`, `-accent`) set `--band-bg`,
+  `--band-ink`, `--band-accent`, `--band-muted` and `--band-line`. Inside
+  `band-linen` the site tokens (`text`, `text-muted`, `border`, `surface`,
+  `accent`) are remapped to their linen equivalents, so ordinary components
+  work there; new band-specific styling still uses the `--band-*` variables.
+  The story slides use linen, saffron and surface.
+- Every page follows one rhythm: an ink title, linen for the facts or the list
+  (`ProjectBand` rows alternate linen and ink), and one saffron block where a
+  visit ends: `ContactBand` on Home, Projects, About, Lab, Now, Notes, the 404
+  pages and Contact (where it is the page; `compact` on short pages such as
+  Lab and Now, so saffron stays near a tenth), `NextItem` on project and Lab pages. Keep it to one per page.
 - Dark theme only. Layout width comes from `Container` (`max-w-5xl`) and
   vertical rhythm from `Section`; reuse them instead of new wrappers.
-- Headings use `font-display`. Keep the quiet, editorial look: no new
+- Headings use `font-display`. Outside the bands, keep the quiet look: no new
   colours, gradients, shadows or animation libraries without asking.
 - Accessibility is a requirement, not polish: semantic landmarks,
   `aria-labelledby` on sections, alt text on every image, visible focus,
   standalone links at least 24px tall, and `prefers-reduced-motion` respected
   by any animation.
+- Chips and pills are outlined, never filled, so no fourth tone creeps in.
 - Images: `width`/`height` must be the file's real pixel size. Cards crop
   covers to 16:10 from the top.
 
@@ -146,10 +171,13 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - He refers to the site by what he sees. Common names and where they live:
   - **hero / intro** — top of the homepage, `src/app/page.tsx` (`#hero-heading`);
     headline and tagline from `site.ts`
-  - **intro strip** — the line under the intro: first Now item (with
-    milestone bar if it has `progress`) and, in season, the Advent candles
-  - **Selected work** — the project rows on the homepage (`#work`), every
-    project from `projects.ts` in file order, image alternating sides
+  - **year story / story card** (was the intro strip) — the card beside the
+    hero headline: the portrait as cover, then Wrapped-style slides computed
+    from content in `src/lib/year-in-review.tsx`, played by `YearStory`; in
+    season the Advent candles sit under the hero buttons
+  - **Selected work** — the project bands on the homepage (`#work`), every
+    project from `projects.ts` in file order, alternating linen and ink, the
+    screenshot alternating sides
   - **facts box** — status, context, year, stack, role, outcome at the top of
     a project page
   - **chips** — the `stack` items on cards and project pages

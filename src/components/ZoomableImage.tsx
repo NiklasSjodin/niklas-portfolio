@@ -54,7 +54,7 @@ export function ZoomableImage({ image, priority, sizes, className }: ZoomableIma
           <button
             type="submit"
             aria-label="Close"
-            className="rounded-full border border-border bg-background/90 p-2 text-text transition-colors hover:text-champagne focus-visible:outline-2 focus-visible:outline-ring"
+            className="rounded-full border border-border bg-background/90 p-2 text-text transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-ring"
           >
             <X aria-hidden size={18} strokeWidth={1.5} />
           </button>

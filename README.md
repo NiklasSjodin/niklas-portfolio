@@ -141,9 +141,23 @@ published.
 
 ## Now page
 
-Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. The
-homepage shows the first item in the strip under the intro, with a milestone
-bar when the item has `progress`; `/now` shows the whole list.
+Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. `/now`
+shows the whole list.
+
+## The year story on the homepage
+
+The story card beside the hero headline ("2026 so far") is a short story in the
+style of the Wrapped tools: the portrait is its cover, then one sentence per
+slide. Its sentences are worked out from the content, so there is
+nothing to edit by hand (`src/lib/year-in-review.tsx`):
+
+- how many projects have this year's `year`, and how many are `completed`
+- which of them have `context: "work"`
+- the first Now item with `progress`: its label, milestone and a milestone bar
+- how many Lab entries there are, and how many are `"in-use"`
+
+"This year" is the year of `nowUpdated`. A sentence with nothing to say (no
+work projects, say) is left out.
 
 ## Availability
 

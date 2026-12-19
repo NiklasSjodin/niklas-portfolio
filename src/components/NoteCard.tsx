@@ -26,7 +26,7 @@ export function NoteCard({ note }: NoteCardProps) {
           {note.status === "draft" ? <NoteDraftBadge /> : null}
         </div>
 
-        <h2 className="mt-3 font-display text-3xl tracking-tight text-text text-balance transition-colors duration-300 group-hover:text-champagne sm:text-4xl">
+        <h2 className="mt-3 font-display text-3xl tracking-tight text-text text-balance transition-colors duration-300 group-hover:text-accent sm:text-4xl">
           <Link
             href={`/notes/${note.slug}`}
             className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"

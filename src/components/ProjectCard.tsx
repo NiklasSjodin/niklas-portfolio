@@ -1,31 +1,17 @@
 import { Snowflake } from "lucide-react";
-import {
-  projectContextLabels,
-  projectStatusLabels,
-  type ProjectContext,
-  type ProjectStatus,
-} from "@/types/project";
+import { projectStatusLabels, type ProjectStatus } from "@/types/project";
 
 export function ProjectStatusLabel({ status }: { status: ProjectStatus }) {
   return (
-    <span className="text-sm text-accent">
+    <span className="text-sm text-text-muted">
       {projectStatusLabels[status]}
-    </span>
-  );
-}
-
-/** "Work" or "Personal", as a small outlined badge. */
-export function ProjectContextBadge({ context }: { context: ProjectContext }) {
-  return (
-    <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-text-muted">
-      {projectContextLabels[context]}
     </span>
   );
 }
 
 export function ProjectSampleBadge({ label = "Sample" }: { label?: string }) {
   return (
-    <span className="rounded-full border border-champagne/50 px-2.5 py-0.5 text-xs text-champagne">
+    <span className="rounded-full border border-accent/50 px-2.5 py-0.5 text-xs text-accent">
       {label}
     </span>
   );
@@ -46,7 +32,7 @@ export function ProjectStack({
       {stack.map((item) => (
         <li
           key={item}
-          className="rounded-full border border-border bg-surface/60 px-2.5 py-1 text-xs text-text-muted"
+          className="rounded-full border border-border px-3 py-1 text-sm text-text-muted"
         >
           {item}
         </li>
@@ -74,7 +60,7 @@ export function ProjectSeasonalNote({
   className?: string;
 }) {
   return (
-    <p className={`seasonal flex items-start gap-2.5 text-sm leading-relaxed text-champagne ${className}`}>
+    <p className={`seasonal flex items-start gap-2.5 text-sm leading-relaxed text-accent ${className}`}>
       <Snowflake aria-hidden size={16} className="mt-0.5 shrink-0" />
       {text}
     </p>
