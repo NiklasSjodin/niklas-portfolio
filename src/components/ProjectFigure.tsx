@@ -8,7 +8,11 @@ type ProjectFigureProps = {
   className?: string;
 };
 
-/** A project screenshot with an optional caption. Click to view full size. */
+/**
+ * A project screenshot with an optional caption. Tall screenshots are cropped
+ * from the top at 36rem so they don't fill several screens; click to view the
+ * whole image full size.
+ */
 export function ProjectFigure({ image, priority = false, className = "" }: ProjectFigureProps) {
   return (
     <figure className={`m-0 ${className}`.trim()}>
@@ -16,7 +20,7 @@ export function ProjectFigure({ image, priority = false, className = "" }: Proje
         image={image}
         priority={priority}
         sizes="(min-width: 768px) 48rem, 100vw"
-        className="h-auto w-full rounded-lg border border-border bg-surface shadow-[0_24px_60px_-30px_rgba(0,0,0,0.7)] transition-[border-color] duration-300 group-hover:border-accent"
+        className="h-auto max-h-[36rem] w-full rounded-lg border object-cover object-top border-border bg-surface shadow-[0_24px_60px_-30px_rgba(0,0,0,0.7)] transition-[border-color] duration-300 group-hover:border-accent"
       />
       {image.caption ? (
         <figcaption className="mt-3 text-sm leading-relaxed text-text-muted">

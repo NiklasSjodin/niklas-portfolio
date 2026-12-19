@@ -87,7 +87,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - **Site settings** live in `src/lib/site.ts`: URL, name, headline, contact,
   `siteAvailability` (badge, `undefined` hides it), `siteSeason`.
 - **Seasonal theme:** `siteSeason = "christmas"` turns on snow, sleigh, lights,
-  Advent candles and the footer greeting. An inline script (`src/lib/season.ts`)
+  Advent candles and the greeting band above the footer. An inline script (`src/lib/season.ts`)
   also hides them by the visitor's date outside 27 Nov – 13 Jan via
   `html[data-season="off"]`. Seasonal elements carry the `.seasonal` class.
 

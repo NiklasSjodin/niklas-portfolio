@@ -73,11 +73,14 @@ export async function generateMetadata({
   };
 }
 
+/** The project's <h1>, which also names the page section. */
+const titleId = "project-title";
+
 export default function ProjectPage({
   params,
 }: PageProps<"/projects/[slug]">) {
   return (
-    <Section>
+    <Section ariaLabelledBy={titleId}>
       <div className="max-w-3xl">
         <BackToProjects />
         <Suspense fallback={<ProjectArticleFallback />}>
@@ -98,7 +101,6 @@ async function ProjectArticle({
     notFound();
   }
 
-  const titleId = "project-title";
   const next = nextAfter(getAllProjects(), project.slug);
 
   return (

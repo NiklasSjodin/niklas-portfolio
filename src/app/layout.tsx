@@ -104,7 +104,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         {siteSeason === "christmas" ? <SeasonsGreeting /> : null}
-        <Footer hasNotes={notes.length > 0} season={siteSeason} />
+        <Footer hasNotes={notes.length > 0} />
       </body>
     </html>
   );
