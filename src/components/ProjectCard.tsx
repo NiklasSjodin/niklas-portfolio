@@ -1,24 +1,10 @@
 import { Snowflake } from "lucide-react";
-import {
-  projectContextLabels,
-  projectStatusLabels,
-  type ProjectContext,
-  type ProjectStatus,
-} from "@/types/project";
+import { projectStatusLabels, type ProjectStatus } from "@/types/project";
 
 export function ProjectStatusLabel({ status }: { status: ProjectStatus }) {
   return (
     <span className="text-sm text-text-muted">
       {projectStatusLabels[status]}
-    </span>
-  );
-}
-
-/** "Work" or "Personal", as a small outlined badge. */
-export function ProjectContextBadge({ context }: { context: ProjectContext }) {
-  return (
-    <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-text-muted">
-      {projectContextLabels[context]}
     </span>
   );
 }

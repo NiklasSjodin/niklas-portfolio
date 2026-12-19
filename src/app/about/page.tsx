@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Dumbbell, House, IceCreamCone } from "lucide-react";
 import { Button } from "@/components/Button";
+import { ContactBand } from "@/components/ContactBand";
 import { Section } from "@/components/Section";
 import { siteAvailability, siteContact } from "@/lib/site";
 
@@ -68,7 +69,7 @@ export default function AboutPage() {
           <div>
             <h1
               id="about-heading"
-              className="max-w-2xl font-display text-5xl leading-[1.08] tracking-tight text-text sm:text-6xl"
+              className="max-w-2xl font-display text-5xl leading-[0.95] tracking-[-0.035em] text-text text-balance sm:text-7xl"
             >
               A backend engineer, driven by curiosity.
             </h1>
@@ -104,15 +105,15 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section ariaLabelledBy="at-work-heading" className="border-t border-border">
+      <Section ariaLabelledBy="at-work-heading" className="band band-linen">
         <div className="max-w-2xl">
           <h2
             id="at-work-heading"
-            className="font-display text-3xl leading-tight tracking-tight text-text sm:text-4xl"
+            className="font-display text-4xl leading-none tracking-[-0.03em] text-text sm:text-6xl"
           >
             At work
           </h2>
-          <div className="mt-6 space-y-6 text-lg leading-relaxed text-text-muted">
+          <div className="mt-8 space-y-6 text-lg leading-relaxed text-text-muted">
             <p>
               I build integrations that move and process data between systems.
             </p>
@@ -156,12 +157,12 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section ariaLabelledBy="more-heading" className="border-t border-border">
+      <Section ariaLabelledBy="more-heading">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-20">
           <div className="md:sticky md:top-28 md:self-start">
             <h2
               id="more-heading"
-              className="font-display text-3xl leading-tight tracking-tight text-text sm:text-4xl"
+              className="font-display text-4xl leading-none tracking-[-0.03em] text-text text-balance sm:text-5xl"
             >
               A little more about me
             </h2>
@@ -227,6 +228,8 @@ export default function AboutPage() {
           </p>
         </div>
       </Section>
+
+      <ContactBand />
     </>
   );
 }

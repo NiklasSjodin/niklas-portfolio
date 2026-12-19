@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Mail, Snowflake } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { AdventCandles } from "@/components/AdventCandles";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
-import { EmailLink, EmailText } from "@/components/EmailLink";
+import { ContactBand } from "@/components/ContactBand";
+import { ProjectBand } from "@/components/ProjectBand";
 import { Snowbank, Snowfall } from "@/components/Snowfall";
 import { YearStory } from "@/components/YearStory";
 import { skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
-import { getAllProjects, type Project } from "@/lib/projects";
-import { rssAlternate, siteAvailability, siteContact, siteEmail, siteName, siteSeason } from "@/lib/site";
+import { getAllProjects } from "@/lib/projects";
+import { rssAlternate, siteAvailability, siteName, siteSeason } from "@/lib/site";
 import { getYearInReview } from "@/lib/year-in-review";
-import { projectContextLabels, projectStatusLabels } from "@/types/project";
 
 /** The page's own alternates replace the layout's, so the feed is repeated here. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,96 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
       ...(notes.length > 0 ? { types: rssAlternate } : {}),
     },
   };
-}
-
-/** Links on the raspberry contact block: ink on raspberry, underlined. */
-const contactLink =
-  "underline decoration-[color:var(--band-line)] decoration-2 underline-offset-[0.25em] transition-colors hover:decoration-current";
-
-/** Outlined pill in the colour of the band it sits on. */
-const bandPill =
-  "inline-flex items-center gap-1.5 rounded-full border border-[color:var(--band-line)] px-3 py-1 text-sm";
-
-/**
- * One project as a full-width band, alternating linen and ink, with a large
- * screenshot. The whole band is the link, through the "View" link's ::after.
- */
-function ProjectBand({ project, index }: { project: Project; index: number }) {
-  const cover = project.cover ?? project.images?.[0];
-  const imageFirst = index % 2 === 0;
-  const headingId = `project-${project.slug}`;
-  const seasonal = siteSeason && project.seasonal;
-
-  return (
-    <li aria-labelledby={headingId} className={`band ${index % 2 === 0 ? "band-linen" : "band-ink"} relative`}>
-      {/* The screenshot always takes the wider column, on whichever side it sits. */}
-      <Container
-        className={`grid gap-9 py-14 sm:py-20 lg:items-center lg:gap-14 lg:py-24 ${
-          imageFirst
-            ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
-            : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-        }`}
-      >
-        <div className={`min-w-0 ${imageFirst ? "lg:order-last" : ""}`}>
-          <ul aria-label="About this project" className="flex flex-wrap gap-2">
-            <li className={bandPill}>{projectStatusLabels[project.status]}</li>
-            <li className={bandPill}>{projectContextLabels[project.context]}</li>
-            {seasonal ? (
-              <li className={`seasonal ${bandPill}`}>
-                <span aria-hidden className="size-1.5 rounded-full bg-berry" />
-                In season
-              </li>
-            ) : null}
-          </ul>
-          <h3
-            id={headingId}
-            className="mt-6 font-display text-5xl leading-[0.95] tracking-[-0.03em] text-balance sm:text-6xl"
-          >
-            {project.title}
-          </h3>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-[color:var(--band-muted)]">
-            {project.summary}
-          </p>
-          {seasonal ? (
-            <p className="seasonal mt-4 flex max-w-lg items-start gap-2.5 text-[color:var(--band-muted)]">
-              <Snowflake aria-hidden size={16} className="mt-1 shrink-0" />
-              {project.seasonal}
-            </p>
-          ) : null}
-          <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
-            {project.stack.map((item) => (
-              <li
-                key={item}
-                className="rounded-full bg-[color:var(--band-line)] px-3 py-1 text-sm"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8">
-            <Link
-              href={`/projects/${project.slug}`}
-              className="text-lg font-medium underline decoration-[color:var(--band-accent)] decoration-2 underline-offset-[0.3em] outline-none transition-colors hover:decoration-current after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[color:var(--band-ink)]"
-            >
-              View {project.title}
-            </Link>
-          </p>
-        </div>
-
-        {cover ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-[color:var(--band-line)] max-lg:order-first">
-            <Image
-              src={cover.src}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 38rem, 100vw"
-              className="object-cover object-left-top"
-            />
-          </div>
-        ) : null}
-      </Container>
-    </li>
-  );
 }
 
 export default async function HomePage() {
@@ -259,57 +168,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Contact: the one loud block on the page, where a visit should end. */}
-      <section aria-labelledby="contact-heading" className="band band-accent">
-        <Container className="grid gap-12 py-20 sm:py-28 md:grid-cols-2 md:items-end md:gap-16">
-          <div>
-            <h2
-              id="contact-heading"
-              className="font-display text-5xl leading-[0.98] tracking-[-0.035em] text-balance lg:text-6xl"
-            >
-              Have something in mind?
-            </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
-              Questions, ideas or just saying hello: the inbox is open.
-            </p>
-          </div>
-          <ul className="flex flex-col gap-4">
-            {siteEmail ? (
-              <li>
-                <EmailLink
-                  {...siteEmail}
-                  className={`inline-flex items-center gap-3 text-xl font-medium [overflow-wrap:anywhere] sm:text-2xl ${contactLink}`}
-                >
-                  <Mail aria-hidden size={24} className="shrink-0" />
-                  <EmailText {...siteEmail} />
-                </EmailLink>
-              </li>
-            ) : null}
-            <li>
-              <a
-                href={siteContact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-3 text-xl ${contactLink}`}
-              >
-                <ArrowUpRight aria-hidden size={22} />
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                href={siteContact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-3 text-xl ${contactLink}`}
-              >
-                <ArrowUpRight aria-hidden size={22} />
-                GitHub
-              </a>
-            </li>
-          </ul>
-        </Container>
-      </section>
+      <ContactBand />
     </>
   );
 }

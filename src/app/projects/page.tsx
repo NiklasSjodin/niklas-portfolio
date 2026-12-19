@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import {
-  ProjectContextBadge,
-  ProjectSeasonalBadge,
-  ProjectSampleBadge,
-  ProjectStack,
-  ProjectStatusLabel,
-} from "@/components/ProjectCard";
-import { Section } from "@/components/Section";
+import { ContactBand } from "@/components/ContactBand";
+import { Container } from "@/components/Container";
+import { ProjectBand } from "@/components/ProjectBand";
 import { getAllProjects } from "@/lib/projects";
-import { siteSeason } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -24,85 +16,43 @@ export default function ProjectsPage() {
   const hasSamples = projects.some((project) => project.sample);
 
   return (
-    <Section ariaLabelledBy="projects-heading">
-      <header className="max-w-2xl">
-        <h1
-          id="projects-heading"
-          className="font-display text-4xl tracking-tight text-text sm:text-5xl"
-        >
-          Projects
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-text-muted">
-          Things I&rsquo;ve built, at work and in my own time. Each entry is a
-          short account of what it is, how it is built and where it stands.
-        </p>
-        {hasSamples ? (
-          <p className="mt-4 text-sm leading-relaxed text-text-muted">
-            Entries marked <span className="text-accent">Sample</span> are
-            outlines. The real write-up still has to be filled in.
-          </p>
-        ) : null}
-      </header>
+    <>
+      <section aria-labelledby="projects-heading">
+        <Container className="pt-14 pb-14 sm:pt-20 sm:pb-20">
+          <header className="max-w-3xl">
+            <h1
+              id="projects-heading"
+              className="font-display text-6xl leading-[0.95] tracking-[-0.035em] text-text sm:text-8xl"
+            >
+              Projects
+            </h1>
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl sm:leading-relaxed">
+              Things I&rsquo;ve built, at work and in my own time. Each entry is a
+              short account of what it is, how it is built and where it stands.
+            </p>
+            {hasSamples ? (
+              <p className="mt-4 text-sm leading-relaxed text-text-muted">
+                Entries marked <span className="text-text">Sample</span> are
+                outlines. The real write-up still has to be filled in.
+              </p>
+            ) : null}
+          </header>
+        </Container>
 
-      {projects.length > 0 ? (
-        <ul className="mt-14 border-b border-border sm:mt-20">
-          {projects.map((project) => {
-            const cover = project.cover ?? project.images?.[0];
+        {projects.length > 0 ? (
+          <ul>
+            {projects.map((project, index) => (
+              <ProjectBand key={project.slug} project={project} index={index} headingLevel="h2" />
+            ))}
+          </ul>
+        ) : (
+          <Container className="pb-20">
+            <p className="text-text-muted">No projects listed yet. Check back soon.</p>
+          </Container>
+        )}
+      </section>
 
-            return (
-              <li
-                key={project.slug}
-                className="group relative grid gap-5 border-t border-border py-8 sm:gap-6 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:py-10"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <ProjectStatusLabel status={project.status} />
-                    <ProjectContextBadge context={project.context} />
-                    {project.sample ? <ProjectSampleBadge /> : null}
-                    {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
-                  </div>
-                  <h2 className="mt-3 font-display text-4xl leading-none tracking-tight text-text transition-colors duration-300 group-hover:text-accent sm:text-5xl lg:text-6xl">
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
-                    >
-                      {project.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-4 max-w-xl leading-relaxed text-text-muted">
-                    {project.summary}
-                  </p>
-                  <ProjectStack stack={project.stack} className="mt-5" />
-                  {/* A visible cue: the whole row is the link, via the title's ::after. */}
-                  <p aria-hidden className="mt-6">
-                    <span className="font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors group-hover:decoration-accent">
-                      View {project.title}
-                    </span>
-                  </p>
-                </div>
-                {cover ? (
-                  <div className="pointer-events-none relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface max-md:order-first">
-                    {/* The same dark mat as the homepage covers. */}
-                    <div className="absolute inset-2 overflow-hidden rounded-md border border-border sm:inset-3 md:inset-2">
-                      <Image
-                        src={cover.src}
-                        alt=""
-                        fill
-                        sizes="(min-width: 768px) 15rem, 100vw"
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    </div>
-                  </div>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className="mt-14 text-text-muted">
-          No projects listed yet. Check back soon.
-        </p>
-      )}
-    </Section>
+      <ContactBand />
+    </>
   );
 }

@@ -102,13 +102,18 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - Colours only from the tokens in `globals.css`: `background`, `surface`,
   `linen`, `linen-ink`, `accent`, `accent-deep`, `berry`, `text`, `text-muted`,
   `border`, `ring`.
-  Use them as Tailwind classes (`bg-surface`, `text-champagne`). No raw hex in
+  Use them as Tailwind classes (`bg-surface`, `text-accent`). No raw hex in
   components (the share image is the exception: it can't read CSS).
 - Bands (`band band-linen`, `-ink`, `-surface`, `-accent`) set `--band-bg`,
-  `--band-ink`, `--band-accent`, `--band-muted` and `--band-line`; inside a
-  band, colour text and lines from those, not from the site tokens. The
-  homepage project rows alternate linen and ink; the story slides use linen,
-  raspberry and surface.
+  `--band-ink`, `--band-accent`, `--band-muted` and `--band-line`. Inside
+  `band-linen` the site tokens (`text`, `text-muted`, `border`, `surface`,
+  `accent`) are remapped to their linen equivalents, so ordinary components
+  work there; new band-specific styling still uses the `--band-*` variables.
+  The story slides use linen, raspberry and surface.
+- Every page follows one rhythm: an ink title, linen for the facts or the list
+  (`ProjectBand` rows alternate linen and ink), and one raspberry block where a
+  visit ends: `ContactBand` on Home, Projects, About, Lab, Now and Contact (where
+  it is the page), `NextItem` on project and Lab pages. Keep it to one per page.
 - Dark theme only. Layout width comes from `Container` (`max-w-5xl`) and
   vertical rhythm from `Section`; reuse them instead of new wrappers.
 - Headings use `font-display`. Outside the bands, keep the quiet look: no new

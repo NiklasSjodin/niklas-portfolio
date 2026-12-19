@@ -10,10 +10,10 @@ import {
   ProjectStatusLabel,
   ProjectStack,
 } from "@/components/ProjectCard";
+import { Container } from "@/components/Container";
 import { ProjectFigure } from "@/components/ProjectFigure";
 import { NextItem, nextAfter } from "@/components/NextItem";
 import { ProjectLinks } from "@/components/ProjectLinks";
-import { Section } from "@/components/Section";
 import {
   getAllProjects,
   getProjectBySlug,
@@ -80,14 +80,9 @@ export default function ProjectPage({
   params,
 }: PageProps<"/projects/[slug]">) {
   return (
-    <Section ariaLabelledBy={titleId}>
-      <div className="max-w-3xl">
-        <BackToProjects />
-        <Suspense fallback={<ProjectArticleFallback />}>
-          <ProjectArticle params={params} />
-        </Suspense>
-      </div>
-    </Section>
+    <Suspense fallback={<ProjectArticleFallback />}>
+      <ProjectArticle params={params} />
+    </Suspense>
   );
 }
 
@@ -106,89 +101,104 @@ async function ProjectArticle({
   return (
     <>
       <article aria-labelledby={titleId}>
-        <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <ProjectStatusLabel status={project.status} />
-          {project.sample ? <ProjectSampleBadge /> : null}
-          {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
-        </div>
+        {/* The headline and the facts box on linen; the write-up on ink. */}
+        {/* The back link stays on ink, clear of the string of lights in season. */}
+        <Container className="pt-10 pb-8 sm:pt-12">
+          <BackToProjects />
+        </Container>
+        <header className="band band-linen">
+          <Container className="pt-12 pb-14 sm:pt-16 sm:pb-20">
+            <div className="max-w-3xl">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <ProjectStatusLabel status={project.status} />
+                {project.sample ? <ProjectSampleBadge /> : null}
+                {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
+              </div>
 
-        <h1
-          id={titleId}
-          className="mt-4 font-display text-4xl tracking-tight text-text text-balance sm:text-5xl md:text-6xl"
-        >
-          {project.title}
-        </h1>
-
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl">
-          {project.description}
-        </p>
-        {siteSeason && project.seasonal ? (
-          <ProjectSeasonalNote text={project.seasonal} className="mt-5 max-w-2xl" />
-        ) : null}
-
-        <ProjectFacts project={project} />
-
-        {project.images && project.images.length > 0 ? (
-          <div className="mt-12 space-y-10">
-            {project.images.map((image, position) => (
-              <ProjectFigure key={image.src} image={image} priority={position === 0} />
-            ))}
-          </div>
-        ) : null}
-
-        {project.sections?.map((section, position) => (
-          <section
-            key={section.heading}
-            aria-labelledby={`project-section-${position}`}
-            className="mt-14 max-w-2xl"
-          >
-            <h2
-              id={`project-section-${position}`}
-              className="font-display text-3xl tracking-tight text-text"
-            >
-              {section.heading}
-            </h2>
-            {section.body.split(/\n\s*\n/).map((paragraph) => (
-              <p
-                key={paragraph}
-                className="mt-5 text-lg leading-relaxed text-text-muted"
+              <h1
+                id={titleId}
+                className="mt-4 font-display text-5xl leading-[0.95] tracking-[-0.035em] text-text text-balance sm:text-7xl"
               >
-                {paragraph}
+                {project.title}
+              </h1>
+
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted sm:text-xl sm:leading-relaxed">
+                {project.description}
               </p>
-            ))}
-            {section.image ? (
-              <ProjectFigure image={section.image} className="mt-8 md:-mr-24" />
+              {siteSeason && project.seasonal ? (
+                <ProjectSeasonalNote text={project.seasonal} className="mt-5 max-w-2xl" />
+              ) : null}
+
+              <ProjectFacts project={project} />
+            </div>
+          </Container>
+        </header>
+
+        <Container className="pt-14 pb-20 sm:pt-20 sm:pb-28">
+          <div className="max-w-3xl">
+            {project.images && project.images.length > 0 ? (
+              <div className="space-y-10">
+                {project.images.map((image, position) => (
+                  <ProjectFigure key={image.src} image={image} priority={position === 0} />
+                ))}
+              </div>
             ) : null}
-          </section>
-        ))}
 
-        {project.sample ? (
-          <p className="mt-8 max-w-2xl rounded-lg border border-dashed border-accent/50 bg-accent/5 p-5 text-sm leading-relaxed text-text-muted">
-            <strong className="font-medium text-accent">Sample entry.</strong>{" "}
-            This is an outline, not a finished case study. Nothing below is a
-            completed feature, a result or a link.
-          </p>
-        ) : null}
+            {project.sections?.map((section, position) => (
+              <section
+                key={section.heading}
+                aria-labelledby={`project-section-${position}`}
+                className="mt-14 max-w-2xl first:mt-0"
+              >
+                <h2
+                  id={`project-section-${position}`}
+                  className="font-display text-3xl tracking-tight text-text"
+                >
+                  {section.heading}
+                </h2>
+                {section.body.split(/\n\s*\n/).map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="mt-5 text-lg leading-relaxed text-text-muted"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+                {section.image ? (
+                  <ProjectFigure image={section.image} className="mt-8 md:-mr-24" />
+                ) : null}
+              </section>
+            ))}
 
-        {project.outline && project.outline.length > 0 ? (
-          <section aria-labelledby="project-outline-heading" className="mt-14 max-w-2xl">
-            <h2
-              id="project-outline-heading"
-              className="font-display text-3xl tracking-tight text-text"
-            >
-              Still to write
-            </h2>
-            <ul className="mt-6 list-disc space-y-2 pl-6 leading-8 text-text/90 marker:text-text-muted">
-              {project.outline.map((item) => (
-                <li key={item} className="pl-1">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+            {project.sample ? (
+              <p className="mt-8 max-w-2xl rounded-lg border border-dashed border-accent/50 bg-accent/5 p-5 text-sm leading-relaxed text-text-muted">
+                <strong className="font-medium text-accent">Sample entry.</strong>{" "}
+                This is an outline, not a finished case study. Nothing below is a
+                completed feature, a result or a link.
+              </p>
+            ) : null}
 
-        <ProjectLinks links={project.links} />
+            {project.outline && project.outline.length > 0 ? (
+              <section aria-labelledby="project-outline-heading" className="mt-14 max-w-2xl">
+                <h2
+                  id="project-outline-heading"
+                  className="font-display text-3xl tracking-tight text-text"
+                >
+                  Still to write
+                </h2>
+                <ul className="mt-6 list-disc space-y-2 pl-6 leading-8 text-text/90 marker:text-text-muted">
+                  {project.outline.map((item) => (
+                    <li key={item} className="pl-1">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            <ProjectLinks links={project.links} />
+          </div>
+        </Container>
       </article>
 
       {next ? (
@@ -258,7 +268,8 @@ function BackToProjects() {
 
 function ProjectArticleFallback() {
   return (
-    <div className="mt-12 max-w-2xl" aria-busy="true">
+    <div className="band band-linen" aria-busy="true">
+      <Container className="pt-10 pb-14 sm:pt-14 sm:pb-20">
       <p className="sr-only" role="status">
         Loading project
       </p>
@@ -266,6 +277,7 @@ function ProjectArticleFallback() {
       <div className="mt-6 h-12 w-2/3 rounded bg-surface" />
       <div className="mt-6 h-4 w-full rounded bg-surface" />
       <div className="mt-3 h-4 w-4/5 rounded bg-surface" />
+      </Container>
     </div>
   );
 }

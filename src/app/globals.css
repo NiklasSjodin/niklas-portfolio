@@ -55,6 +55,12 @@
   --band-bg: var(--linen);
   --band-ink: var(--linen-ink);
   --band-accent: var(--accent-deep);
+  /* The site tokens follow the band, so ordinary components (chips, figures,
+     buttons, links) read correctly on linen without their own variants. */
+  --background: var(--linen);
+  --surface: color-mix(in srgb, var(--linen-ink) 6%, var(--linen));
+  --text: var(--linen-ink);
+  --accent: var(--accent-deep);
 }
 /* The ink slide of the story card sits on the surface, so it stands out from the page. */
 .band-surface {
@@ -66,10 +72,14 @@
   --band-bg: var(--accent);
   --band-ink: var(--background);
   --band-accent: var(--background);
+  --text: var(--background);
 }
 .band {
   --band-muted: color-mix(in srgb, var(--band-ink) 80%, transparent);
   --band-line: color-mix(in srgb, var(--band-ink) 28%, transparent);
+  /* Recomputed here so they use the band's --text, not the page's. */
+  --text-muted: color-mix(in srgb, var(--text) 74%, transparent);
+  --border: color-mix(in srgb, var(--text) 16%, transparent);
   background-color: var(--band-bg);
   color: var(--band-ink);
 }
