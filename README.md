@@ -39,7 +39,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/content/projects.ts` — project entries
 - `src/content/lab.ts` — Lab entries, the smaller experiments on `/lab`
 - `src/content/now.ts` — the Now list (homepage tile and `/now`)
-- `src/content/skills.ts` — the skill groups on the homepage (the first group also appears in the intro strip)
+- `src/content/skills.ts` — the skill groups in the homepage's How I work card
 - `src/types/project.ts` — the `Project` model
 - `src/lib` — shared constants (navigation, site), the notes/projects loaders, and the share-image renderer
 - `src/app/opengraph-image.tsx`, `src/app/*/[slug]/opengraph-image.tsx` — link preview images

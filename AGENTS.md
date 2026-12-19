@@ -147,7 +147,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   - **hero / intro** — top of the homepage, `src/app/page.tsx` (`#hero-heading`);
     headline and tagline from `site.ts`
   - **intro strip** — the line under the intro: first Now item (with
-    milestone bar if it has `progress`) and the first skill group (`skills.ts`)
+    milestone bar if it has `progress`) and, in season, the Advent candles
   - **Selected work** — the project rows on the homepage (`#work`), every
     project from `projects.ts` in file order, image alternating sides
   - **facts box** — status, context, year, stack, role, outcome at the top of
