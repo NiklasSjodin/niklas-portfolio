@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-/** The contact page is the raspberry block itself: the loud colour where a visit ends. */
+/** The contact page is the saffron block itself: the loud colour where a visit ends. */
 export default function ContactPage() {
   return (
     <ContactBand headingLevel="h1" className="py-20 sm:py-32 lg:py-40">

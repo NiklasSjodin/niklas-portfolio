@@ -10,7 +10,7 @@ type NextItemProps = {
 };
 
 /**
- * The raspberry block at the end of a detail page: a link to the next project
+ * The saffron block at the end of a detail page: a link to the next project
  * or experiment, so the page's one loud moment is where to go next.
  */
 export function NextItem({ label, title, href }: NextItemProps) {

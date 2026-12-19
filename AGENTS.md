@@ -95,10 +95,11 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 ## Design rules
 
 - Two strong colours and one accent: spruce ink (`background`, `surface`) and
-  `linen` (`linen-ink` for text on it), with raspberry `accent` kept to about a
+  `linen` (`linen-ink` for text on it), with saffron `accent` kept to about a
   tenth of the page (buttons, links, the current story segment). `accent` is
-  for text on ink; on linen use `accent-deep`. `berry` (Christmas red) is
-  `accent-deep`. Seasonal art uses `linen` for its warm light.
+  for text on ink; on linen use `accent-deep`. `berry` is a Christmas red
+  for the seasonal art only (Santa, the red bulbs, the In season dot), never
+  for everyday UI. Seasonal art uses `linen` for its warm light.
 - Colours only from the tokens in `globals.css`: `background`, `surface`,
   `linen`, `linen-ink`, `accent`, `accent-deep`, `berry`, `text`, `text-muted`,
   `border`, `ring`.
@@ -109,9 +110,9 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   `band-linen` the site tokens (`text`, `text-muted`, `border`, `surface`,
   `accent`) are remapped to their linen equivalents, so ordinary components
   work there; new band-specific styling still uses the `--band-*` variables.
-  The story slides use linen, raspberry and surface.
+  The story slides use linen, saffron and surface.
 - Every page follows one rhythm: an ink title, linen for the facts or the list
-  (`ProjectBand` rows alternate linen and ink), and one raspberry block where a
+  (`ProjectBand` rows alternate linen and ink), and one saffron block where a
   visit ends: `ContactBand` on Home, Projects, About, Lab, Now and Contact (where
   it is the page), `NextItem` on project and Lab pages. Keep it to one per page.
 - Dark theme only. Layout width comes from `Container` (`max-w-5xl`) and

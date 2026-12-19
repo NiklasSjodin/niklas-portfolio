@@ -2,21 +2,23 @@
 
 :root {
   /* Two strong colours and one accent.
-     Spruce ink and linen carry the page and alternate in the project bands;
-     raspberry is the accent, kept to about a tenth of the page: buttons,
-     links, the current story segment. It is the raspberry of the DevOps
-     Wrapped cards and Glass Atlas's Raspberry Ripple, close to lingonberry.
+     Spruce ink and linen carry the page and alternate in the bands; saffron
+     is the accent, kept to about a tenth of the page: buttons, links, the
+     current story segment and one saffron block per page. Warm yellow against
+     cold spruce, like the saffron buns of a Swedish December.
      Everything else colourful comes from the screenshots. */
   --background: #151a18;
   --surface: #202925;
   --text: #f0eee7;
   --linen: #ece4d6;
   --linen-ink: #2c1f18;
-  /* Light enough to read as text on ink (5:1); on linen use --accent-deep. */
-  --accent: #e5577f;
-  --accent-deep: #b0244f;
-  /* Christmas red: the deep raspberry, so the season matches the accent. */
-  --berry: var(--accent-deep);
+  /* Reads as text on ink (9.7:1) and as a fill under ink text; on linen use
+     --accent-deep, a brown-gold (4.7:1), since bright yellow vanishes there. */
+  --accent: #f2b632;
+  --accent-deep: #8a5a00;
+  /* Christmas red, for the seasonal art only: Santa, the reindeer's nose, the
+     red bulbs and the In season dot. Not part of the everyday palette. */
+  --berry: #b0244f;
   --text-muted: color-mix(in srgb, var(--text) 68%, transparent);
   --border: color-mix(in srgb, var(--text) 14%, transparent);
   --ring: color-mix(in srgb, var(--accent) 85%, transparent);
@@ -44,7 +46,7 @@
 }
 
 /* Bands: the project rows on the homepage alternate linen and ink, and the
-   year story's slides use linen, raspberry and ink. Inside a band, colour
+   year story's slides use linen, saffron and ink. Inside a band, colour
    text and lines from these variables, not from the site tokens. */
 .band-ink {
   --band-bg: var(--background);
@@ -83,7 +85,7 @@
   background-color: var(--band-bg);
   color: var(--band-ink);
 }
-/* The raspberry focus ring can disappear on a band; use the band's ink. */
+/* The saffron focus ring can disappear on a band; use the band's ink. */
 .band :focus-visible {
   outline-color: var(--band-ink);
 }

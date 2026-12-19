@@ -4,7 +4,7 @@ import { Container } from "@/components/Container";
 import { EmailLink, EmailText } from "@/components/EmailLink";
 import { siteContact, siteEmail } from "@/lib/site";
 
-/** Links on the raspberry block: ink on raspberry, underlined. */
+/** Links on the saffron block: ink on saffron, underlined. */
 const contactLink =
   "underline decoration-[color:var(--band-line)] decoration-2 underline-offset-[0.25em] transition-colors hover:decoration-current";
 
@@ -18,7 +18,7 @@ type ContactBandProps = {
 };
 
 /**
- * The raspberry contact block: the one loud block on a page, where a visit
+ * The saffron contact block: the one loud block on a page, where a visit
  * should end. Email first and largest, then LinkedIn and GitHub.
  */
 export function ContactBand({
