@@ -38,7 +38,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/content/notes` — Notes, one `.mdx` file per note
 - `src/content/projects.ts` — project entries
 - `src/content/lab.ts` — Lab entries, the smaller experiments on `/lab`
-- `src/content/now.ts` — the Now list (homepage tile and `/now`)
+- `src/content/now.ts` — the Now list (homepage workbench track and `/now`)
 - `src/content/skills.ts` — the skill groups in the homepage's How I work card
 - `src/types/project.ts` — the `Project` model
 - `src/lib` — shared constants (navigation, site), the notes/projects loaders, and the share-image renderer
@@ -141,9 +141,16 @@ published.
 
 ## Now page
 
-Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. The
-homepage shows the first item in the strip under the intro, with a milestone
-bar when the item has `progress`; `/now` shows the whole list.
+Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. `/now`
+shows the whole list. When the first item has `progress`, the homepage shows it
+as "On the workbench" under the intro: a track with one step per milestone.
+
+`progress` has three fields:
+
+- `done`: how many milestones are finished. The next one is shown as current.
+- `total`: how many milestones there are.
+- `milestones`: the name of every milestone, in order, e.g. `"Storage locations"`.
+  There must be exactly `total` names; the build fails otherwise.
 
 ## Availability
 

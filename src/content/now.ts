@@ -12,12 +12,15 @@ export type NowItem = {
   detail?: string;
   /** Optional internal link, e.g. "/projects/glass-atlas". */
   href?: string;
-  /** Optional milestone progress, shown as a bar on the homepage. */
+  /**
+   * Optional milestone progress, shown as a track on the homepage. `milestones`
+   * names every milestone in order, one per step, so its length is `total`.
+   * The one after the last done milestone is shown as the current one.
+   */
   progress?: {
     done: number;
     total: number;
-    /** What the current milestone is about, e.g. "storage locations". */
-    current: string;
+    milestones: readonly string[];
   };
 };
 
@@ -31,7 +34,20 @@ export const nowItems: NowItem[] = [
     detail:
       "Five of eight milestones are done, most recently photos and custom attributes. Now on milestone 6: storage locations and containers, so every item has a place and every box a list of what is inside. A dashboard and backups come after that.",
     href: "/projects/home-inventory",
-    progress: { done: 5, total: 8, current: "storage locations" },
+    progress: {
+      done: 5,
+      total: 8,
+      milestones: [
+        "Foundation",
+        "Inventory management",
+        "Tags and search",
+        "Photos",
+        "Custom attributes",
+        "Storage locations",
+        "Dashboard",
+        "Backups",
+      ],
+    },
   },
   {
     label: "Finished",

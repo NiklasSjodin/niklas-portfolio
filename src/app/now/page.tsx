@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section } from "@/components/Section";
-import { nowItems, nowUpdated } from "@/content/now";
+import { getNowItems, nowUpdated } from "@/lib/now";
 import { formatNoteDate } from "@/lib/note-model";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default function NowPage() {
         </p>
 
         <ol className="mt-14 border-t border-border">
-          {nowItems.map((item) => (
+          {getNowItems().map((item) => (
             <li
               key={item.label}
               className="grid gap-3 border-b border-border py-10 sm:grid-cols-[8rem_1fr] sm:gap-8"
