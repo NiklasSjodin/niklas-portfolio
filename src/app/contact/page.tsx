@@ -37,7 +37,7 @@ export default function ContactPage() {
         </div>
 
         <div className="md:pt-4">
-          <h2 className="mb-2 text-sm text-accent">
+          <h2 className="mb-2 text-sm text-text-muted">
             Get in touch
           </h2>
           <ul className="border-t border-border">
@@ -70,7 +70,7 @@ export default function ContactPage() {
 
           {/* The seasonal greeting band says the same while it is shown. */}
           <p
-            className={`mt-12 font-display text-2xl text-champagne ${siteSeason ? "unseasonal" : ""}`}
+            className={`mt-12 font-display text-2xl text-accent ${siteSeason ? "unseasonal" : ""}`}
           >
             Thanks for stopping by.
           </p>

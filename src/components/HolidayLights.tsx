@@ -2,7 +2,7 @@ const bulbCount = 14;
 
 /**
  * A string of small lights hanging under the header, alternating
- * champagne and berry and glowing one after another.
+ * linen and berry and glowing one after another.
  */
 export function HolidayLights() {
   return (
@@ -19,7 +19,7 @@ export function HolidayLights() {
         {Array.from({ length: bulbCount }, (_, index) => (
           <span
             key={index}
-            className={`holiday-bulb ${index % 2 === 0 ? "bg-champagne" : "bg-berry"}`}
+            className={`holiday-bulb ${index % 2 === 0 ? "bg-linen" : "bg-berry"}`}
             style={{
               animationDelay: `${(index % 7) * 0.45}s`,
               // A gentle droop between the ends of the string.

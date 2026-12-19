@@ -27,14 +27,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const textLink =
-  "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne";
+  "text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent";
 
 /** Outlined pill in the colour of the band it sits on. */
 const bandPill =
   "inline-flex items-center gap-1.5 rounded-full border border-[color:var(--band-line)] px-3 py-1 text-sm";
 
 /**
- * One project as a full-width band in its own colour, with a large
+ * One project as a full-width band, alternating linen and ink, with a large
  * screenshot. The whole band is the link, through the "View" link's ::after.
  */
 function ProjectBand({ project, index }: { project: Project; index: number }) {
@@ -44,7 +44,7 @@ function ProjectBand({ project, index }: { project: Project; index: number }) {
   const seasonal = siteSeason && project.seasonal;
 
   return (
-    <li aria-labelledby={headingId} className={`band band-${project.band ?? "ink"} relative`}>
+    <li aria-labelledby={headingId} className={`band ${index % 2 === 0 ? "band-linen" : "band-ink"} relative`}>
       {/* The screenshot always takes the wider column, on whichever side it sits. */}
       <Container
         className={`grid gap-9 py-14 sm:py-20 lg:items-center lg:gap-14 lg:py-24 ${
@@ -92,7 +92,7 @@ function ProjectBand({ project, index }: { project: Project; index: number }) {
           <p className="mt-8">
             <Link
               href={`/projects/${project.slug}`}
-              className="text-lg font-medium underline decoration-[color:var(--band-line)] decoration-2 underline-offset-[0.3em] outline-none transition-colors hover:decoration-current after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[color:var(--band-ink)]"
+              className="text-lg font-medium text-[color:var(--band-accent)] underline decoration-[color:var(--band-line)] decoration-2 underline-offset-[0.3em] outline-none transition-colors hover:decoration-current after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[color:var(--band-ink)]"
             >
               View {project.title}
             </Link>
@@ -144,7 +144,7 @@ export default async function HomePage() {
                   necessary.
                 </p>
                 <div className="mt-10 flex flex-wrap gap-3">
-                  <Button href="#work" variant="champagne">
+                  <Button href="#work" variant="accent">
                     See my work
                     <ArrowDown aria-hidden size={16} />
                   </Button>
@@ -204,9 +204,9 @@ export default async function HomePage() {
       {latestNote ? (
         <section aria-labelledby="note-heading" className="border-b border-border py-14">
           <Container className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
-            <p className="text-sm text-accent">Latest note, in {latestNote.category}</p>
+            <p className="text-sm text-text-muted">Latest note, in {latestNote.category}</p>
             <h2 id="note-heading" className="font-display text-3xl tracking-tight text-text sm:flex-1">
-              <Link href={`/notes/${latestNote.slug}`} className="transition-colors hover:text-champagne">
+              <Link href={`/notes/${latestNote.slug}`} className="transition-colors hover:text-accent">
                 {latestNote.title}
               </Link>
             </h2>
@@ -218,7 +218,7 @@ export default async function HomePage() {
       ) : null}
 
       {/* How I work, and how to reach me. */}
-      <section aria-label="How I work and contact" className="py-20 sm:py-28">
+      <section aria-label="How I work and contact" className="border-t border-border py-20 sm:py-28">
         <Container className="grid gap-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-20">
           <div className="min-w-0">
             <h2 className="font-display text-4xl leading-[1.02] tracking-[-0.03em] text-text text-balance sm:text-5xl lg:text-6xl">

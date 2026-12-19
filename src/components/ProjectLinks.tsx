@@ -5,7 +5,7 @@ type ProjectLinksProps = {
 };
 
 const linkClassName =
-  "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors duration-200 hover:decoration-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+  "text-accent underline decoration-accent/40 underline-offset-4 transition-colors duration-200 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
 /**
  * Renders nothing when a project has no repository or demo. Each link is
@@ -23,7 +23,7 @@ export function ProjectLinks({ links }: ProjectLinksProps) {
     <section aria-labelledby="project-links-heading" className="mt-14">
       <h2
         id="project-links-heading"
-        className="text-sm text-accent"
+        className="text-sm text-text-muted"
       >
         Links
       </h2>

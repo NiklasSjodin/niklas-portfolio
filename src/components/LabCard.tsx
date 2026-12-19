@@ -22,12 +22,12 @@ export function LabCard({ entry }: { entry: LabEntry }) {
         </div>
       ) : null}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p className="text-sm text-accent">
+        <p className="text-sm text-text-muted">
           {labStatusLabels[entry.status]}
         </p>
         {entry.draft ? <ProjectSampleBadge label="Draft" /> : null}
       </div>
-      <h2 className="mt-3 font-display text-2xl leading-tight tracking-tight text-text text-balance transition-colors group-hover:text-champagne sm:text-3xl">
+      <h2 className="mt-3 font-display text-2xl leading-tight tracking-tight text-text text-balance transition-colors group-hover:text-accent sm:text-3xl">
         {linked ? (
           <Link
             href={`/lab/${entry.slug}`}
@@ -43,7 +43,7 @@ export function LabCard({ entry }: { entry: LabEntry }) {
       <ProjectStack stack={entry.topics} className="mt-5" />
       {linked ? (
         <p aria-hidden className="mt-auto pt-6 text-sm">
-          <span className="font-medium text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors group-hover:decoration-champagne">
+          <span className="font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors group-hover:decoration-accent">
             Read more
           </span>
         </p>

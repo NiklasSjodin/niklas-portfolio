@@ -36,7 +36,7 @@ export function NoteMetadata({
 
 export function NoteCategoryLabel({ category }: Pick<Note, "category">) {
   return (
-    <span className="text-sm text-accent">
+    <span className="text-sm text-text-muted">
       {category}
     </span>
   );
@@ -44,7 +44,7 @@ export function NoteCategoryLabel({ category }: Pick<Note, "category">) {
 
 export function NoteDraftBadge() {
   return (
-    <span className="rounded-full border border-champagne/50 px-2.5 py-0.5 text-xs text-champagne">
+    <span className="rounded-full border border-accent/50 px-2.5 py-0.5 text-xs text-accent">
       Starter draft
     </span>
   );

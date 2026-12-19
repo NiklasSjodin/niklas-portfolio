@@ -97,7 +97,7 @@ async function LabArticle({ params }: Pick<PageProps<"/lab/[slug]">, "params">) 
     <>
       <article aria-labelledby={titleId}>
         <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="text-sm text-accent">
+          <p className="text-sm text-text-muted">
             {labStatusLabels[entry.status]}
           </p>
           {entry.draft ? <ProjectSampleBadge label="Draft" /> : null}
@@ -153,7 +153,7 @@ function LabSectionBlock({ section, position }: { section: LabSection; position:
         ) : (
           <ul
             key={index}
-            className="mt-5 list-disc space-y-3 pl-6 text-lg leading-relaxed text-text-muted marker:text-accent"
+            className="mt-5 list-disc space-y-3 pl-6 text-lg leading-relaxed text-text-muted marker:text-text-muted"
           >
             {block.items.map((item) => (
               <li key={`${item.label ?? ""}${item.text}`} className="pl-1">

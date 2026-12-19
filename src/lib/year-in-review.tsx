@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { nowItems, nowUpdated } from "@/content/now";
 import { getLabEntries } from "@/lib/lab";
 import { getAllProjects } from "@/lib/projects";
-import type { ProjectBand } from "@/types/project";
 
 /**
  * The "so far this year" story on the homepage. Every sentence is computed from
@@ -11,8 +10,10 @@ import type { ProjectBand } from "@/types/project";
  * nothing here needs editing by hand.
  */
 
-/** Each slide sits on one of the project band colours (see globals.css). */
-export type StorySlide = { key: string; tone: ProjectBand; content: ReactNode };
+/** The colour a slide sits on: one of the two strong colours, or the accent. */
+export type StoryTone = "linen" | "accent" | "ink";
+
+export type StorySlide = { key: string; tone: StoryTone; content: ReactNode };
 
 const numberWords = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
@@ -68,7 +69,7 @@ export function getYearInReview(): { year: string; slides: StorySlide[] } {
   if (projects.length > 0) {
     slides.push({
       key: "projects",
-      tone: "plum",
+      tone: "linen",
       content: (
         <>
           {capitalise(count(projects.length))} {plural(projects.length, "project", "projects")} in{" "}
@@ -85,7 +86,7 @@ export function getYearInReview(): { year: string; slides: StorySlide[] } {
   if (work.length > 0) {
     slides.push({
       key: "work",
-      tone: "forest",
+      tone: "accent",
       content: (
         <>
           {capitalise(count(work.length))} {plural(work.length, "was", "were")} built at work:{" "}
@@ -108,7 +109,7 @@ export function getYearInReview(): { year: string; slides: StorySlide[] } {
     const name = building.summary.split(",")[0];
     slides.push({
       key: "building",
-      tone: "linen",
+      tone: "ink",
       content: (
         <>
           <span className="block">
@@ -145,7 +146,7 @@ export function getYearInReview(): { year: string; slides: StorySlide[] } {
           : `, ${count(inUse)} of them in use`;
     slides.push({
       key: "lab",
-      tone: "pistachio",
+      tone: "linen",
       content: (
         <>
           {capitalise(count(lab.length))} smaller{" "}

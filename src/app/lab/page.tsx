@@ -33,7 +33,7 @@ export default function LabPage() {
         </p>
         {hasDrafts ? (
           <p className="mt-4 text-sm leading-relaxed text-text-muted">
-            Entries marked <span className="text-champagne">Draft</span> are
+            Entries marked <span className="text-accent">Draft</span> are
             outlines and are hidden on the live site.
           </p>
         ) : null}

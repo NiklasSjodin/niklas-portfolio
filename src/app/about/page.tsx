@@ -33,7 +33,7 @@ const interests: Interest[] = [
         Smart home automation is what I experiment with most outside work.
         I enjoy finding clever ways to connect everyday devices with Home
         Assistant. I also build apps for home, like{" "}
-        <Link href="/projects/home-inventory" className="text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne">
+        <Link href="/projects/home-inventory" className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent">
           Home Inventory
         </Link>
         , a local-first record of everything we own.
@@ -49,7 +49,7 @@ const interests: Interest[] = [
         that I built an app for it:{" "}
         <Link
           href="/projects/glass-atlas"
-          className="text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne"
+          className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
         >
           Glass Atlas
         </Link>
@@ -127,11 +127,11 @@ export default function AboutPage() {
             </p>
             <p>
               I also build internal tools for the people around me.{" "}
-              <Link href="/projects/devops-wrapped" className="text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne">
+              <Link href="/projects/devops-wrapped" className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent">
                 DevOps Wrapped
               </Link>{" "}
               and{" "}
-              <Link href="/projects/backlog-wrapped" className="text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne">
+              <Link href="/projects/backlog-wrapped" className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent">
                 Backlog Wrapped
               </Link>{" "}
               turn a year of Azure DevOps and Jira activity into a recap a
@@ -181,7 +181,7 @@ export default function AboutPage() {
                   key={interest.title}
                   className="grid grid-cols-[auto_1fr] gap-6 border-b border-border py-10 sm:gap-8 sm:py-12"
                 >
-                  <span className="flex size-14 items-center justify-center rounded-full border border-border bg-surface text-champagne">
+                  <span className="flex size-14 items-center justify-center rounded-full border border-border bg-surface text-accent">
                     <Icon aria-hidden size={24} strokeWidth={1.5} />
                   </span>
                   <div>
@@ -219,7 +219,7 @@ export default function AboutPage() {
             I believe curiosity makes life more interesting — and makes us
             better at what we do.
           </p>
-          <div aria-hidden className="mx-auto mt-12 h-px w-16 bg-champagne/60" />
+          <div aria-hidden className="mx-auto mt-12 h-px w-16 bg-accent/60" />
           <p className="mt-10 font-display text-2xl text-text sm:text-3xl">
             Always learning. Always building.
             <br />

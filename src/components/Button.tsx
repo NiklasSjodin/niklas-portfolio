@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "champagne" | "secondary" | "ghost";
+type ButtonVariant = "primary" | "accent" | "secondary" | "ghost";
 
 type CommonProps = {
   children: ReactNode;
@@ -23,11 +23,11 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent text-background hover:bg-champagne focus-visible:bg-champagne",
-  champagne:
-    "bg-champagne text-background hover:bg-text focus-visible:bg-text",
+    "bg-accent text-background hover:bg-accent focus-visible:bg-accent",
+  accent:
+    "bg-accent text-background hover:bg-text focus-visible:bg-text",
   secondary:
-    "border border-border bg-surface text-text hover:border-accent hover:text-champagne",
+    "border border-border bg-surface text-text hover:border-accent hover:text-accent",
   ghost: "text-text-muted hover:bg-surface hover:text-text",
 };
 
@@ -49,7 +49,7 @@ function isLinkProps(props: ButtonProps): props is ButtonAsLink {
 
 export function Button(props: ButtonProps) {
   if (isLinkProps(props)) {
-    const { children, className = "", variant = "champagne", href, external } =
+    const { children, className = "", variant = "accent", href, external } =
       props;
     const classNames = classes(variant, className);
 
@@ -76,7 +76,7 @@ export function Button(props: ButtonProps) {
   const {
     children,
     className = "",
-    variant = "champagne",
+    variant = "accent",
     type = "button",
     ...rest
   } = props;

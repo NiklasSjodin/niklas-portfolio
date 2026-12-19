@@ -80,7 +80,7 @@ export function AdventCandles() {
               <span key={index} className="flex flex-col items-center gap-0.5">
                 <span
                   className={`advent-flame ${
-                    isLit ? "bg-champagne" : "bg-transparent"
+                    isLit ? "bg-linen" : "bg-transparent"
                   }`}
                 />
                 <span

@@ -18,7 +18,7 @@ export function NoteHeader({ note, titleId }: NoteHeaderProps) {
     <header>
       <Link
         href="/notes"
-        className="group inline-flex items-center gap-2 text-sm text-text-muted transition-colors duration-300 hover:text-champagne focus-visible:text-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className="group inline-flex items-center gap-2 text-sm text-text-muted transition-colors duration-300 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
         <ArrowLeft
           aria-hidden
@@ -51,8 +51,8 @@ export function NoteHeader({ note, titleId }: NoteHeaderProps) {
       </div>
 
       {note.status === "draft" ? (
-        <p className="mt-8 rounded-lg border border-dashed border-champagne/50 bg-champagne/5 p-5 text-sm leading-relaxed text-text-muted">
-          <strong className="font-medium text-champagne">Starter draft.</strong>{" "}
+        <p className="mt-8 rounded-lg border border-dashed border-accent/50 bg-accent/5 p-5 text-sm leading-relaxed text-text-muted">
+          <strong className="font-medium text-accent">Starter draft.</strong>{" "}
           This note is an outline. Sections marked{" "}
           <em className="not-italic text-text">Needs input</em> are waiting for
           real experience and have not been written yet.

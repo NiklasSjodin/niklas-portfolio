@@ -27,7 +27,7 @@ export default function NowPage() {
         </p>
         <p className="mt-4 font-mono text-xs tracking-wide text-text-muted">
           Last updated{" "}
-          <time dateTime={nowUpdated} className="text-champagne">
+          <time dateTime={nowUpdated} className="text-accent">
             {formatNoteDate(nowUpdated)}
           </time>
         </p>
@@ -38,7 +38,7 @@ export default function NowPage() {
               key={item.label}
               className="grid gap-3 border-b border-border py-10 sm:grid-cols-[8rem_1fr] sm:gap-8"
             >
-              <span className="text-sm text-accent sm:pt-2">
+              <span className="text-sm text-text-muted sm:pt-2">
                 {item.label}
               </span>
               <div>
@@ -53,7 +53,7 @@ export default function NowPage() {
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className="mt-5 inline-flex min-h-6 items-center text-sm text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne"
+                    className="mt-5 inline-flex min-h-6 items-center text-sm text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
                   >
                     Read more
                     <span className="sr-only">&nbsp;about {item.summary.split(",")[0]}</span>

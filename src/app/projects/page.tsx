@@ -38,7 +38,7 @@ export default function ProjectsPage() {
         </p>
         {hasSamples ? (
           <p className="mt-4 text-sm leading-relaxed text-text-muted">
-            Entries marked <span className="text-champagne">Sample</span> are
+            Entries marked <span className="text-accent">Sample</span> are
             outlines. The real write-up still has to be filled in.
           </p>
         ) : null}
@@ -61,7 +61,7 @@ export default function ProjectsPage() {
                     {project.sample ? <ProjectSampleBadge /> : null}
                     {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
                   </div>
-                  <h2 className="mt-3 font-display text-4xl leading-none tracking-tight text-text transition-colors duration-300 group-hover:text-champagne sm:text-5xl lg:text-6xl">
+                  <h2 className="mt-3 font-display text-4xl leading-none tracking-tight text-text transition-colors duration-300 group-hover:text-accent sm:text-5xl lg:text-6xl">
                     <Link
                       href={`/projects/${project.slug}`}
                       className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
@@ -75,7 +75,7 @@ export default function ProjectsPage() {
                   <ProjectStack stack={project.stack} className="mt-5" />
                   {/* A visible cue: the whole row is the link, via the title's ::after. */}
                   <p aria-hidden className="mt-6">
-                    <span className="font-medium text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors group-hover:decoration-champagne">
+                    <span className="font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors group-hover:decoration-accent">
                       View {project.title}
                     </span>
                   </p>

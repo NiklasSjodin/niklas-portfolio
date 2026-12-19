@@ -94,14 +94,21 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 
 ## Design rules
 
+- Two strong colours and one accent: spruce ink (`background`, `surface`) and
+  `linen` (`linen-ink` for text on it), with raspberry `accent` kept to about a
+  tenth of the page (buttons, links, the current story segment). `accent` is
+  for text on ink; on linen use `accent-deep`. `berry` (Christmas red) is
+  `accent-deep`. Seasonal art uses `linen` for its warm light.
 - Colours only from the tokens in `globals.css`: `background`, `surface`,
-  `accent` (sage), `champagne`, `berry`, `text`, `text-muted`, `border`, `ring`.
+  `linen`, `linen-ink`, `accent`, `accent-deep`, `berry`, `text`, `text-muted`,
+  `border`, `ring`.
   Use them as Tailwind classes (`bg-surface`, `text-champagne`). No raw hex in
   components (the share image is the exception: it can't read CSS).
-- Project colour bands (`band band-plum`, `-forest`, `-linen`, `-pistachio`,
-  `-ink`) set `--band-bg`, `--band-ink`, `--band-muted` and `--band-line`;
-  inside a band, colour text and lines from those, not from the site tokens.
-  The homepage project rows and the year story slides use them.
+- Bands (`band band-linen`, `-ink`, `-surface`, `-accent`) set `--band-bg`,
+  `--band-ink`, `--band-accent`, `--band-muted` and `--band-line`; inside a
+  band, colour text and lines from those, not from the site tokens. The
+  homepage project rows alternate linen and ink; the story slides use linen,
+  raspberry and surface.
 - Dark theme only. Layout width comes from `Container` (`max-w-5xl`) and
   vertical rhythm from `Section`; reuse them instead of new wrappers.
 - Headings use `font-display`. Outside the bands, keep the quiet look: no new
@@ -156,8 +163,8 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
     from content in `src/lib/year-in-review.tsx`, played by `YearStory`; in
     season the Advent candles sit under the hero buttons
   - **Selected work** — the project bands on the homepage (`#work`), every
-    project from `projects.ts` in file order on its `band` colour, screenshot
-    alternating sides
+    project from `projects.ts` in file order, alternating linen and ink, the
+    screenshot alternating sides
   - **facts box** — status, context, year, stack, role, outcome at the top of
     a project page
   - **chips** — the `stack` items on cards and project pages

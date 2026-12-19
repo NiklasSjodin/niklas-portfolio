@@ -7,7 +7,7 @@ type RelatedProjectsProps = {
 };
 
 const rowClassName =
-  "group flex items-center justify-between gap-6 py-5 transition-colors duration-300 hover:text-champagne focus-visible:text-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+  "group flex items-center justify-between gap-6 py-5 transition-colors duration-300 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
 export function RelatedProjects({ projects }: RelatedProjectsProps) {
   if (projects.length === 0) return null;
@@ -16,7 +16,7 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
     <section aria-labelledby="related-projects-heading" className="mt-20">
       <h2
         id="related-projects-heading"
-        className="text-sm text-accent"
+        className="text-sm text-text-muted"
       >
         Related projects
       </h2>
@@ -26,7 +26,7 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
           <li key={project.slug} className="border-b border-border">
             <Link href={`/projects/${project.slug}`} className={rowClassName}>
               <span className="flex flex-col gap-1.5">
-                <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-champagne">
+                <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-accent">
                   {project.title}
                 </span>
                 <span className="text-sm leading-relaxed text-text-muted">

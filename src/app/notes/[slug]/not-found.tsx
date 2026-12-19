@@ -15,7 +15,7 @@ export default async function NoteNotFound() {
   return (
     <Section ariaLabelledBy="note-not-found-heading">
       <div className="max-w-2xl">
-        <p className="mb-3 text-sm text-accent">
+        <p className="mb-3 text-sm text-text-muted">
           Error 404
         </p>
         <h1
@@ -37,7 +37,7 @@ export default async function NoteNotFound() {
         <section aria-labelledby="latest-notes-heading" className="mt-16 max-w-2xl">
           <h2
             id="latest-notes-heading"
-            className="text-sm text-accent"
+            className="text-sm text-text-muted"
           >
             Latest notes
           </h2>
@@ -46,11 +46,11 @@ export default async function NoteNotFound() {
               <li key={note.slug} className="border-b border-border">
                 <Link
                   href={`/notes/${note.slug}`}
-                  className="group flex items-center justify-between gap-6 py-5 transition-colors duration-300 hover:text-champagne focus-visible:text-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="group flex items-center justify-between gap-6 py-5 transition-colors duration-300 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   <span className="flex flex-col gap-1.5">
                     <NoteCategoryLabel category={note.category} />
-                    <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-champagne">
+                    <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-accent">
                       {note.title}
                     </span>
                   </span>

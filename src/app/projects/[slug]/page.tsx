@@ -163,8 +163,8 @@ async function ProjectArticle({
         ))}
 
         {project.sample ? (
-          <p className="mt-8 max-w-2xl rounded-lg border border-dashed border-champagne/50 bg-champagne/5 p-5 text-sm leading-relaxed text-text-muted">
-            <strong className="font-medium text-champagne">Sample entry.</strong>{" "}
+          <p className="mt-8 max-w-2xl rounded-lg border border-dashed border-accent/50 bg-accent/5 p-5 text-sm leading-relaxed text-text-muted">
+            <strong className="font-medium text-accent">Sample entry.</strong>{" "}
             This is an outline, not a finished case study. Nothing below is a
             completed feature, a result or a link.
           </p>
@@ -178,7 +178,7 @@ async function ProjectArticle({
             >
               Still to write
             </h2>
-            <ul className="mt-6 list-disc space-y-2 pl-6 leading-8 text-text/90 marker:text-accent">
+            <ul className="mt-6 list-disc space-y-2 pl-6 leading-8 text-text/90 marker:text-text-muted">
               {project.outline.map((item) => (
                 <li key={item} className="pl-1">
                   {item}
@@ -200,7 +200,7 @@ async function ProjectArticle({
 
 /** Year, work or personal, status and stack, at a glance. */
 function ProjectFacts({ project }: { project: Project }) {
-  const term = "text-sm text-accent";
+  const term = "text-sm text-text-muted";
   const value = "mt-2 text-text";
 
   return (
@@ -243,7 +243,7 @@ function BackToProjects() {
   return (
     <Link
       href="/projects"
-      className="group inline-flex min-h-6 items-center gap-2 text-sm text-text-muted transition-colors duration-300 hover:text-champagne focus-visible:text-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      className="group inline-flex min-h-6 items-center gap-2 text-sm text-text-muted transition-colors duration-300 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
     >
       <ArrowLeft
         aria-hidden

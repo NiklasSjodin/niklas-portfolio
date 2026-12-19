@@ -95,10 +95,7 @@ with the status and the `stack`. `stack` lists the main technologies by
 display name (`["Next.js", "PostgreSQL"]`) and is shown as chips on the
 homepage, the projects index and the project page; `tags` are topic slugs used
 to relate notes and projects. Set `sample` to `false` once an entry describes real
-work. `band` picks the colour the project sits on on the homepage: `"plum"`,
-`"forest"`, `"linen"` or `"pistachio"` (each taken from one of the existing
-projects' screenshots; the values are in `src/app/globals.css`). Leave it out
-and the project sits on the page background. Add `links.github` or
+work. Add `links.github` or
 `links.demo` only when that URL exists; leave them out otherwise. Invalid
 entries fail the build and name the slug.
 

@@ -23,7 +23,6 @@ export const projects: readonly Project[] = [
       "DevOps Wrapped turns a developer’s year in Azure DevOps into an animated story of about 13 slides and a studio of shareable cards, with an optional team mode. A C# .NET tool fetches the data locally, and a framework-free web page computes everything in the browser.",
     status: "completed",
     context: "work",
-    band: "plum",
     year: 2026,
     role: "Idea, design and development",
     outcome:
@@ -91,7 +90,6 @@ export const projects: readonly Project[] = [
       "Backlog Wrapped turns a year of Jira activity into a story-style recap for product owners, analysts and their team, with an optional link to the code in Azure DevOps. A .NET tool fetches and computes everything locally, and a framework-free page presents it.",
     status: "completed",
     context: "work",
-    band: "forest",
     year: 2026,
     role: "Idea, design and development",
     outcome:
@@ -155,7 +153,6 @@ export const projects: readonly Project[] = [
       "A local-first household inventory app. It starts with the Christmas decorations and is designed to grow to cover the whole home, with nested categories, tags, individual and grouped items, photos and storage locations. Next.js and Prisma on top of PostgreSQL, all running on my own computer.",
     status: "in-progress",
     context: "personal",
-    band: "linen",
     year: 2026,
     sample: false,
     tags: ["nextjs", "typescript", "prisma", "postgresql", "testing"],
@@ -244,7 +241,6 @@ export const projects: readonly Project[] = [
       "A private, single-user app for cataloguing ice cream and keeping a tasting journal. Every scoop gets a weighted score, and the dashboard turns the journal into rankings, price history and preference insights. Next.js on the front, ASP.NET Core on .NET 10 behind it, PostgreSQL underneath.",
     status: "completed",
     context: "personal",
-    band: "pistachio",
     year: 2026,
     sample: false,
     tags: ["nextjs", "dotnet", "postgresql", "full-stack", "testing"],

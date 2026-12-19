@@ -13,7 +13,7 @@ function linkClasses(active: boolean) {
   return [
     "rounded-md px-2 py-1 text-sm tracking-wide transition-colors duration-200",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-    active ? "text-champagne" : "text-text-muted hover:text-text",
+    active ? "text-accent" : "text-text-muted hover:text-text",
   ].join(" ");
 }
 
@@ -83,7 +83,7 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex min-h-6 items-center font-display text-2xl leading-none tracking-tight text-champagne transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex min-h-6 items-center font-display text-2xl leading-none tracking-tight text-text transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           onClick={() => setOpen(false)}
         >
           {siteName}

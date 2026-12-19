@@ -61,13 +61,13 @@ const stars = Array.from({ length: 14 }, (_, index) => ({
 function Reindeer({ x, y, lead = false }: { x: number; y: number; lead?: boolean }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <g className="stroke-[color-mix(in_srgb,var(--champagne)_80%,var(--background))]" strokeWidth="1.6" strokeLinecap="round" fill="none">
+      <g className="stroke-[color-mix(in_srgb,var(--linen)_80%,var(--background))]" strokeWidth="1.6" strokeLinecap="round" fill="none">
         {/* Legs stretched out in a leap, antlers and tail. */}
         <path d="M6 2 L13 5 M5 2.5 L10 8 M-6 2 L-13 4 M-5 2.5 L-11 7.5" />
         <path d="M11 -12 L8.5 -18 M9.8 -15 L6.5 -16.5 M12.2 -12 L12.8 -18.5 M12.5 -15.5 L15 -17" strokeWidth="1.1" />
         <path d="M-8.5 -1.5 L-11 -3.5" />
       </g>
-      <g className="fill-[color-mix(in_srgb,var(--champagne)_80%,var(--background))]">
+      <g className="fill-[color-mix(in_srgb,var(--linen)_80%,var(--background))]">
         <ellipse cx="0" cy="0" rx="9" ry="4" />
         <path d="M5 -2.5 L10 -10 L13 -9 L8.5 0.5 Z" />
         <ellipse cx="13.5" cy="-10.3" rx="3.6" ry="2.1" transform="rotate(12 13.5 -10.3)" />
@@ -92,24 +92,24 @@ function SantaSleigh() {
             d="M29 15 Q 48 22 69 15 M78 13 Q 88 18 97 13"
             fill="none"
             strokeWidth="0.8"
-            className="stroke-[color-mix(in_srgb,var(--champagne)_55%,var(--background))]"
+            className="stroke-[color-mix(in_srgb,var(--linen)_55%,var(--background))]"
           />
           <Reindeer x={62} y={21} />
           <Reindeer x={90} y={19} lead />
 
           {/* The sleigh: runner, struts and body. */}
-          <g className="fill-none stroke-champagne" strokeWidth="1.6" strokeLinecap="round">
+          <g className="fill-none stroke-linen" strokeWidth="1.6" strokeLinecap="round">
             <path d="M3 33 Q 1 37 7 37 L 40 37 Q 46 37 46 32" />
             <path d="M13 37 L13 31 M34 37 L34 31" />
           </g>
           {/* The sack of presents, then Santa: hat, face, beard and coat. */}
-          <ellipse cx="10" cy="17" rx="6" ry="7" className="fill-[color-mix(in_srgb,var(--champagne)_45%,var(--background))]" />
+          <ellipse cx="10" cy="17" rx="6" ry="7" className="fill-[color-mix(in_srgb,var(--linen)_45%,var(--background))]" />
           <circle cx="24" cy="18" r="6.5" className="fill-berry" />
-          <circle cx="25.5" cy="9.5" r="3.4" className="fill-[color-mix(in_srgb,var(--champagne)_85%,white)]" />
+          <circle cx="25.5" cy="9.5" r="3.4" className="fill-[color-mix(in_srgb,var(--linen)_85%,white)]" />
           <path d="M22 13 Q 25.5 17.5 29 12.5 Q 27 11.5 25.5 12.5 Q 24 11.5 22 13 Z" className="fill-text" />
           <path d="M22.3 8 L 28.8 7.6 L 17.5 2.5 Z" className="fill-berry" />
           <circle cx="17.3" cy="2.6" r="1.4" className="fill-text" />
-          <path d="M4 31 L 7.5 21 Q 8.5 18 11.5 19 L 13.5 24 L 37 24 Q 41 24 42 27.5 L 42.5 31 Z" className="fill-champagne" />
+          <path d="M4 31 L 7.5 21 Q 8.5 18 11.5 19 L 13.5 24 L 37 24 Q 41 24 42 27.5 L 42.5 31 Z" className="fill-linen" />
         </svg>
       </div>
     </div>
@@ -150,13 +150,13 @@ export function SeasonsGreeting() {
               cx={star.x}
               cy={star.y}
               r={star.r}
-              className="greeting-star fill-champagne"
+              className="greeting-star fill-linen"
               style={{ animationDelay: `${(index % 5) * 0.8}s` }}
             />
           ))}
           {/* Solid colours, so overlapping trees and trunks never show through. */}
-          <path d={backRow} className="fill-[color-mix(in_srgb,var(--accent)_14%,var(--background))]" />
-          <path d={frontRow} className="fill-[color-mix(in_srgb,var(--accent)_28%,var(--background))]" />
+          <path d={backRow} className="fill-[color-mix(in_srgb,var(--surface)_70%,var(--background))]" />
+          <path d={frontRow} className="fill-[color-mix(in_srgb,var(--linen)_16%,var(--surface))]" />
           {/* Snow on the ground. */}
           <path
             d={`M0 ${height} L0 ${ground - 2} Q 150 ${ground - 7} 300 ${ground - 2} T 600 ${ground - 2} T 900 ${ground - 2} T ${width} ${ground - 2} L ${width} ${height} Z`}

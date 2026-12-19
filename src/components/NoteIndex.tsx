@@ -18,7 +18,7 @@ function menuItemClass(active: boolean) {
     "rounded-sm py-1 text-sm transition-colors duration-300",
     "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
     active
-      ? "text-champagne underline decoration-champagne/80 underline-offset-4"
+      ? "text-accent underline decoration-accent/80 underline-offset-4"
       : "text-text-muted hover:text-text",
   ].join(" ");
 }

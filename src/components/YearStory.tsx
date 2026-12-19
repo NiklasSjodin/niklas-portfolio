@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import type { ProjectBand } from "@/types/project";
+import type { StoryTone } from "@/lib/year-in-review";
 
-type Slide = { key: string; tone: ProjectBand; content: ReactNode };
+type Slide = { key: string; tone: StoryTone; content: ReactNode };
 
 /**
  * playing: the current segment fills, then the story moves on (CSS animation,
@@ -127,7 +127,7 @@ export function YearStory({
               key={slide.key}
               aria-hidden={position !== index}
               inert={position !== index}
-              className={`${slideClass(position)} band band-${slide.tone} flex flex-col justify-between p-6 sm:p-7`}
+              className={`${slideClass(position)} band band-${slide.tone === "ink" ? "surface" : slide.tone} flex flex-col justify-between p-6 sm:p-7`}
             >
               <p className="text-sm text-[color:var(--band-muted)]">
                 <span className="sr-only">

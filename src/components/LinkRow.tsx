@@ -13,16 +13,16 @@ type LinkRowProps = {
 );
 
 const rowClass =
-  "group flex items-center justify-between gap-6 border-b border-border py-6 transition-colors duration-300 hover:text-champagne focus-visible:text-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+  "group flex items-center justify-between gap-6 border-b border-border py-6 transition-colors duration-300 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
 export function LinkRow({ href, email, label, value, external = false }: LinkRowProps) {
   const content = (
     <>
       <span className="flex flex-col gap-2">
-        <span className="text-sm text-accent">
+        <span className="text-sm text-text-muted">
           {label}
         </span>
-        <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-champagne sm:text-3xl">
+        <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-accent sm:text-3xl">
           {value}
         </span>
       </span>
@@ -31,14 +31,14 @@ export function LinkRow({ href, email, label, value, external = false }: LinkRow
           aria-hidden
           size={24}
           strokeWidth={1.5}
-          className="shrink-0 text-accent transition-colors duration-300 group-hover:text-champagne group-focus-visible:text-champagne"
+          className="shrink-0 text-text-muted transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent"
         />
       ) : (
         <ArrowUpRight
           aria-hidden
           size={24}
           strokeWidth={1.5}
-          className="shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-champagne group-focus-visible:text-champagne"
+          className="shrink-0 text-text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-focus-visible:text-accent"
         />
       )}
     </>

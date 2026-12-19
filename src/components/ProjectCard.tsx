@@ -8,7 +8,7 @@ import {
 
 export function ProjectStatusLabel({ status }: { status: ProjectStatus }) {
   return (
-    <span className="text-sm text-accent">
+    <span className="text-sm text-text-muted">
       {projectStatusLabels[status]}
     </span>
   );
@@ -25,7 +25,7 @@ export function ProjectContextBadge({ context }: { context: ProjectContext }) {
 
 export function ProjectSampleBadge({ label = "Sample" }: { label?: string }) {
   return (
-    <span className="rounded-full border border-champagne/50 px-2.5 py-0.5 text-xs text-champagne">
+    <span className="rounded-full border border-accent/50 px-2.5 py-0.5 text-xs text-accent">
       {label}
     </span>
   );
@@ -74,7 +74,7 @@ export function ProjectSeasonalNote({
   className?: string;
 }) {
   return (
-    <p className={`seasonal flex items-start gap-2.5 text-sm leading-relaxed text-champagne ${className}`}>
+    <p className={`seasonal flex items-start gap-2.5 text-sm leading-relaxed text-accent ${className}`}>
       <Snowflake aria-hidden size={16} className="mt-0.5 shrink-0" />
       {text}
     </p>

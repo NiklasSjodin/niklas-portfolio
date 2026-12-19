@@ -1,6 +1,5 @@
 import { projects as projectContent } from "@/content/projects";
 import {
-  projectBands,
   projectContexts,
   projectStatuses,
   type Project,
@@ -77,9 +76,6 @@ function readProject(project: Project, seen: Set<string>): Project {
   if (!(projectContexts as readonly string[]).includes(project.context)) {
     return invalid(slug, `"context" must be one of: ${projectContexts.join(", ")}.`);
   }
-  if (project.band !== undefined && !(projectBands as readonly string[]).includes(project.band)) {
-    return invalid(slug, `"band" must be one of: ${projectBands.join(", ")}.`);
-  }
   if (!Number.isInteger(project.year) || project.year < 2000 || project.year > 2100) {
     return invalid(slug, `"year" must be a four-digit year.`);
   }
@@ -153,7 +149,6 @@ function readProject(project: Project, seen: Set<string>): Project {
     ...(project.outline ? { outline: project.outline.map((item) => item.trim()) } : {}),
     ...(links ? { links } : {}),
     ...(project.seasonal ? { seasonal: requireText(slug, project.seasonal, "seasonal") } : {}),
-    ...(project.band ? { band: project.band } : {}),
   };
 }
 

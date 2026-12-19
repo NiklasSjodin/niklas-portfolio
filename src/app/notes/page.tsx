@@ -37,7 +37,7 @@ export default async function NotesPage() {
         {hasDrafts ? (
           <p className="mt-4 text-sm leading-relaxed text-text-muted">
             Entries marked{" "}
-            <span className="text-champagne">Starter draft</span> are outlines.
+            <span className="text-accent">Starter draft</span> are outlines.
             The writing is still to come.
           </p>
         ) : null}
