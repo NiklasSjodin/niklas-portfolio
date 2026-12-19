@@ -95,7 +95,10 @@ with the status and the `stack`. `stack` lists the main technologies by
 display name (`["Next.js", "PostgreSQL"]`) and is shown as chips on the
 homepage, the projects index and the project page; `tags` are topic slugs used
 to relate notes and projects. Set `sample` to `false` once an entry describes real
-work. Add `links.github` or
+work. `band` picks the colour the project sits on on the homepage: `"plum"`,
+`"forest"`, `"linen"` or `"pistachio"` (each taken from one of the existing
+projects' screenshots; the values are in `src/app/globals.css`). Leave it out
+and the project sits on the page background. Add `links.github` or
 `links.demo` only when that URL exists; leave them out otherwise. Invalid
 entries fail the build and name the slug.
 
@@ -146,8 +149,9 @@ shows the whole list.
 
 ## The year story on the homepage
 
-The band under the intro ("2026 so far") is a short story in the style of the
-Wrapped tools. Its sentences are worked out from the content, so there is
+The story card beside the hero headline ("2026 so far") is a short story in the
+style of the Wrapped tools: the portrait is its cover, then one sentence per
+slide. Its sentences are worked out from the content, so there is
 nothing to edit by hand (`src/lib/year-in-review.tsx`):
 
 - how many projects have this year's `year`, and how many are `completed`

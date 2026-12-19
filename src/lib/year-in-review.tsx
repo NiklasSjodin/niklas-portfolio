@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { nowItems, nowUpdated } from "@/content/now";
 import { getLabEntries } from "@/lib/lab";
 import { getAllProjects } from "@/lib/projects";
+import type { ProjectBand } from "@/types/project";
 
 /**
  * The "so far this year" story on the homepage. Every sentence is computed from
@@ -10,7 +11,8 @@ import { getAllProjects } from "@/lib/projects";
  * nothing here needs editing by hand.
  */
 
-export type StorySlide = { key: string; content: ReactNode };
+/** Each slide sits on one of the project band colours (see globals.css). */
+export type StorySlide = { key: string; tone: ProjectBand; content: ReactNode };
 
 const numberWords = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
@@ -35,21 +37,21 @@ function joinWithAnd(items: ReactNode[]): ReactNode[] {
 }
 
 const link =
-  "text-champagne underline decoration-champagne/40 underline-offset-[0.2em] decoration-1 transition-colors hover:decoration-champagne";
+  "underline decoration-[color:var(--band-line)] decoration-2 underline-offset-[0.18em] transition-colors hover:decoration-current";
 
-/** The milestone bar: one segment per milestone, the current one in champagne. */
+/** The milestone bar: one segment per milestone, in the colour of the text around it. */
 export function MilestoneBar({ done, total }: { done: number; total: number }) {
   return (
     <span
       role="img"
       aria-label={`${done} of ${total} milestones done`}
-      className="flex w-32 gap-1"
+      className="flex w-40 gap-1"
     >
       {Array.from({ length: total }, (_, index) => (
         <span
           key={index}
           className={`h-1.5 flex-1 rounded-full ${
-            index < done ? "bg-accent" : index === done ? "bg-champagne" : "bg-accent/20"
+            index < done ? "bg-current" : index === done ? "bg-current opacity-55" : "bg-current opacity-20"
           }`}
         />
       ))}
@@ -66,6 +68,7 @@ export function getYearInReview(): { year: string; slides: StorySlide[] } {
   if (projects.length > 0) {
     slides.push({
       key: "projects",
+      tone: "plum",
       content: (
         <>
           {capitalise(count(projects.length))} {plural(projects.length, "project", "projects")} in{" "}
@@ -82,6 +85,7 @@ export function getYearInReview(): { year: string; slides: StorySlide[] } {
   if (work.length > 0) {
     slides.push({
       key: "work",
+      tone: "forest",
       content: (
         <>
           {capitalise(count(work.length))} {plural(work.length, "was", "were")} built at work:{" "}
@@ -104,6 +108,7 @@ export function getYearInReview(): { year: string; slides: StorySlide[] } {
     const name = building.summary.split(",")[0];
     slides.push({
       key: "building",
+      tone: "linen",
       content: (
         <>
           <span className="block">
@@ -140,6 +145,7 @@ export function getYearInReview(): { year: string; slides: StorySlide[] } {
           : `, ${count(inUse)} of them in use`;
     slides.push({
       key: "lab",
+      tone: "pistachio",
       content: (
         <>
           {capitalise(count(lab.length))} smaller{" "}

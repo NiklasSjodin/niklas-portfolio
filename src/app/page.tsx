@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail, Snowflake } from "lucide-react";
 import { AdventCandles } from "@/components/AdventCandles";
-import { YearStory } from "@/components/YearStory";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { EmailLink, EmailText } from "@/components/EmailLink";
 import { Snowbank, Snowfall } from "@/components/Snowfall";
-import {
-  ProjectContextBadge,
-  ProjectSeasonalBadge,
-  ProjectSeasonalNote,
-  ProjectStack,
-  ProjectStatusLabel,
-} from "@/components/ProjectCard";
+import { YearStory } from "@/components/YearStory";
 import { skillGroups } from "@/content/skills";
 import { formatNoteDate, getAllNotes } from "@/lib/notes";
 import { getAllProjects, type Project } from "@/lib/projects";
+import { rssAlternate, siteAvailability, siteContact, siteEmail, siteName, siteSeason } from "@/lib/site";
 import { getYearInReview } from "@/lib/year-in-review";
-import { rssAlternate, siteAvailability, siteContact, siteEmail, siteSeason } from "@/lib/site";
+import { projectContextLabels, projectStatusLabels } from "@/types/project";
 
 /** The page's own alternates replace the layout's, so the feed is repeated here. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,67 +26,91 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** A small label that names what follows: plain text, sentence case. */
-const label = "text-sm text-accent";
 const textLink =
   "text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors hover:decoration-champagne";
 
-function ProjectShowcase({ project, index }: { project: Project; index: number }) {
+/** Outlined pill in the colour of the band it sits on. */
+const bandPill =
+  "inline-flex items-center gap-1.5 rounded-full border border-[color:var(--band-line)] px-3 py-1 text-sm";
+
+/**
+ * One project as a full-width band in its own colour, with a large
+ * screenshot. The whole band is the link, through the "View" link's ::after.
+ */
+function ProjectBand({ project, index }: { project: Project; index: number }) {
   const cover = project.cover ?? project.images?.[0];
   const imageFirst = index % 2 === 0;
   const headingId = `project-${project.slug}`;
+  const seasonal = siteSeason && project.seasonal;
 
   return (
-    <li
-      aria-labelledby={headingId}
-      className="group relative grid gap-7 py-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:py-14"
-    >
-      {cover ? (
-        <div
-          className={`relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-surface ${
-            imageFirst ? "" : "lg:order-last"
-          }`}
-        >
-          {/* A dark mat around every cover, so light screenshots sit as quietly as dark ones. */}
-          <div className="absolute inset-3 overflow-hidden rounded-lg border border-border sm:inset-4">
+    <li aria-labelledby={headingId} className={`band band-${project.band ?? "ink"} relative`}>
+      {/* The screenshot always takes the wider column, on whichever side it sits. */}
+      <Container
+        className={`grid gap-9 py-14 sm:py-20 lg:items-center lg:gap-14 lg:py-24 ${
+          imageFirst
+            ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+            : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+        }`}
+      >
+        <div className={`min-w-0 ${imageFirst ? "lg:order-last" : ""}`}>
+          <ul aria-label="About this project" className="flex flex-wrap gap-2">
+            <li className={bandPill}>{projectStatusLabels[project.status]}</li>
+            <li className={bandPill}>{projectContextLabels[project.context]}</li>
+            {seasonal ? (
+              <li className={`seasonal ${bandPill}`}>
+                <span aria-hidden className="size-1.5 rounded-full bg-berry" />
+                In season
+              </li>
+            ) : null}
+          </ul>
+          <h3
+            id={headingId}
+            className="mt-6 font-display text-5xl leading-[0.95] tracking-[-0.03em] text-balance sm:text-6xl"
+          >
+            {project.title}
+          </h3>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-[color:var(--band-muted)]">
+            {project.summary}
+          </p>
+          {seasonal ? (
+            <p className="seasonal mt-4 flex max-w-lg items-start gap-2.5 text-[color:var(--band-muted)]">
+              <Snowflake aria-hidden size={16} className="mt-1 shrink-0" />
+              {project.seasonal}
+            </p>
+          ) : null}
+          <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
+            {project.stack.map((item) => (
+              <li
+                key={item}
+                className="rounded-full bg-[color:var(--band-line)] px-3 py-1 text-sm"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8">
+            <Link
+              href={`/projects/${project.slug}`}
+              className="text-lg font-medium underline decoration-[color:var(--band-line)] decoration-2 underline-offset-[0.3em] outline-none transition-colors hover:decoration-current after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[color:var(--band-ink)]"
+            >
+              View {project.title}
+            </Link>
+          </p>
+        </div>
+
+        {cover ? (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-[color:var(--band-line)] max-lg:order-first">
             <Image
               src={cover.src}
               alt=""
               fill
-              sizes="(min-width: 1024px) 36rem, 100vw"
-              className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
+              sizes="(min-width: 1024px) 38rem, 100vw"
+              className="object-cover object-left-top"
             />
           </div>
-        </div>
-      ) : null}
-
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <ProjectStatusLabel status={project.status} />
-          <ProjectContextBadge context={project.context} />
-          {siteSeason && project.seasonal ? <ProjectSeasonalBadge /> : null}
-        </div>
-        <h3
-          id={headingId}
-          className="mt-4 font-display text-4xl leading-none tracking-tight text-text transition-colors group-hover:text-champagne sm:text-5xl"
-        >
-          {project.title}
-        </h3>
-        <p className="mt-4 leading-relaxed text-text-muted sm:text-lg">{project.summary}</p>
-        {siteSeason && project.seasonal ? (
-          <ProjectSeasonalNote text={project.seasonal} className="mt-4" />
         ) : null}
-        <ProjectStack stack={project.stack} className="mt-5" />
-
-        <p className="mt-7">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="font-medium text-champagne underline decoration-champagne/40 underline-offset-4 outline-none transition-colors group-hover:decoration-champagne after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
-          >
-            View {project.title}
-          </Link>
-        </p>
-      </div>
+      </Container>
     </li>
   );
 }
@@ -101,46 +119,31 @@ export default async function HomePage() {
   const [latestNote] = await getAllNotes();
   const projects = getAllProjects();
   const story = getYearInReview();
+  const christmas = siteSeason === "christmas";
 
   return (
     <>
-      {/* Hero */}
-      <section aria-labelledby="hero-heading" className="relative overflow-x-clip pb-12 sm:pb-16">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-72 left-1/2 -z-10 h-[34rem] w-full max-w-4xl -translate-x-1/2 rounded-full bg-accent/10 blur-[80px] sm:blur-[120px]"
-        />
-        {siteSeason === "christmas" ? (
-          // A warm, candlelit glow behind the portrait for the season.
-          <div
-            aria-hidden
-            className="seasonal pointer-events-none absolute top-24 right-[-20%] -z-10 size-[24rem] rounded-full bg-champagne/15 blur-[90px] sm:right-[-5%] sm:size-[30rem] sm:blur-[110px]"
-          />
-        ) : null}
-        {/* The snow falls over this part and lands on the snowbank below it. */}
-        <div className="relative pt-12 pb-14 sm:pt-20 sm:pb-20">
-          {siteSeason === "christmas" ? <Snowfall /> : null}
+      {/* Hero: who I am, and the year so far as a story card. */}
+      <section aria-labelledby="hero-heading" className="relative overflow-x-clip">
+        <div className="relative pt-10 pb-16 sm:pt-16 sm:pb-20 lg:pt-20">
+          {christmas ? <Snowfall /> : null}
           <Container>
-            <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-center lg:gap-16">
               <div>
                 <h1
                   id="hero-heading"
-                  className="font-display text-6xl leading-[0.92] tracking-tight text-text sm:text-7xl lg:text-8xl"
+                  className="font-display text-[3.4rem] leading-[0.94] tracking-[-0.035em] text-text text-balance sm:text-7xl lg:text-[5.6rem]"
                 >
-                  Hi, I’m Niklas.
-                  <br />
-                  <span className="block text-balance text-champagne">
-                    I build things that work.
-                  </span>
+                  Hi, I’m Niklas. I build things that work.
                 </h1>
-                <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-muted">
+                <p className="mt-8 max-w-xl text-lg leading-relaxed text-text-muted sm:text-xl sm:leading-relaxed">
                   Most of my days involve building backend services, APIs and
                   integrations with <span className="text-text">C# and .NET</span>.
                   Outside work, I build personal tools, experiment with automation
                   and occasionally take ice cream ratings more seriously than
                   necessary.
                 </p>
-                <div className="mt-9 flex flex-wrap gap-3">
+                <div className="mt-10 flex flex-wrap gap-3">
                   <Button href="#work" variant="champagne">
                     See my work
                     <ArrowDown aria-hidden size={16} />
@@ -149,99 +152,89 @@ export default async function HomePage() {
                     About me
                   </Button>
                 </div>
-              </div>
-
-              <figure className="m-0 w-full max-w-44 sm:max-w-56 md:max-w-none">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-surface">
-                  <Image
-                    src="/niklas.jpg"
-                    alt="Portrait of Niklas Sjödin"
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 17rem, (min-width: 768px) 15rem, (min-width: 640px) 14rem, 11rem"
-                    className="object-cover object-[center_20%]"
-                  />
-                </div>
                 {siteAvailability ? (
-                  <figcaption className="mt-3 flex items-center gap-2 text-sm text-text-muted">
+                  <p className="mt-8 flex items-center gap-2 text-sm text-text-muted">
                     <span aria-hidden className="size-2 rounded-full bg-accent" />
                     {siteAvailability}
-                  </figcaption>
+                  </p>
                 ) : null}
-              </figure>
-            </div>
+                {christmas ? (
+                  <div className="mt-12 text-sm text-text-muted">
+                    <AdventCandles />
+                  </div>
+                ) : null}
+              </div>
 
+              <section
+                aria-labelledby="story-heading"
+                className="w-full max-w-sm justify-self-center lg:max-w-none"
+              >
+                <YearStory heading={`${story.year} so far`} name={siteName} slides={story.slides} />
+              </section>
+            </div>
           </Container>
         </div>
-
-        <Container>
-          <section
-            aria-labelledby="story-heading"
-            className="relative flex flex-col gap-8 border-y border-border py-7 sm:py-9 lg:flex-row lg:items-start lg:gap-16"
-          >
-            {siteSeason === "christmas" ? <Snowbank /> : null}
-            <YearStory heading={`${story.year} so far`} slides={story.slides} />
-            {siteSeason === "christmas" ? <AdventCandles /> : null}
-          </section>
-        </Container>
+        {christmas ? (
+          <Container>
+            <div className="relative">
+              <Snowbank />
+            </div>
+          </Container>
+        ) : null}
       </section>
 
-      {/* Work */}
-      <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 pb-10">
-        <Container>
-          <div className="pt-8 sm:pt-12">
-            <h2
-              id="work-heading"
-              className="font-display text-5xl leading-none tracking-tight text-text sm:text-6xl"
-            >
-              Selected work
-            </h2>
-          </div>
-          <ul className="mt-6 divide-y divide-border">
-            {projects.map((project, index) => (
-              <ProjectShowcase key={project.slug} project={project} index={index} />
-            ))}
-          </ul>
+      {/* Work: every project as a band in its own colour. */}
+      <section id="work" aria-labelledby="work-heading" className="scroll-mt-16">
+        <Container className="border-t border-border pt-16 pb-12 sm:pt-24 sm:pb-16">
+          <h2
+            id="work-heading"
+            className="font-display text-5xl leading-none tracking-[-0.03em] text-text sm:text-7xl"
+          >
+            Selected work
+          </h2>
         </Container>
+        <ul>
+          {projects.map((project, index) => (
+            <ProjectBand key={project.slug} project={project} index={index} />
+          ))}
+        </ul>
       </section>
 
       {/* Latest note, once one is published */}
       {latestNote ? (
-        <section aria-labelledby="note-heading" className="border-t border-border py-12">
+        <section aria-labelledby="note-heading" className="border-b border-border py-14">
           <Container className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
-            <p className={label}>Latest note, in {latestNote.category}</p>
+            <p className="text-sm text-accent">Latest note, in {latestNote.category}</p>
             <h2 id="note-heading" className="font-display text-3xl tracking-tight text-text sm:flex-1">
               <Link href={`/notes/${latestNote.slug}`} className="transition-colors hover:text-champagne">
                 {latestNote.title}
               </Link>
             </h2>
-            <p className="font-mono text-xs text-text-muted">
+            <p className="text-sm text-text-muted">
               {formatNoteDate(latestNote.date)}, {latestNote.readingTimeMinutes} min read
             </p>
           </Container>
         </section>
       ) : null}
 
-      {/* About and contact */}
-      <section aria-label="How I work and contact" className="border-t border-border py-16 sm:py-24">
-        <Container className="grid gap-4 md:grid-cols-2 md:gap-6">
-          <div className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
-            <h2 className="font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
+      {/* How I work, and how to reach me. */}
+      <section aria-label="How I work and contact" className="py-20 sm:py-28">
+        <Container className="grid gap-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-20">
+          <div className="min-w-0">
+            <h2 className="font-display text-4xl leading-[1.02] tracking-[-0.03em] text-text text-balance sm:text-5xl lg:text-6xl">
               Integrations that fail loudly and are boring to operate.
             </h2>
             {skillGroups.map((group) => (
-              <div key={group.label} className="mt-7">
-                <h3 className={label}>
-                  {group.label}
-                </h3>
-                <ul className="mt-2.5 flex flex-wrap gap-2">
+              <div key={group.label} className="mt-9">
+                <h3 className="text-sm text-text-muted">{group.label}</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <li
                       key={skill}
-                      className={`rounded-full border px-3 py-1.5 text-sm ${
+                      className={`rounded-full px-3.5 py-1.5 text-sm ${
                         group === skillGroups[0]
-                          ? "border-accent/60 text-text"
-                          : "border-border text-text-muted"
+                          ? "bg-surface text-text"
+                          : "border border-border text-text-muted"
                       }`}
                     >
                       {skill}
@@ -250,25 +243,28 @@ export default async function HomePage() {
                 </ul>
               </div>
             ))}
-            <p className="mt-auto pt-8">
-              <Link href="/about" className={`font-medium ${textLink}`}>
+            <p className="mt-10">
+              <Link href="/about" className={`text-lg font-medium ${textLink}`}>
                 More about me
               </Link>
             </p>
           </div>
 
-          <div className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface/40 p-7 sm:p-10">
-            <h2 className="font-display text-4xl leading-[1.05] tracking-tight text-text sm:text-5xl">
+          <div className="min-w-0 md:pt-2">
+            <h2 className="font-display text-3xl leading-[1.05] tracking-[-0.02em] text-text sm:text-4xl">
               Have something in mind?
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-text-muted">
               Questions, ideas or just saying hello: the inbox is open.
             </p>
-            <ul className="mt-8 flex flex-col gap-3 text-lg">
+            <ul className="mt-8 flex flex-col gap-4 text-xl">
               {siteEmail ? (
                 <li>
-                  <EmailLink {...siteEmail} className={`inline-flex items-center gap-3 [overflow-wrap:anywhere] ${textLink}`}>
-                    <Mail aria-hidden size={18} />
+                  <EmailLink
+                    {...siteEmail}
+                    className={`inline-flex items-center gap-3 [overflow-wrap:anywhere] ${textLink}`}
+                  >
+                    <Mail aria-hidden size={20} className="shrink-0" />
                     <EmailText {...siteEmail} />
                   </EmailLink>
                 </li>
@@ -280,7 +276,7 @@ export default async function HomePage() {
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-3 ${textLink}`}
                 >
-                  <ArrowUpRight aria-hidden size={18} />
+                  <ArrowUpRight aria-hidden size={20} />
                   LinkedIn
                 </a>
               </li>
@@ -291,7 +287,7 @@ export default async function HomePage() {
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-3 ${textLink}`}
                 >
-                  <ArrowUpRight aria-hidden size={18} />
+                  <ArrowUpRight aria-hidden size={20} />
                   GitHub
                 </a>
               </li>

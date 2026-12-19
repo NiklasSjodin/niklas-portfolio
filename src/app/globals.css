@@ -22,9 +22,48 @@
   --color-text-muted: var(--text-muted);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-instrument-serif);
+  /* Familjen Grotesk, drawn by a Stockholm studio, for everything you scan;
+     Newsreader for long reading. Headings use the grotesk at a heavier weight. */
+  --font-sans: var(--font-familjen);
+  --font-display: var(--font-familjen);
+  --font-display--font-variation-settings: "wght" 620;
+  --font-serif: var(--font-newsreader);
   --font-mono: var(--font-geist-mono);
+}
+
+/* Project colour bands on the homepage, and the slides of the year story.
+   Each colour is taken from that project's own screenshots: the plum of the
+   DevOps Wrapped story cards, the green felt of Backlog Wrapped's sprint
+   board, the linen and walnut of Home Inventory, Glass Atlas's pistachio. */
+.band-ink {
+  --band-bg: var(--background);
+  --band-ink: var(--text);
+}
+.band-plum {
+  --band-bg: #6b2860;
+  --band-ink: #f8eef5;
+}
+.band-forest {
+  --band-bg: #1f4532;
+  --band-ink: #eef4ea;
+}
+.band-linen {
+  --band-bg: #ece4d6;
+  --band-ink: #2c1f18;
+}
+.band-pistachio {
+  --band-bg: #cddcbd;
+  --band-ink: #1b291f;
+}
+.band {
+  --band-muted: color-mix(in srgb, var(--band-ink) 80%, transparent);
+  --band-line: color-mix(in srgb, var(--band-ink) 30%, transparent);
+  background-color: var(--band-bg);
+  color: var(--band-ink);
+}
+/* On a coloured band the champagne focus ring can disappear; use the band's ink. */
+.band :focus-visible {
+  outline-color: var(--band-ink);
 }
 
 @layer base {

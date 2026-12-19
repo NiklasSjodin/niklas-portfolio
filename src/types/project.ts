@@ -19,6 +19,17 @@ export const projectContextLabels: Record<ProjectContext, string> = {
   personal: "Personal",
 };
 
+/**
+ * The colour band a project sits on, on the homepage. Each colour comes from
+ * the project's own screenshots; the values live in `globals.css`.
+ */
+export const projectBands = ["plum", "forest", "linen", "pistachio"] as const;
+
+export type ProjectBand = (typeof projectBands)[number];
+
+/** Bands light enough to need dark text. */
+export const lightProjectBands: readonly ProjectBand[] = ["linen", "pistachio"];
+
 /** Optional external links. Omit a field, or the whole object, when it does not exist. */
 export type ProjectLinks = {
   github?: string;
@@ -97,4 +108,6 @@ export type Project = {
    * "In season" badge only while `siteSeason` in `src/lib/site.ts` is on.
    */
   seasonal?: string;
+  /** Optional colour band on the homepage; without one the project sits on the page background. */
+  band?: ProjectBand;
 };

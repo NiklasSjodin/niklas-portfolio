@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Familjen_Grotesk, Geist_Mono, Newsreader } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { SeasonsGreeting } from "@/components/SeasonsGreeting";
@@ -10,8 +10,8 @@ import { rssAlternate, siteContact, siteDescription, siteName, siteSeason, siteU
 import { seasonInitScript } from "@/lib/season";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const familjen = Familjen_Grotesk({
+  variable: "--font-familjen",
   subsets: ["latin"],
 });
 
@@ -20,10 +20,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: "400",
 });
 
 /** Phone browsers tint their address bar to match the page background. */
@@ -79,7 +78,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // The season script may set data-season and data-snow before React hydrates.
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${familjen.variable} ${geistMono.variable} ${newsreader.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {siteSeason ? (
