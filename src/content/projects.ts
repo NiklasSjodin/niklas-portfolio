@@ -98,12 +98,12 @@ export const projects: readonly Project[] = [
     stack: ["C#", ".NET", "JavaScript", "Jira"],
     images: [
       {
-        src: "/projects/backlog-wrapped/story.jpg",
-        alt: "Three Backlog Wrapped story slides: a planning poker guess on a cork board revealing 312 issues written, a whiteboard backlog clock with a peak hour of 09:00, and a personality card reading The Grand Reshuffler on green felt.",
-        width: 2560,
-        height: 1638,
+        src: "/projects/backlog-wrapped/hero.jpg",
+        alt: "Backlog Wrapped 2026 under a string of lights: four share cards for a fictional Pepper Frost. A summary card with 128 issues shipped, a personality card for The Bouncer with 41 issues said no to, the year written as a user story with acceptance criteria, and a planning poker card showing 21.",
+        width: 2000,
+        height: 1125,
         caption:
-          "Story slides. These are mock-ups recreated with invented names and numbers: the real tool runs on work data, which stays where it is.",
+          "Four card designs from the real tool, filled with made-up numbers for a made-up user. Real cards run on work data, which stays where it is.",
       },
     ],
     sections: [
