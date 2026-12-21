@@ -44,6 +44,13 @@ export const projects: readonly Project[] = [
       {
         heading: "What it does",
         body: "Spotify Wrapped and GitHub Wrapped make a year of activity fun to look back on. DevOps Wrapped does the same for Azure DevOps. The tool signs in with the developer’s existing credentials and collects their own commits, pull requests, pipeline runs and work items for the year, across every repository they can access. Then it opens a story in the browser.\n\nThe story runs through about 13 slides: total commits and the best month, the first commit of the year, a code clock with night-owl and early-bird counts, the longest streak (weekends forgiven), the biggest day, the home repository, pull requests and median time to merge, the PR buddy you swapped the most reviews with, and pipelines and work items. Slides without data hide themselves. It ends with a developer personality chosen from the patterns above, such as Night Owl, Rapid Merger or Steady Shipper.",
+        image: {
+          src: "/projects/devops-wrapped/story.jpg",
+          alt: "Three DevOps Wrapped story slides: 982 commits across 16 repos with a monthly bar chart peaking in October, a code clock peaking at 16:00 with counts for late nights, weekends and lunch, and the developer personality The Merge Machine with a touch of Refactorer.",
+          width: 1518,
+          height: 792,
+          caption: "Three slides from the real story, shown with made-up numbers.",
+        },
       },
       {
         heading: "Cards worth sharing",
@@ -58,6 +65,14 @@ export const projects: readonly Project[] = [
       {
         heading: "Private by design",
         body: "Everything is fetched to and stored on the developer’s own machine, the page only opens on localhost, nothing is sent to a server, and no credentials are saved. The tool reuses an existing sign-in from the Azure CLI, Visual Studio or a personal access token.\n\nBecause it runs with each person’s own credentials, everyone sees only their own year. There is no team view that combines several people’s data.",
+        image: {
+          src: "/projects/devops-wrapped/terminal.jpg",
+          alt: "The tool’s terminal output: signed in via Azure CLI, the organisation and time zone, then 9 projects, 121 repositories, 181 pull requests created, 982 commits, 20 of 21 reviews voted on and 93 pipeline runs, saved to a data file in the user’s own folder.",
+          width: 2400,
+          height: 1360,
+          caption:
+            "What the fetcher prints while it runs. A mock-up of the real output with made-up numbers; the organisation, name, email and user folder are placeholders.",
+        },
       },
       {
         heading: "How it is built",
