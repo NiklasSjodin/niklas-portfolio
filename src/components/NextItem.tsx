@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/Container";
-import { SeasonsGreeting } from "@/components/SeasonsGreeting";
-import { siteSeason } from "@/lib/site";
 
 type NextItemProps = {
   /** What the next item is, e.g. "Next project". */
@@ -17,28 +15,24 @@ type NextItemProps = {
  */
 export function NextItem({ label, title, href }: NextItemProps) {
   return (
-    <>
-      {/* In season the greeting comes first, so the page still ends on saffron. */}
-      {siteSeason === "christmas" ? <SeasonsGreeting /> : null}
-      <nav aria-label={label} className="band band-accent">
-        <Container className="py-16 sm:py-24">
-          <Link
-            href={href}
-            className="group inline-flex flex-col gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-8"
-          >
-            <span className="text-lg text-[color:var(--band-muted)]">{label}</span>
-            <span className="inline-flex items-center gap-4 font-display text-5xl leading-[0.98] tracking-[-0.035em] text-balance underline decoration-transparent decoration-2 underline-offset-[0.2em] transition-colors group-hover:decoration-current sm:text-7xl">
-              {title}
-              <ArrowRight
-                aria-hidden
-                strokeWidth={1.75}
-                className="size-9 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none sm:size-12"
-              />
-            </span>
-          </Link>
-        </Container>
-      </nav>
-    </>
+    <nav aria-label={label} className="band band-accent">
+      <Container className="py-16 sm:py-24">
+        <Link
+          href={href}
+          className="group inline-flex flex-col gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-8"
+        >
+          <span className="text-lg text-[color:var(--band-muted)]">{label}</span>
+          <span className="inline-flex items-center gap-4 font-display text-5xl leading-[0.98] tracking-[-0.035em] text-balance underline decoration-transparent decoration-2 underline-offset-[0.2em] transition-colors group-hover:decoration-current sm:text-7xl">
+            {title}
+            <ArrowRight
+              aria-hidden
+              strokeWidth={1.75}
+              className="size-9 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none sm:size-12"
+            />
+          </span>
+        </Link>
+      </Container>
+    </nav>
   );
 }
 

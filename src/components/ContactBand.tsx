@@ -20,8 +20,9 @@ type ContactBandProps = {
   /** Classes for the section itself, such as a top margin that leaves ink showing. */
   sectionClassName?: string;
   /**
-   * In season the Christmas greeting comes just before the block, so the page
-   * still ends on saffron. The Contact page puts it after instead.
+   * Where the Christmas greeting goes while in season; left out, there is
+   * none. Only Home ("before", so the page still ends on saffron) and Contact
+   * ("after") show it, so it stays a welcome and a goodbye.
    */
   greeting?: "before" | "after";
   /**
@@ -94,7 +95,7 @@ export function ContactBand({
   children = <p>Questions, ideas or just saying hello: the inbox is open.</p>,
   className = "py-20 sm:py-28",
   sectionClassName = "",
-  greeting = "before",
+  greeting,
   compact = false,
 }: ContactBandProps) {
   const christmas = siteSeason === "christmas";

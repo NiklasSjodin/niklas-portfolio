@@ -95,12 +95,6 @@
   background-color: var(--band-bg);
   color: var(--band-ink);
 }
-/* After a project or Lab write-up the article's own bottom padding is enough;
-   without this the greeting adds a second gap of plain spruce. */
-article + .seasons-greeting {
-  padding-top: 0;
-}
-
 /* A page whose last block fills the space above the footer (Contact). */
 main:has(> .fill-main) {
   display: flex;

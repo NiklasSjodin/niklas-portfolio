@@ -40,8 +40,8 @@ export function Header({ navItems, siteName, season }: HeaderProps) {
   // At the top of every page the header blends in; the border and backdrop
   // appear once the page scrolls or the mobile menu opens.
   const blendWithPage = !open && !scrolled;
-  // The lights and the greeting are on every page, and the snow button also
-  // stills them, so it is on every page too (WCAG 2.2.2: moving content needs
+  // The lights are on every page, and the snow button also stills them (and
+  // the greeting on Home and Contact), so it is on every page too (WCAG 2.2.2: moving content needs
   // a way to stop it).
   const showSnowToggle = season === "christmas";
   // The string of lights hangs under the header on every page.
