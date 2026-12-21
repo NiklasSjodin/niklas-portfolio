@@ -74,7 +74,7 @@ export default function NowPage() {
         </div>
       </section>
 
-      <ContactBand compact />
+      <ContactBand compact title="Say hello" />
     </>
   );
 }

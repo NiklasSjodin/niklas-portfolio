@@ -68,7 +68,9 @@ export function NotFoundContent({ headingId, title, description, actions }: NotF
         </section>
       ) : null}
 
-      <ContactBand />
+      <ContactBand title="Didn’t find it? Ask me.">
+        <p>Tell me what you were looking for and I’ll point you to it.</p>
+      </ContactBand>
     </>
   );
 }

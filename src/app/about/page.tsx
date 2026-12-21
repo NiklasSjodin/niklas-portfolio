@@ -222,7 +222,9 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <ContactBand />
+      <ContactBand title="Want to talk?">
+        <p>Questions about my work, an idea, or just saying hello: the inbox is open.</p>
+      </ContactBand>
     </>
   );
 }

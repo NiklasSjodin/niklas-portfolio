@@ -54,7 +54,9 @@ export default async function NotesPage() {
         )}
       </Section>
 
-      <ContactBand />
+      <ContactBand title="Thoughts on something you read?">
+        <p>Agree, disagree or spotted a mistake? I’d like to hear it.</p>
+      </ContactBand>
     </>
   );
 }
