@@ -32,8 +32,8 @@ export const projects: readonly Project[] = [
     stack: ["C#", ".NET", "JavaScript", "Azure DevOps"],
     images: [
       {
-        src: "/projects/devops-wrapped/cards.jpg",
-        alt: "DevOps Wrapped 2026 under a string of lights: the four share cards for a fictional Santa Claus. A Bento grid with 798 commits and a 43-day streak, a receipt totalling 1,237, terminal output with a monthly histogram, and a legendary trading card rated 87.",
+        src: "/projects/devops-wrapped/hero.jpg",
+        alt: "DevOps Wrapped, a year in review for Azure DevOps: the four share cards for a fictional Alex Example. A Bento grid with 784 commits and a 17-day streak, a receipt totalling 1,223, terminal output with a monthly histogram, and a legendary trading card rated 83.",
         width: 2000,
         height: 1125,
         caption:
