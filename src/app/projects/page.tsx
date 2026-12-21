@@ -52,7 +52,9 @@ export default function ProjectsPage() {
         )}
       </section>
 
-      <ContactBand />
+      <ContactBand title="Building something similar?">
+        <p>Questions about one of these projects, or something like it in the works: the inbox is open.</p>
+      </ContactBand>
     </>
   );
 }

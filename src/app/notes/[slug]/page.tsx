@@ -59,7 +59,9 @@ export default function NotePage({ params }: PageProps<"/notes/[slug]">) {
         </Suspense>
       </Section>
 
-      <ContactBand />
+      <ContactBand title="Thoughts on something you read?">
+        <p>Agree, disagree or spotted a mistake? I’d like to hear it.</p>
+      </ContactBand>
     </>
   );
 }

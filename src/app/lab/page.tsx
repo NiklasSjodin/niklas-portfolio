@@ -60,7 +60,7 @@ export default function LabPage() {
         )}
       </section>
 
-      <ContactBand compact />
+      <ContactBand compact title="Curious about the Lab?" />
     </>
   );
 }
