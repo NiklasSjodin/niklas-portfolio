@@ -127,10 +127,12 @@ export const projects: readonly Project[] = [
         heading: "The team story",
         body: "When several people’s data files sit in the same folder, a team story appears. It adds everyone up without counting shared work twice, and shows each person’s share, the team clock, a year-long heatmap with the busiest day and longest streak, and the issue that brought the most people together.\n\nThen comes an awards ceremony with main and fun awards. Awards are capped so that no single person takes them all. It closes with a thank-you letter to the team, with a personal P.S. for each member.",
         image: {
-          src: "/projects/backlog-wrapped/team.jpg",
-          alt: "The Backlog Wrapped team story for a fictional team: team totals on sticky notes with each member’s share, an activity heatmap on grid paper, and an awards ceremony on a cork board ending in a thank-you letter.",
-          width: 2560,
-          height: 1390,
+          src: "/projects/backlog-wrapped/team-story.jpg",
+          alt: "Three slides from the team story for a fictional Team Snowville: the team’s year as a day-by-day heatmap with a busiest day of 14 November and a 24-day streak, an awards slide naming the Idea Machine, Novelist, Shuffler and Closer, and a thank-you letter to the team with a P.S. for each member.",
+          width: 3000,
+          height: 1960,
+          caption:
+            "Three slides from the team story, recreated from the real ones with a made-up team, names and numbers.",
         },
       },
       {
