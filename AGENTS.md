@@ -131,8 +131,9 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   standalone links at least 24px tall, and `prefers-reduced-motion` respected
   by any animation.
 - Chips and pills are outlined, never filled, so no fourth tone creeps in.
-- Images: `width`/`height` must be the file's real pixel size. Cards crop
-  covers to 16:10 from the top.
+- Images: `width`/`height` must be the file's real pixel size. Project rows
+  (`ProjectBand`) show covers whole at their own proportions; Lab cards crop
+  to 16:10 from the top.
 
 ## Rules no tool checks
 

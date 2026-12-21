@@ -86,13 +86,15 @@ export function ProjectBand({ project, index, headingLevel: Heading = "h3" }: Pr
         </div>
 
         {cover ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-[color:var(--band-line)] max-lg:order-first">
+          // The whole image at its own proportions, never cropped.
+          <div className="overflow-hidden rounded-2xl ring-1 ring-[color:var(--band-line)] max-lg:order-first">
             <Image
               src={cover.src}
               alt=""
-              fill
+              width={cover.width}
+              height={cover.height}
               sizes="(min-width: 1024px) 38rem, 100vw"
-              className="object-cover object-left-top"
+              className="block h-auto w-full"
             />
           </div>
         ) : null}

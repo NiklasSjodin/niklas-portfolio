@@ -111,8 +111,8 @@ A project page can have a write-up and screenshots:
 - `role` and `outcome`: optional lines for the facts box on the project page,
   for what I did and what came of it. Keep them factual.
 - `cover`: an optional image for the project card, for when the top of the
-  first screenshot is not the most telling part. Cards crop it to 16:10 from
-  the top.
+  first screenshot is not the most telling part. The project rows show the
+  whole image, uncropped, so any shape works; about 16:10 keeps the rows even.
 
 Screenshots on project pages open at full size when clicked.
 
