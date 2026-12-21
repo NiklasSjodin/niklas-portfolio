@@ -115,10 +115,12 @@ export const projects: readonly Project[] = [
         heading: "Cards for the team chat",
         body: "A card studio exports any card as a 1080 × 1920 PNG, made for dropping into a chat. The personal cards are a user story ticket, a sprint board, release notes written as a changelog, and a planning poker card with a rarity rating. There are two team cards too, each card comes in several colour themes, and a text summary can be copied instead.",
         image: {
-          src: "/projects/backlog-wrapped/studio.jpg",
-          alt: "The Backlog Wrapped card studio: card and colour pickers with Export PNG and Copy text summary buttons, next to four personal cards: a user story ticket, a sprint board, release notes and a planning poker card.",
-          width: 2560,
-          height: 1366,
+          src: "/projects/backlog-wrapped/team-cards.jpg",
+          alt: "The card studio showing the two team cards for a fictional Team Snowville. Team Wrapped has 486 issues shipped together, team totals, four awards and a points race. Team Board stacks each member’s points in a column with their personality. Below each are colour choices and Share and Save image buttons.",
+          width: 2400,
+          height: 1900,
+          caption:
+            "The two team cards in the studio, recreated from the real ones with a made-up team, names and numbers.",
         },
       },
       {
