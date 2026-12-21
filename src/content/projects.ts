@@ -82,7 +82,7 @@ export const projects: readonly Project[] = [
     slug: "backlog-wrapped",
     title: "Backlog Wrapped",
     summary:
-      "A Wrapped-style year in review for product owners and their team that turns a year of Jira activity into a sprint-board story, team awards and shareable cards.",
+      "A Wrapped-style year in review for product owners and their team that turns a year of Jira activity into a tap-through story, team awards and shareable cards.",
     metaDescription:
       "Turns a year of Jira activity into a story-style recap for product owners, analysts and their team. A .NET tool computes everything locally.",
     description:
@@ -109,11 +109,11 @@ export const projects: readonly Project[] = [
     sections: [
       {
         heading: "What it does",
-        body: "Wrapped recaps usually celebrate the people who write code. Backlog Wrapped is for the people who write the backlog. A command-line tool fetches a person’s year from Jira Cloud: issues written, reprioritisations, sprint moves, comments, transitions and resolutions. It can also follow those stories into Azure DevOps to see the commits, pull requests and developers they turned into.\n\nThe statistics are worked out locally, and a tap-through story opens in the browser. It is styled like a sprint board, with cork, whiteboard, grid paper, kraft and felt backgrounds covered in sticky notes. It starts with a game of planning poker: you guess how many issues you wrote before the real number flips over. Then come the busiest writing month, words written and the use of Given/When/Then, the most-reshuffled issue, a backlog clock, sprints and the “boomerang” issue that kept coming back, ticket archaeology, the things you said no to, and what your stories became in code. It ends by flipping a card to reveal a backlog personality.",
+        body: "Wrapped recaps usually celebrate the people who write code. Backlog Wrapped is for the people who write the backlog. A command-line tool fetches a person’s year from Jira Cloud: issues written, reprioritisations, sprint moves, comments, transitions and resolutions. It can also follow those stories into Azure DevOps to see the commits, pull requests and developers they turned into.\n\nThe statistics are worked out locally, and a tap-through story opens in the browser. Each slide is styled as a backlog ticket, with its own WRAP number and a Done badge, on a dark or brightly coloured background. It starts with a game of planning poker: you guess how many issues you wrote before the real number flips over. Then come the busiest writing month, words written and the use of Given/When/Then, the most-reshuffled issue, a backlog clock, sprints and the “boomerang” issue that kept coming back, ticket archaeology, the things you said no to, and what your stories became in code. It ends by flipping a card to reveal a backlog personality.",
       },
       {
         heading: "Cards for the team chat",
-        body: "A card studio exports any card as a 1080 × 1920 PNG, made for dropping into a chat. The personal cards are a user story ticket, a sprint board, release notes written as a changelog, and a planning poker card with a rarity rating. There are two team cards too, each card comes in several colour themes, and a text summary can be copied instead.",
+        body: "A card studio saves or shares any card as a 1080 × 1920 image, made for dropping into a chat. The personal cards include a summary of the year, the backlog personality, the year written as a user story with acceptance criteria, and a planning poker card with a rarity rating. There are two team cards too: Team Wrapped with the totals, awards and a points race, and Team Board with each person’s points stacked side by side. Each card comes in several colours, and the year can be copied as text instead.",
         image: {
           src: "/projects/backlog-wrapped/team-cards.jpg",
           alt: "The card studio showing the two team cards for a fictional Team Snowville. Team Wrapped has 486 issues shipped together, team totals, four awards and a points race. Team Board stacks each member’s points in a column with their personality. Below each are colour choices and Share and Save image buttons.",
@@ -137,7 +137,7 @@ export const projects: readonly Project[] = [
       },
       {
         heading: "How it is built",
-        body: "The fetcher is a .NET 8 console app, published as a dotnet tool, that calls the Jira Cloud and Azure DevOps REST APIs, using Azure.Identity for DevOps sign-in. The web page is built into the tool. It writes one JSON file per person plus a JavaScript bundle, so the page works offline, opened straight from disk.\n\nThe front end is plain HTML, CSS and JavaScript, with no framework and no build step. It uses the system’s handwriting fonts and an HTML-to-image library for the PNG export.\n\nEverything runs on the user’s own machine, and the data never leaves it unless they share the output folder. An Azure Pipelines build packs the tool and pushes it to an internal NuGet feed, and the docs live in the repository and are published to the team wiki through its API.",
+        body: "The fetcher is a .NET 8 console app, published as a dotnet tool, that calls the Jira Cloud and Azure DevOps REST APIs, using Azure.Identity for DevOps sign-in. The web page is built into the tool. It writes one JSON file per person plus a JavaScript bundle, so the page works offline, opened straight from disk.\n\nThe front end is plain HTML, CSS and JavaScript, with no framework and no build step. It uses an HTML-to-image library to save the cards as images.\n\nEverything runs on the user’s own machine, and the data never leaves it unless they share the output folder. An Azure Pipelines build packs the tool and pushes it to an internal NuGet feed, and the docs live in the repository and are published to the team wiki through its API.",
       },
       {
         heading: "Where it stands",
