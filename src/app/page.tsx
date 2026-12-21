@@ -171,7 +171,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <ContactBand />
+      <ContactBand greeting="before" />
     </>
   );
 }

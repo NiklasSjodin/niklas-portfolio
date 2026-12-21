@@ -91,9 +91,10 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - **Site settings** live in `src/lib/site.ts`: URL, name, headline, contact,
   `siteAvailability` (badge, `undefined` hides it), `siteSeason`.
 - **Seasonal theme:** `siteSeason = "christmas"` turns on snow, sleigh, lights,
-  Advent candles and the greeting band, which `ContactBand` and `NextItem` render
-  just before the saffron block so every page still ends on saffron. An inline script (`src/lib/season.ts`)
-  also hides them by the visitor's date outside 27 Nov – 13 Jan via
+  Advent candles and the greeting band. `ContactBand` renders the greeting only
+  when given `greeting`: Home puts it before the saffron block (so the page still
+  ends on saffron) and Contact after it; other pages have none. An inline script
+  (`src/lib/season.ts`) also hides them by the visitor's date outside 27 Nov – 13 Jan via
   `html[data-season="off"]`. Seasonal elements carry the `.seasonal` class.
 
 ## Design rules
