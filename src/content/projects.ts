@@ -32,12 +32,12 @@ export const projects: readonly Project[] = [
     stack: ["C#", ".NET", "JavaScript", "Azure DevOps"],
     images: [
       {
-        src: "/projects/devops-wrapped/story.jpg",
-        alt: "Three DevOps Wrapped story slides: 1,284 commits with a monthly bar chart, a code clock with a peak hour of 14:00, and the developer personality The Steady Shipper.",
-        width: 2560,
-        height: 1640,
+        src: "/projects/devops-wrapped/cards.jpg",
+        alt: "DevOps Wrapped 2026 under a string of lights: the four share cards for a fictional Santa Claus. A Bento grid with 798 commits and a 43-day streak, a receipt totalling 1,237, terminal output with a monthly histogram, and a legendary trading card rated 87.",
+        width: 2000,
+        height: 1125,
         caption:
-          "Story slides. These are mock-ups recreated with invented names and numbers: the real tool runs on work data, which stays where it is.",
+          "The four card designs from the real tool, filled with made-up numbers for a made-up user. Real cards run on work data, which stays where it is.",
       },
     ],
     sections: [
