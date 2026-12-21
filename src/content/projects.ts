@@ -65,7 +65,7 @@ export const projects: readonly Project[] = [
       },
       {
         heading: "Where it stands",
-        body: "Version 1 is done and in use, now at 1.0.4 and available to everyone in the organization as an app in the Company Portal, with a user guide covering setup, troubleshooting and common questions. Releases since launch have fixed what real use turned up: layout clipping and install problems on a colleague’s machine.\n\nNext year’s list includes a year-over-year comparison, top collaborators, a languages slide and a team quiz. Still to check: macOS and Linux, and an install on a completely clean machine. The code is internal, so there is no public repository.",
+        body: "Version 1 is done and live in the Company Portal, now at 1.0.7, where anyone in the organization can install it as an app. It comes with a user guide covering setup, troubleshooting and common questions. Releases since launch have fixed what real use turned up: layout clipping and install problems on a colleague’s machine.\n\nNext year’s list includes a year-over-year comparison, top collaborators and a languages slide. Still to check: macOS and Linux, and an install on a completely clean machine. The code is internal, so there is no public repository.",
       },
     ],
   },
