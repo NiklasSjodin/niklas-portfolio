@@ -55,12 +55,6 @@ export const projects: readonly Project[] = [
       {
         heading: "Cards worth sharing",
         body: "The last step is a studio. You pick a card design and a colour, then save or share it as a 1080 × 1920 image. There are four designs: a Bento grid of tiles with a contribution heatmap, the year printed as a grocery receipt, the year as terminal output, and a trading card with five ratings, an overall score, a rarity tier and a signature move based on the persona.",
-        image: {
-          src: "/projects/devops-wrapped/studio.jpg",
-          alt: "The DevOps Wrapped studio: design and colour pickers with Save image and Share buttons, next to four card designs: Bento, Receipt, Terminal and Trading card.",
-          width: 2560,
-          height: 1266,
-        },
       },
       {
         heading: "Private by design",
