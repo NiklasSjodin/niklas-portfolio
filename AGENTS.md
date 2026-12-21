@@ -31,7 +31,8 @@ Node 20+ and npm (the lockfile is npm, don't switch package manager).
     every page, so a broken note, project or Lab entry fails here with an error
     that names the file or slug.
 - Preview drafts in a production build: `SHOW_DRAFTS=true npm run build`
-- There is no test suite and no GitHub Actions CI. Don't add a test framework
+- GitHub Actions (`.github/workflows/ci.yml`) runs those same checks on every PR.
+- There is no test suite. Don't add a test framework
   unless asked. Vercel builds every PR branch and posts a preview link on the
   PR; a failing Vercel check means `npm run build` fails, so reproduce it locally.
 - To look at a change, run the dev server and screenshot with Playwright
@@ -162,7 +163,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
 - Commit subjects describe the visible result in plain English, sentence case,
   no prefix: "Hang the string of lights on every page". The body says what a
   visitor would notice and why, not a file list.
-- PRs are squash-merged into `master`; titles follow the same style.
+- PRs are merged into `master` with a merge commit; titles follow the same style.
 
 ## Working with Niklas
 
