@@ -1,6 +1,6 @@
 ---
 title: "Building Side Projects One Milestone at a Time"
-description: "How I plan and build projects like Home Inventory with an AI coding assistant: small milestones, written rules, and nothing merged without my approval."
+description: "How I plan and build projects like Home Inventory with an AI coding assistant: small milestones, written rules, and nothing committed without my approval."
 date: "2026-12-10"
 category: "AI & Productivity"
 tags: ["ai-assisted-development", "workflow", "planning", "testing"]
@@ -8,13 +8,13 @@ status: "draft"
 relatedProjects: ["home-inventory", "glass-atlas"]
 ---
 
-Both Glass Atlas and Home Inventory were built the same way: a written plan split into milestones, a set of rules for the codebase, and an AI coding assistant doing much of the typing while I make the decisions. This note is about that way of working, what it looks like in practice and why it suits side projects.
+I used to start side projects and never really finish them, or simply forget about them. Glass Atlas is finished, and Home Inventory is well past halfway. What changed is the way I build them: a written plan split into milestones, a set of rules for the codebase, and an AI coding assistant doing much of the typing while I make the decisions.
 
-<NeedsInput title="Why I started working this way">
+## It started with a roadmap
 
-A few sentences on what made me try this. What went wrong with side projects before, or what I wanted to be different this time?
+Glass Atlas came first. It had a roadmap with seven milestones, but no rules file, and each of the first three milestones went in as one large commit. By the last milestone, the work was split into eight steps with a commit for each.
 
-</NeedsInput>
+Home Inventory began the day after Glass Atlas was done. This time the plan and the rules were there from the first commit, and every milestone after the foundation has been built in small stages. The rest of this note is about how that works.
 
 ## A plan before the first line of code
 
@@ -28,15 +28,15 @@ The repository has a rules file that every session reads first. It covers the st
 
 Some rules exist purely to protect real data. The development database is our actual inventory, so tests run against a separate test database, and a guard in the code refuses to run tests against anything else. All test data is fictional.
 
-<NeedsInput title="A rule that earned its place">
+### A rule that earned its place
 
-Pick one rule that was added after something went wrong, or that saved me from a mistake. What happened?
+Every item in Home Inventory has an owner, and one of them, the shared owner "Gemensam", must always exist. The app refuses to delete it. But the first version of that check compared ids as text, and PostgreSQL doesn't care whether an id is written in upper or lower case. The same id in capitals slipped straight past.
 
-</NeedsInput>
+The assistant found the hole itself. The fix was small: ids are lowercased on the way in, and the database now refuses to delete that row too. The part that lasted was one line in the rules file: never compare ids in different letter cases. In the next stage, ids sent in request bodies were lowercased too.
 
 ## Small stages, each one approved
 
-Inside a milestone, the work is split into stages: data model first, then the API, then the interface, then the finishing touches. Each stage ends with checks (linting, type checking, unit tests and, at the end of the milestone, end-to-end tests) and a summary. Nothing is committed until I have read it and said yes.
+Inside a milestone, the work is split into stages: data model first, then the API, then the interface, then the finishing touches. Each stage ends with checks (linting, type checking, unit tests and, at the end of the milestone, end-to-end tests) and a summary. Nothing is committed until I have read it and said yes, and the rules file is strict about it: "Approval for one commit is not approval for the next."
 
 When a choice comes up that I care about, it is written down as a lettered decision in the plan. For custom attributes, that meant decisions on things like how numbers are stored, whether an attribute can be required, and what happens to existing values when a definition is deleted.
 
@@ -44,8 +44,8 @@ When a choice comes up that I care about, it is written down as a lettered decis
 
 Every milestone shares the same definition of done: the acceptance criteria are met and demonstrated, all checks pass, schema changes come with migrations, the documentation matches the code, there are no secrets or personal data in the repository, and I have approved the commits.
 
-<NeedsInput title="What I've learned so far">
+## What I've learned so far
 
-What has this way of working made easier, and what has it made slower? Is there anything I would change before the next project?
+It is easier to come up with ideas, and easier to start and get going. The first five milestones of Home Inventory were done in four days. I can't point to anything that has become slower. What I would change is the plan: next time I want it laid out even better before I begin.
 
-</NeedsInput>
+The bigger difference is that projects get finished. All seven milestones of Glass Atlas are done, and I'm working on finishing all eight of Home Inventory.
