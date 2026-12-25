@@ -74,6 +74,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // The season script may set data-season and data-snow before React hydrates.
       suppressHydrationWarning
+      // Smooth scrolling is for links within a page; Next turns it off while changing page.
+      data-scroll-behavior="smooth"
       className={`${familjen.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

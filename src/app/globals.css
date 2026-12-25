@@ -115,7 +115,7 @@ main:has(> .fill-main) {
   }
 
   html {
-    @apply scroll-smooth;
+    @apply motion-safe:scroll-smooth;
   }
 
   body {

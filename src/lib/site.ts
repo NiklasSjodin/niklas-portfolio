@@ -9,7 +9,7 @@ export const siteHeadline = "Backend engineer";
 export const siteTagline = "Curious by default.";
 
 /**
- * Shown as a small badge on the homepage portrait and on About and Contact.
+ * Shown as a small badge under the hero buttons and on About and Contact.
  * Set to `undefined` to hide it.
  */
 export const siteAvailability: string | undefined = undefined;

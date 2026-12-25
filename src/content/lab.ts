@@ -137,7 +137,7 @@ export const labEntries: readonly LabEntry[] = [
   {
     slug: "home-assistant-dashboard",
     title: "Building a smarter Home Assistant dashboard",
-    topics: ["Home automation", "Home Assistant", "Mushroom", "Browser Mod"],
+    topics: ["Home automation", "Home Assistant", "Mushroom", "browser_mod"],
     metaDescription:
       "A Home Assistant dashboard built with Mushroom cards and browser_mod: compact everyday controls up front, popups for the details.",
     summary:

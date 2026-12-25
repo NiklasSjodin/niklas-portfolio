@@ -270,9 +270,10 @@ function BackToProjects() {
   );
 }
 
+/** Fills the screen, so the footer isn't shown and then pushed away. */
 function ProjectArticleFallback() {
   return (
-    <div className="band band-linen" aria-busy="true">
+    <div className="band band-linen min-h-dvh" aria-busy="true">
       <Container className="pt-10 pb-14 sm:pt-14 sm:pb-20">
       <p className="sr-only" role="status">
         Loading project

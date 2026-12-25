@@ -1,7 +1,7 @@
 import type { Project } from "@/types/project";
 
 /**
- * Portfolio projects, in the order they appear on `/projects`.
+ * Portfolio projects, in the order they appear on the homepage and `/projects`.
  *
  * To replace a sample: edit the fields, set `sample` to false, delete
  * `outline`, and add `links` only when a real repository or demo exists.
@@ -10,7 +10,6 @@ import type { Project } from "@/types/project";
  * Notes can reference a project by putting its slug in `relatedProjects`.
  * Unknown slugs are ignored.
  */
-/** Projects shown under "From the workshop" on the homepage, in this order. */
 export const projects: readonly Project[] = [
   {
     slug: "devops-wrapped",
@@ -26,7 +25,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     role: "Idea, design and development",
     outcome:
-      "In use. Anyone in the organization can install it as an app from the Company Portal, or with one command from the internal package feed.",
+      "In use. Anyone in the organisation can install it as an app from the Company Portal, or with one command from the internal package feed.",
     sample: false,
     tags: ["dotnet", "csharp", "javascript", "azure-devops", "privacy"],
     stack: ["C#", ".NET", "JavaScript", "Azure DevOps"],
@@ -70,11 +69,11 @@ export const projects: readonly Project[] = [
       },
       {
         heading: "How it is built",
-        body: "The fetcher is a C# command-line tool on .NET 8, shipped as a dotnet tool. It calls the Azure DevOps REST APIs for Git, pull requests, builds, work items and identities, and serves the web page from files embedded in the tool on a localhost-only HTTP listener.\n\nThe front end is plain HTML, CSS and JavaScript with no framework. All statistics, wording and the personality are computed in the browser from the raw data, so the copy can change without fetching again. Fonts are bundled, so the page makes no third-party requests, and cards are exported with an HTML-to-image library.\n\nAnyone in the organization can install it as an app from the Company Portal, with no terminal needed. An Azure DevOps pipeline also packs the tool and publishes it to a private package feed, so it can still be installed with one command.",
+        body: "The fetcher is a C# command-line tool on .NET 8, shipped as a dotnet tool. It calls the Azure DevOps REST APIs for Git, pull requests, builds, work items and identities, and serves the web page from files embedded in the tool on a localhost-only HTTP listener.\n\nThe front end is plain HTML, CSS and JavaScript with no framework. All statistics, wording and the personality are computed in the browser from the raw data, so the copy can change without fetching again. Fonts are bundled, so the page makes no third-party requests, and cards are exported with an HTML-to-image library.\n\nAn Azure DevOps pipeline packs the tool and publishes it to a private package feed, so it can be installed with one command. The Company Portal app needs no terminal at all.",
       },
       {
         heading: "Where it stands",
-        body: "Version 1 is done and live in the Company Portal, now at 1.0.7, where anyone in the organization can install it as an app. It comes with a user guide covering setup, troubleshooting and common questions. Releases since launch have fixed what real use turned up: layout clipping and install problems on a colleague’s machine.\n\nNext year’s list includes a year-over-year comparison, top collaborators and a languages slide. Still to check: macOS and Linux, and an install on a completely clean machine. The code is internal, so there is no public repository.",
+        body: "Version 1 is done and live in the Company Portal, now at 1.0.7. It comes with a user guide covering setup, troubleshooting and common questions. Releases since launch have fixed what real use turned up: layout clipping and install problems on a colleague’s machine.\n\nNext year’s list includes a year-over-year comparison, top collaborators and a languages slide. Still to check: macOS and Linux, and an install on a completely clean machine. The code is internal, so there is no public repository.",
       },
     ],
   },
@@ -296,7 +295,7 @@ export const projects: readonly Project[] = [
       },
       {
         heading: "How it is built",
-        body: "The frontend is a Next.js App Router app with TypeScript, Tailwind CSS, React Hook Form, Zod and Recharts. Behind it sits an ASP.NET Core Web API on .NET 10 with EF Core and PostgreSQL 16 in Docker Compose. The backend has over 240 xUnit tests, with integration tests running against real PostgreSQL through Testcontainers, and the frontend has around 250 Vitest tests.",
+        body: "The front end is a Next.js App Router app with TypeScript, Tailwind CSS, React Hook Form, Zod and Recharts. Behind it sits an ASP.NET Core Web API on .NET 10 with EF Core and PostgreSQL 16 in Docker Compose. The backend has over 240 xUnit tests, with integration tests running against real PostgreSQL through Testcontainers, and the front end has around 250 Vitest tests.",
       },
       {
         heading: "Running it at home",

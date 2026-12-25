@@ -66,7 +66,7 @@ const titleId = "lab-title";
 
 export default function LabEntryPage({ params }: PageProps<"/lab/[slug]">) {
   return (
-    <Suspense fallback={<div className="band band-linen h-96" aria-hidden />}>
+    <Suspense fallback={<div className="band band-linen min-h-dvh" aria-hidden />}>
       <LabArticle params={params} />
     </Suspense>
   );
