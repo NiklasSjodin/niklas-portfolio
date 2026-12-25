@@ -120,7 +120,7 @@ export default async function HomePage() {
         <section aria-labelledby="note-heading" className="border-b border-border py-14">
           <Container className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
             <p className="text-sm text-text-muted">Latest note, in {latestNote.category}</p>
-            <h2 id="note-heading" className="font-display text-3xl tracking-tight text-text sm:flex-1">
+            <h2 id="note-heading" className="font-display text-3xl tracking-tight text-balance text-text sm:flex-1">
               <Link href={`/notes/${latestNote.slug}`} className="transition-colors hover:text-accent">
                 {latestNote.title}
               </Link>
