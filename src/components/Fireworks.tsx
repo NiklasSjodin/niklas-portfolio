@@ -22,7 +22,9 @@ const bursts: Burst[] = [
 
 /**
  * The finale: larger, fuller bursts that join in at midnight and stay for the
- * New Year. Few enough at a time to keep well under three flashes a second.
+ * New Year. Several can open within a second, so keep them small and thin: lit
+ * all at once they must cover less than 21,824px², the WCAG 2.3.1 limit
+ * (about 13,000px² today).
  */
 const finale: Burst[] = [
   { className: "left-[1%] top-[38%] w-48 hidden lg:block", colour: "linen", duration: 5, delay: -1 },
