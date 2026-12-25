@@ -110,9 +110,10 @@ export function YearStory({
         ))}
       </div>
 
-      {/* Every slide sits in the same grid cell, so the card never changes size. */}
+      {/* Every slide sits in the same grid cell, so the card never changes size.
+          On phones it is as tall as its tallest slide, so no text is cut off. */}
       <div
-        className="story-slides mt-3 grid aspect-[4/5] overflow-hidden rounded-[1.75rem] sm:aspect-[9/12]"
+        className="story-slides mt-3 grid min-h-70 overflow-hidden rounded-[1.75rem] sm:aspect-[9/12] sm:min-h-0"
         aria-live={mode === "playing" ? "off" : "polite"}
         aria-atomic="true"
       >
@@ -133,7 +134,7 @@ export function YearStory({
           </div>
           <div className="px-6 pt-5 pb-6 sm:px-7">
             <p className="text-sm text-text-muted">{name}</p>
-            <p className="mt-1 font-display text-3xl leading-none tracking-tight text-text">
+            <p className="mt-1 font-display text-2xl leading-none tracking-tight sm:text-3xl text-text">
               {heading}
             </p>
           </div>

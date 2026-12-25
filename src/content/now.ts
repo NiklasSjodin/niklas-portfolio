@@ -1,18 +1,18 @@
 /**
- * What I'm focused on right now. The homepage highlights the first item only;
- * the full list lives on `/now`. Update `nowUpdated` whenever the list changes.
+ * What I'm focused on right now, listed on `/now`. The homepage's year story
+ * picks up the first item with `progress`. Update `nowUpdated` whenever the list changes.
  */
 
 export type NowItem = {
   /** One word, shown as a small label, e.g. "Building". */
   label: string;
-  /** One sentence for the homepage. */
+  /** One sentence, shown large. The part before the first comma names the item. */
   summary: string;
-  /** Optional extra detail, shown only on `/now`. */
+  /** Optional extra detail, shown under the summary. */
   detail?: string;
   /** Optional internal link, e.g. "/projects/glass-atlas". */
   href?: string;
-  /** Optional milestone progress, shown as a bar on the homepage. */
+  /** Optional milestone progress, shown as a bar in the homepage's year story. */
   progress?: {
     done: number;
     total: number;

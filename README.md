@@ -38,8 +38,8 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/content/notes` — Notes, one `.mdx` file per note
 - `src/content/projects.ts` — project entries
 - `src/content/lab.ts` — Lab entries, the smaller experiments on `/lab`
-- `src/content/now.ts` — the Now list (homepage tile and `/now`)
-- `src/content/skills.ts` — the skill groups in the homepage's How I work card
+- `src/content/now.ts` — the Now list (`/now`, and the milestone in the year story)
+- `src/content/skills.ts` — the skill groups near the end of the homepage
 - `src/types/project.ts` — the `Project` model
 - `src/lib` — shared constants (navigation, site), the notes/projects loaders, and the share-image renderer
 - `src/app/opengraph-image.tsx`, `src/app/*/[slug]/opengraph-image.tsx` — link preview images
@@ -162,8 +162,8 @@ work projects, say) is left out.
 
 ## Availability
 
-`siteAvailability` in `src/lib/site.ts` is the small badge on the homepage
-portrait, the About page and the Contact page, e.g. "Not looking, happy to
+`siteAvailability` in `src/lib/site.ts` is the small badge under the homepage
+hero buttons and on the About and Contact pages, e.g. "Not looking, happy to
 chat". Set it to `undefined` to hide it.
 
 ## Contact email

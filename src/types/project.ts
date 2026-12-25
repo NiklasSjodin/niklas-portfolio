@@ -78,7 +78,7 @@ export type Project = {
   images?: ProjectImage[];
   /**
    * Optional card cover, when the top of the first screenshot is not the
-   * most telling part. Cropped to 16:10 from the top; defaults to `images[0]`.
+   * most telling part. Shown whole, never cropped; defaults to `images[0]`.
    */
   cover?: ProjectImage;
   /**
