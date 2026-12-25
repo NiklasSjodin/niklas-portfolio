@@ -6,11 +6,6 @@ const dayMs = 24 * 60 * 60 * 1000;
 
 /** How many Advent candles are lit on a given day: one more each Sunday. */
 function litCandles(now: Date) {
-  // Early January is still Christmas: all four stay lit.
-  if (now.getMonth() === 0) {
-    return 4;
-  }
-
   const christmas = new Date(now.getFullYear(), 11, 25);
   // The fourth Sunday of Advent is the last Sunday before Christmas Day.
   const fourthSunday = christmas.getTime() - (christmas.getDay() || 7) * dayMs;
@@ -29,12 +24,6 @@ function seasonalLine(now: Date) {
   const month = now.getMonth();
   const day = now.getDate();
 
-  if (month === 0) {
-    return day === 1 ? "Happy New Year!" : "";
-  }
-  if (month === 11 && day >= 27) {
-    return "Happy New Year!";
-  }
   if (month === 11 && day >= 24) {
     return "Merry Christmas!";
   }
@@ -50,7 +39,7 @@ const noSubscription = () => () => {};
 /**
  * Four small candles in the homepage strip, lit by the visitor's own date.
  * The prerendered page shows them unlit; the browser lights them and adds a
- * countdown to Christmas Eve.
+ * countdown to Christmas Eve. `NewYearLine` takes over from 26 December.
  */
 export function AdventCandles() {
   const lit = useSyncExternalStore(
@@ -65,7 +54,7 @@ export function AdventCandles() {
   );
 
   return (
-    <p className="seasonal flex flex-wrap items-center gap-x-3 gap-y-2 lg:shrink-0 lg:flex-col lg:items-start">
+    <p className="seasonal season-christmas flex flex-wrap items-center gap-x-3 gap-y-2 lg:shrink-0 lg:flex-col lg:items-start">
       <span className="flex items-center gap-3">
         <span className="text-text">Advent</span>
         <span

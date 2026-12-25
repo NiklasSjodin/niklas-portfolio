@@ -42,7 +42,8 @@ export const siteEmail = siteContact.email
 
 /**
  * Seasonal decorations: hero snow with a header toggle, Advent candles on the
- * homepage and a greeting in the footer. Set to `undefined` to take them all
+ * homepage and a greeting on Home and Contact. From 26 December the candles and
+ * greeting become a New Year countdown with fireworks, by the visitor's date. Set to `undefined` to take them all
  * down, e.g. after Tjugondag Knut (13 January).
  */
 export const siteSeason: "christmas" | undefined = "christmas";
