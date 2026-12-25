@@ -162,10 +162,10 @@ export const projects: readonly Project[] = [
     seasonal:
       "Built for this time of year: the first things in it are our Christmas decorations, so we know what we have and which box it is in.",
     cover: {
-      src: "/projects/home-inventory/cover.jpg",
+      src: "/projects/home-inventory/item.jpg",
       alt: "A Home Inventory item with custom attributes for material, purchase date, diameter and finish, above three photos of red baubles.",
-      width: 1960,
-      height: 1225,
+      width: 2028,
+      height: 1268,
     },
     images: [
       {

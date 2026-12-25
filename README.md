@@ -51,7 +51,8 @@ Starter-draft notes and sample projects show up while running `npm run dev`
 and are left out of production builds, so the live site only shows finished
 work. Their URLs return 404 in production. To preview a production build with
 them, run `SHOW_DRAFTS=true npm run build`. The Notes and Lab links disappear from
-the menu until each has at least one published entry.
+the menu until each has at least one published entry, and `/notes` returns 404
+until then too.
 
 No database, CMS, authentication, or backend API is included.
 

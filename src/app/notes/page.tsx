@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ContactBand } from "@/components/ContactBand";
 import { NoteIndex } from "@/components/NoteIndex";
 import { Section } from "@/components/Section";
@@ -7,18 +9,35 @@ import { getAllNotes } from "@/lib/notes";
 export async function generateMetadata(): Promise<Metadata> {
   const notes = await getAllNotes();
 
+  if (notes.length === 0) {
+    return { title: "Page not found" };
+  }
+
   return {
     title: "Notes",
     description:
       "A personal technical notebook: engineering, AI-assisted development, smart home automation and the occasional reflection.",
     alternates: { canonical: "/notes" },
-    // An empty notebook is a thin page; keep it out of search until a note is published.
-    robots: notes.length === 0 ? { index: false, follow: true } : undefined,
   };
 }
 
-export default async function NotesPage() {
+export default function NotesPage() {
+  // Inside Suspense, so the server's 404 still has the site's menu and a title.
+  return (
+    <Suspense>
+      <Notebook />
+    </Suspense>
+  );
+}
+
+async function Notebook() {
   const notes = await getAllNotes();
+
+  // The page doesn't exist until there is a note to show, like its menu link.
+  if (notes.length === 0) {
+    notFound();
+  }
+
   const hasDrafts = notes.some((note) => note.status === "draft");
 
   return (
@@ -45,13 +64,7 @@ export default async function NotesPage() {
           ) : null}
         </header>
 
-        {notes.length > 0 ? (
-          <NoteIndex notes={notes} />
-        ) : (
-          <p className="mt-14 text-text-muted">
-            Nothing in the notebook yet. Check back soon.
-          </p>
-        )}
+        <NoteIndex notes={notes} />
       </Section>
 
       <ContactBand title="Thoughts on something you read?">
