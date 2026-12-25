@@ -122,8 +122,9 @@ export const labEntries: readonly LabEntry[] = [
       {
         heading: "The interesting part",
         content: [
-          "Switching a light on is the easy part. The work is in combining conditions so that each automation does the right thing in different situations.",
-          "By separating triggering conditions from the actual actions, the automations become easier to understand, maintain and extend.",
+          "Switching a light on is the easy part. The work is in the conditions, and they can be wrong without anything looking broken.",
+          "One of mine was meant to hold from dusk until sunrise, but only said “after sunset”. In Home Assistant, that on its own stops being true at midnight. Adding “before sunrise” to the same condition makes it cover the whole night.",
+          "Keeping the conditions separate from the actions made that a one-line fix.",
         ],
       },
       {
