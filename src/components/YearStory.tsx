@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { subscribeToCountdown } from "@/lib/season";
 import type { StoryTone } from "@/lib/year-in-review";
 
 type Slide = { key: string; tone: StoryTone; content: ReactNode };
@@ -18,20 +19,38 @@ const control =
   "inline-flex size-11 items-center justify-center rounded-full border border-border text-text-muted transition-colors hover:border-accent hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:border-border aria-disabled:hover:text-text-muted";
 
 /**
+ * "2026 so far", then "2026 in review" once the visitor's year has moved past
+ * the story's. The prerendered page goes by the year the site was built. The
+ * New Year countdown's tick makes an open page change at midnight with it.
+ */
+function useHeading(year: string) {
+  const headingIn = (current: number) =>
+    current > Number(year) ? `${year} in review` : `${year} so far`;
+
+  return useSyncExternalStore(
+    subscribeToCountdown,
+    () => headingIn(new Date().getFullYear()),
+    () => headingIn(Number(process.env.NEXT_PUBLIC_BUILD_YEAR)),
+  );
+}
+
+/**
  * The year as a story card, the way the Wrapped tools tell one: a segmented
  * bar, a cover (the portrait) and one sentence per slide on a project colour.
  * It plays through once and stops; hover pauses it, and with reduced motion it
  * does not move on its own at all.
  */
 export function YearStory({
-  heading,
+  year,
   name,
   slides: facts,
 }: {
-  heading: string;
+  /** The year the story is about, e.g. "2026". */
+  year: string;
   name: string;
   slides: Slide[];
 }) {
+  const heading = useHeading(year);
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState<Mode>("playing");
   // The cover is slide 0; the facts follow.

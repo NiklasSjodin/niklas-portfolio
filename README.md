@@ -146,7 +146,8 @@ shows the whole list.
 
 ## The year story on the homepage
 
-The story card beside the hero headline ("2026 so far") is a short story in the
+The story card beside the hero headline ("2026 so far", or "2026 in review"
+once that year is over) is a short story in the
 style of the Wrapped tools: the portrait is its cover, then one sentence per
 slide. Its sentences are worked out from the content, so there is
 nothing to edit by hand (`src/lib/year-in-review.tsx`):
