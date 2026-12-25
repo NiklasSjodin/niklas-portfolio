@@ -95,7 +95,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   Advent candles and the greeting band. `ContactBand` renders the greeting only
   when given `greeting`: Home puts it before the saffron block (so the page still
   ends on saffron) and Contact after it; other pages have none. An inline script
-  (`src/lib/season.ts`) also hides them by the visitor's date outside 27 Nov – 13 Jan via
+  (`src/lib/season.ts`) also hides them by the visitor's date outside 27 Nov – 2 Jan via
   `html[data-season="off"]`. Seasonal elements carry the `.seasonal` class.
   From 26 Dec the same script sets `data-season="countdown"`, then `"newyear"`
   from 1 Jan: a countdown and fireworks replace the candles, sleigh and

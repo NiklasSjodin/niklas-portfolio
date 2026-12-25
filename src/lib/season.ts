@@ -5,7 +5,7 @@
  * - `data-season` follows the visitor's date, so the decorations change and
  *   take themselves down without a new deploy (they are still all behind
  *   `siteSeason` in `site.ts`). Unset is Christmas, `countdown` is
- *   26–31 December, `newyear` is 1–13 January and `off` is the rest of the year.
+ *   26–31 December, `newyear` is 1–2 January and `off` is the rest of the year.
  * - `data-snow` holds the visitor's snow setting, remembered in localStorage.
  */
 
@@ -19,11 +19,10 @@ const changeEvent = "snowchange";
 /**
  * Inline script for the document, run before the page paints. By the
  * visitor's own date, the season runs from 27 November, the earliest possible
- * first Sunday of Advent, to 13 January, the day Swedish homes traditionally
- * take Christmas down. From 26 December fireworks and a countdown to the new
+ * first Sunday of Advent, to 2 January. From 26 December fireworks and a countdown to the new
  * year replace the candles, the sleigh and the Christmas greeting.
  */
-export const seasonInitScript = `try{var d=document.documentElement,n=new Date(),m=n.getMonth(),t=n.getDate();if(!(m===11||(m===0&&t<=13)||(m===10&&t>=27)))d.dataset.season="off";else if(m===0)d.dataset.season="newyear";else if(m===11&&t>=26)d.dataset.season="countdown";var s=localStorage.getItem("${storageKey}");if(s==="off"||s==="storm")d.dataset.snow=s}catch(e){}`;
+export const seasonInitScript = `try{var d=document.documentElement,n=new Date(),m=n.getMonth(),t=n.getDate();if(!(m===11||(m===0&&t<=2)||(m===10&&t>=27)))d.dataset.season="off";else if(m===0)d.dataset.season="newyear";else if(m===11&&t>=26)d.dataset.season="countdown";var s=localStorage.getItem("${storageKey}");if(s==="off"||s==="storm")d.dataset.snow=s}catch(e){}`;
 
 export function getSnowMode(): SnowMode {
   const value = document.documentElement.dataset.snow;

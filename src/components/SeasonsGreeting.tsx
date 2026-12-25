@@ -150,7 +150,8 @@ export function SeasonsGreeting({ compact = false }: { compact?: boolean }) {
             Thanks for stopping by this year. I hope the next one is good to you.
           </span>
           <span className="season-new-year">
-            Thanks for stopping by. I hope the year ahead is good to you.
+            A fresh year and a clean page. Here’s to new ideas, good company and
+            things worth building.
           </span>
         </p>
       </Container>
