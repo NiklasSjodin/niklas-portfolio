@@ -76,8 +76,8 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   uses *all* slugs (drafts included) so hidden ones prerender as 404.
 - **Empty sections hide themselves:** Notes and Lab drop out of the menu and
   sitemap when they have no published entry (Notes also leaves the footer and
-  the RSS `<link>`, and `/notes` returns 404). Right now **all
-  four notes are drafts**, so Notes doesn't exist on the live site.
+  the RSS `<link>`, and `/notes` returns 404). One note is
+  published, so Notes shows; the other three are drafts.
 - **Static by design.** Every page is prerendered. File reads in loaders are
   synchronous (`readFileSync`) so Cache Components counts them as part of the
   static shell; don't convert them to `fs/promises`. Dynamic `[slug]` pages
