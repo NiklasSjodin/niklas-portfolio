@@ -158,6 +158,8 @@ export function SeasonsGreeting({ compact = false }: { compact?: boolean }) {
 
       {/* Open sky for the fireworks between the text and the trees. */}
       <div aria-hidden className="season-fireworks h-16" />
+      {/* More of it for the finale, about the height the countdown took. */}
+      <div aria-hidden className="season-new-year h-24" />
       <div className={`relative ${compact ? "mt-2" : "mt-6"}`}>
         <SantaSleigh />
         <svg
