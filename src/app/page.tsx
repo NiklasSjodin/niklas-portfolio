@@ -84,7 +84,7 @@ export default async function HomePage() {
                 aria-roledescription="carousel"
                 className="w-full max-w-[14rem] justify-self-start sm:max-w-sm lg:max-w-none lg:justify-self-center"
               >
-                <YearStory heading={`${story.year} so far`} name={siteName} slides={story.slides} />
+                <YearStory year={story.year} name={siteName} slides={story.slides} />
               </section>
             </div>
           </Container>

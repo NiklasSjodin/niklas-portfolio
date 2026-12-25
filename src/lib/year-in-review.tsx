@@ -5,7 +5,7 @@ import { getLabEntries } from "@/lib/lab";
 import { getAllProjects } from "@/lib/projects";
 
 /**
- * The "so far this year" story on the homepage. Every sentence is computed from
+ * The year story on the homepage. Every sentence is computed from
  * the content files (projects, Now and Lab), so it stays true as they change and
  * nothing here needs editing by hand.
  */
