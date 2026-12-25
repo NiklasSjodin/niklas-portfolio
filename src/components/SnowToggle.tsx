@@ -12,7 +12,7 @@ const modeLabels: Record<SnowMode, string> = {
 
 /**
  * Cycles the hero snow: light, then snowstorm, then off. Off also stops the
- * other seasonal animation (sleigh, lights, candles, star): see globals.css.
+ * other seasonal animation (sleigh, lights, candles, stars, fireworks): see globals.css.
  */
 export function SnowToggle() {
   const mode = useSyncExternalStore(subscribeToSnow, getSnowMode, () => "light" as const);

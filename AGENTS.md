@@ -95,8 +95,13 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   Advent candles and the greeting band. `ContactBand` renders the greeting only
   when given `greeting`: Home puts it before the saffron block (so the page still
   ends on saffron) and Contact after it; other pages have none. An inline script
-  (`src/lib/season.ts`) also hides them by the visitor's date outside 27 Nov – 13 Jan via
+  (`src/lib/season.ts`) also hides them by the visitor's date outside 27 Nov – 2 Jan via
   `html[data-season="off"]`. Seasonal elements carry the `.seasonal` class.
+  From 26 Dec the same script sets `data-season="countdown"`, then `"newyear"`
+  from 1 Jan: a countdown and fireworks replace the candles, sleigh and
+  Christmas greeting. Everything is prerendered and CSS shows one version, by
+  `.season-christmas`, `.season-countdown`, `.season-new-year` or
+  `.season-fireworks` (both New Year phases).
 
 ## Design rules
 
@@ -177,7 +182,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   - **year story / story card** (was the intro strip) — the card beside the
     hero headline: the portrait as cover, then Wrapped-style slides computed
     from content in `src/lib/year-in-review.tsx`, played by `YearStory`; in
-    season the Advent candles sit under the hero buttons
+    season the Advent candles (New Year countdown from 26 Dec) sit under the hero buttons
   - **Selected work** — the project bands on the homepage (`#work`), every
     project from `projects.ts` in file order, alternating linen and ink, the
     screenshot alternating sides
@@ -186,7 +191,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   - **chips** — the `stack` items on cards and project pages
   - **In season badge** — a project's `seasonal` line, shown only in season
   - **Starter draft / Sample label** — what drafts and samples show in dev
-  - **snow toggle, sleigh, lights, candles, greeting** — the Christmas theme
+  - **snow toggle, sleigh, lights, candles, greeting, countdown, fireworks** — the Christmas theme
 - When a request is ambiguous about *which* page or element, say which one you
   picked in one line and continue, rather than stopping to ask.
 - Report what you verified (lint, types, build, screenshot) and what you

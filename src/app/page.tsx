@@ -5,6 +5,7 @@ import { AdventCandles } from "@/components/AdventCandles";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { ContactBand } from "@/components/ContactBand";
+import { NewYearLine } from "@/components/NewYearCountdown";
 import { ProjectBand } from "@/components/ProjectBand";
 import { Snowbank, Snowfall } from "@/components/Snowfall";
 import { YearStory } from "@/components/YearStory";
@@ -71,6 +72,7 @@ export default async function HomePage() {
                 {christmas ? (
                   <div className="mt-12 text-sm text-text-muted">
                     <AdventCandles />
+                    <NewYearLine />
                   </div>
                 ) : null}
               </div>

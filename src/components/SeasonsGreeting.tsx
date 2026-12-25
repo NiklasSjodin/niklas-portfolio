@@ -1,4 +1,6 @@
 import { Container } from "@/components/Container";
+import { Fireworks } from "@/components/Fireworks";
+import { NewYearTimer } from "@/components/NewYearCountdown";
 
 const width = 1200;
 const height = 170;
@@ -83,7 +85,7 @@ function Reindeer({ x, y, lead = false }: { x: number; y: number; lead?: boolean
  */
 function SantaSleigh() {
   return (
-    <div aria-hidden className="sleigh pointer-events-none absolute top-4 left-0 w-24 sm:top-6 sm:w-32">
+    <div aria-hidden className="sleigh season-christmas pointer-events-none absolute top-4 left-0 w-24 sm:top-6 sm:w-32">
       {/* Rises and dips as it goes, tilting into each climb and dive. */}
       <div className="sleigh-wave">
         <svg viewBox="0 0 112 40" className="sleigh-bob block w-full overflow-visible">
@@ -118,7 +120,9 @@ function SantaSleigh() {
 
 /**
  * A quiet closing band before the footer: a greeting over a row of fir trees
- * in the snow, in the site's colours.
+ * in the snow, in the site's colours. From 26 December it counts down to the
+ * new year under fireworks instead; the visitor's date picks the version
+ * (`data-season`, see `season.ts`) and CSS shows it.
  */
 export function SeasonsGreeting({ compact = false }: { compact?: boolean }) {
   return (
@@ -126,19 +130,34 @@ export function SeasonsGreeting({ compact = false }: { compact?: boolean }) {
       aria-labelledby="seasons-greeting-heading"
       className={`seasons-greeting seasonal relative overflow-hidden ${compact ? "pt-10 sm:pt-12" : "pt-16 sm:pt-20"}`}
     >
+      <Fireworks />
       <Container className="relative text-center">
         <h2
           id="seasons-greeting-heading"
           className={`mx-auto max-w-2xl font-display leading-[1.05] tracking-tight text-text text-balance ${compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"}`}
         >
-          Merry Christmas and a happy New Year.
+          <span className="season-christmas">Merry Christmas and a happy New Year.</span>
+          <span className="season-countdown">Counting down to the new year.</span>
+          <span className="season-new-year">Happy New Year!</span>
         </h2>
+        <NewYearTimer className={compact ? "mt-5" : "mt-8"} />
         <p className={`mx-auto max-w-md leading-relaxed text-text-muted ${compact ? "mt-3" : "mt-5"}`}>
-          Thanks for stopping by this year. I hope the holidays bring you rest,
-          good food and a few quiet evenings.
+          <span className="season-christmas">
+            Thanks for stopping by this year. I hope the holidays bring you rest,
+            good food and a few quiet evenings.
+          </span>
+          <span className="season-countdown">
+            Thanks for stopping by this year. I hope the next one is good to you.
+          </span>
+          <span className="season-new-year">
+            A fresh year and a clean page. Here’s to new ideas, good company and
+            things worth building.
+          </span>
         </p>
       </Container>
 
+      {/* Open sky for the fireworks between the text and the trees. */}
+      <div aria-hidden className="season-fireworks h-16" />
       <div className={`relative ${compact ? "mt-2" : "mt-6"}`}>
         <SantaSleigh />
         <svg
