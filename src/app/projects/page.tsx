@@ -42,7 +42,13 @@ export default function ProjectsPage() {
         {projects.length > 0 ? (
           <ul>
             {projects.map((project, index) => (
-              <ProjectBand key={project.slug} project={project} index={index} headingLevel="h2" />
+              <ProjectBand
+                key={project.slug}
+                project={project}
+                index={index}
+                headingLevel="h2"
+                preloadCover={index === 0}
+              />
             ))}
           </ul>
         ) : (

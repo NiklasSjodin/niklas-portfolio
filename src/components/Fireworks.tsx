@@ -34,37 +34,30 @@ const finale: Burst[] = [
   { className: "right-[12%] bottom-44 w-32 sm:hidden", colour: "linen", duration: 5.5, delay: -3 },
 ];
 
-const rays = Array.from({ length: 12 }, (_, index) => index * 30);
+const angles = Array.from({ length: 12 }, (_, index) => index * 30);
+
+const colourClasses: Record<Burst["colour"], string> = {
+  linen: "fill-linen stroke-linen",
+  berry: "fill-berry stroke-berry",
+};
 
 /**
- * One burst drawn around 0,0: long and short rays, each ending in a spark.
- * `full` adds a ring of loose sparks between the rays.
+ * One burst around 0,0: long and short rays, each ending in a spark. Drawn
+ * once under an id and repeated with <use>, which keeps the page small; the
+ * colour comes from each <use>.
  */
-function BurstRays({
-  colour,
-  bold = false,
-  full = false,
-}: {
-  colour: Burst["colour"];
-  bold?: boolean;
-  full?: boolean;
-}) {
+function BurstShape({ id, rayWidth, sparkRadius }: { id: string; rayWidth: number; sparkRadius: number }) {
   return (
-    <g className={colour === "linen" ? "fill-linen stroke-linen" : "fill-berry stroke-berry"}>
-      {rays.map((angle, index) => {
+    <g id={id}>
+      {angles.map((angle, index) => {
         const length = index % 2 === 0 ? 44 : 32;
         return (
           <g key={angle} transform={`rotate(${angle})`}>
-            <path d={`M0 -14 L0 -${length - 8}`} strokeWidth={bold ? 5 : 1.8} strokeLinecap="round" />
-            <circle cx="0" cy={-length} r={bold ? 4 : 2} stroke="none" />
+            <path d={`M0 -14 L0 -${length - 8}`} strokeWidth={rayWidth} strokeLinecap="round" />
+            <circle cx="0" cy={-length} r={sparkRadius} stroke="none" />
           </g>
         );
       })}
-      {full
-        ? rays.map((angle) => (
-            <circle key={angle} cx="0" cy="-39" r="1.3" stroke="none" transform={`rotate(${angle + 15})`} />
-          ))
-        : null}
     </g>
   );
 }
@@ -81,6 +74,18 @@ function timing(duration: number, delay: number) {
 export function Fireworks() {
   return (
     <div aria-hidden className="season-fireworks pointer-events-none absolute inset-0">
+      <svg className="absolute size-0">
+        <defs>
+          <BurstShape id="firework" rayWidth={1.8} sparkRadius={2} />
+          {/* The finale adds a ring of loose sparks between the rays. */}
+          <g id="firework-finale">
+            <use href="#firework" />
+            {angles.map((angle) => (
+              <circle key={angle} cx="0" cy="-39" r="1.3" stroke="none" transform={`rotate(${angle + 15})`} />
+            ))}
+          </g>
+        </defs>
+      </svg>
       {[...bursts, ...finale].map((burst, index) => (
         <svg
           key={index}
@@ -90,7 +95,10 @@ export function Fireworks() {
         >
           <path d="M0 90 L0 0" pathLength={1} strokeWidth="1.5" className="firework-trail fill-none stroke-linen" />
           <g className="firework-burst">
-            <BurstRays colour={burst.colour} full={index >= bursts.length} />
+            <use
+              href={index >= bursts.length ? "#firework-finale" : "#firework"}
+              className={colourClasses[burst.colour]}
+            />
           </g>
         </svg>
       ))}
@@ -102,10 +110,13 @@ export function Fireworks() {
 export function SmallFireworks() {
   return (
     <svg aria-hidden viewBox="0 0 84 28" className="h-7 w-21 overflow-visible">
+      <defs>
+        <BurstShape id="firework-small" rayWidth={5} sparkRadius={4} />
+      </defs>
       {[14, 42, 70].map((x, index) => (
         <g key={x} transform={`translate(${x} 14) scale(0.28)`} style={timing(4.5, index * -1.5)}>
           <g className="firework-burst">
-            <BurstRays colour={index === 1 ? "berry" : "linen"} bold />
+            <use href="#firework-small" className={colourClasses[index === 1 ? "berry" : "linen"]} />
           </g>
         </g>
       ))}

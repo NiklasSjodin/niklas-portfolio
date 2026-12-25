@@ -15,6 +15,8 @@ type ProjectBandProps = {
   index: number;
   /** h3 under the homepage's "Selected work", h2 on the Projects page. */
   headingLevel?: "h2" | "h3";
+  /** Fetches the screenshot at once, for a band visible when the page opens. */
+  preloadCover?: boolean;
 };
 
 /**
@@ -22,7 +24,12 @@ type ProjectBandProps = {
  * screenshot. The whole band is the link, through the "View" link's ::after.
  * Render inside a <ul>.
  */
-export function ProjectBand({ project, index, headingLevel: Heading = "h3" }: ProjectBandProps) {
+export function ProjectBand({
+  project,
+  index,
+  headingLevel: Heading = "h3",
+  preloadCover = false,
+}: ProjectBandProps) {
   const cover = project.cover ?? project.images?.[0];
   const imageFirst = index % 2 === 0;
   const headingId = `project-${project.slug}`;
@@ -94,6 +101,7 @@ export function ProjectBand({ project, index, headingLevel: Heading = "h3" }: Pr
               width={cover.width}
               height={cover.height}
               sizes="(min-width: 1024px) 38rem, 100vw"
+              preload={preloadCover}
               className="block h-auto w-full"
             />
           </div>
