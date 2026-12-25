@@ -134,7 +134,7 @@ export function YearStory({
           </div>
           <div className="px-6 pt-5 pb-6 sm:px-7">
             <p className="text-sm text-text-muted">{name}</p>
-            <p className="mt-1 font-display text-2xl leading-none tracking-tight sm:text-3xl text-text">
+            <p className="mt-1 font-display text-2xl leading-none tracking-tight text-text sm:text-3xl">
               {heading}
             </p>
           </div>
@@ -155,7 +155,9 @@ export function YearStory({
                 </span>
                 {heading}
               </p>
-              <div className="font-display text-[2rem] leading-[1.06] tracking-tight text-pretty sm:text-[2.35rem]">
+              {/* wrap-anywhere: with a visitor's own wider text spacing a long
+                  word breaks instead of being cut off at the card's edge. */}
+              <div className="font-display text-[2rem] leading-[1.06] tracking-tight wrap-anywhere text-pretty sm:text-[2.35rem]">
                 {slide.content}
               </div>
             </div>
