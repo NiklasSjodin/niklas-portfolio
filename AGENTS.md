@@ -99,7 +99,7 @@ directly; they call `getAllProjects()`, `getAllNotes()`, `getLabEntries()`,
   `html[data-season="off"]`. Seasonal elements carry the `.seasonal` class.
   From 26 Dec the same script sets `data-season="countdown"`, then `"newyear"`
   from 1 Jan: a countdown and fireworks replace the candles, sleigh and
-  Christmas greeting. Everything is prerendered and CSS shows one version, by
+  Christmas greeting, with a denser finale once it is `"newyear"`. Everything is prerendered and CSS shows one version, by
   `.season-christmas`, `.season-countdown`, `.season-new-year` or
   `.season-fireworks` (both New Year phases).
 
