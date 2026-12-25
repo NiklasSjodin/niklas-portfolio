@@ -87,10 +87,9 @@ export const labEntries: readonly LabEntry[] = [
           "The setup considers:",
           {
             items: [
-              { label: "Environmental conditions", text: "Whether it’s dark outside." },
               {
-                label: "Time of day",
-                text: "Using the sun integration to determine appropriate lighting periods.",
+                label: "Daylight",
+                text: "Whether it’s dark outside, worked out by the sun integration.",
               },
               {
                 label: "System conditions",
