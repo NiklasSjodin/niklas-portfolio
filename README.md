@@ -14,7 +14,7 @@ Personal website of Niklas Sjödin, built with Next.js (App Router), TypeScript,
 ## Getting started
 
 Requirements: npm and Node.js 22, the version CI uses (20.19+ or 22.13+
-required). Building needs internet access: the fonts are downloaded from Google.
+required).
 
 ```bash
 npm ci
