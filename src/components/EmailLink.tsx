@@ -5,7 +5,7 @@ import { useSyncExternalStore, type ReactNode } from "react";
 /**
  * The address is sent in two parts and joined only in the browser, so it never
  * appears whole in the page's HTML for spam bots to harvest. Until then the
- * link reads "name (at) domain" and has no mailto, which still works for
+ * link reads "name(at)domain" and has no mailto, which still works for
  * people with JavaScript off.
  */
 
@@ -35,8 +35,19 @@ export function EmailLink({ user, domain, className, children }: EmailLinkProps)
   );
 }
 
-/** The address as text: whole in the browser, "name (at) domain" before that. */
+/**
+ * The address as text: whole in the browser, "name(at)domain" before that. The
+ * small "(at)" is about as wide as the "@", so the text wraps the same way in
+ * both and the page doesn’t jump on narrow phones.
+ */
 export function EmailText({ user, domain }: EmailParts) {
   const inBrowser = useInBrowser();
-  return inBrowser ? `${user}@${domain}` : `${user} (at) ${domain}`;
+  if (inBrowser) return `${user}@${domain}`;
+  return (
+    <span>
+      {user}
+      <span className="text-[0.55em]">(at)</span>
+      {domain}
+    </span>
+  );
 }
