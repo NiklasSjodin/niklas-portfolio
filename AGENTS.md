@@ -30,8 +30,9 @@ changes with Playwright, at about 375px wide as well as desktop.
 
 ## Gotchas
 
-- **The build needs the network.** `next/font` downloads the fonts from Google;
-  "Failed to fetch Familjen Grotesk" means no access, not broken code.
+- **Fonts are Latin only**, in `src/assets/`. Letters outside it, such as Polish
+  ones, fall back to a system font. Don't switch to `next/font/google`: it makes
+  every build depend on Google.
 - **Cache Components:** `new Date()` in a server component fails the build; read
   the date in the browser, as `CurrentYear` does. Keep the loaders' file reads
   synchronous. In `[slug]` pages, await `params` inside `<Suspense>`.

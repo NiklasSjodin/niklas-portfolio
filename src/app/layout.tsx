@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Familjen_Grotesk, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getLabEntries } from "@/lib/lab";
@@ -9,15 +9,19 @@ import { rssAlternate, siteContact, siteDescription, siteName, siteSeason, siteU
 import { seasonInitScript } from "@/lib/season";
 import "./globals.css";
 
-const familjen = Familjen_Grotesk({
+// The fonts are kept in the repo, so a build never has to download them. They
+// are the variable Latin files from Google Fonts; licences sit beside them.
+const familjen = localFont({
+  src: "../assets/familjen-grotesk-latin-variable.woff2",
   variable: "--font-familjen",
-  subsets: ["latin"],
+  weight: "400 700",
 });
 
 // Only code in notes uses the mono face, so it isn't preloaded on every page.
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../assets/geist-mono-latin-variable.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
   preload: false,
 });
 
