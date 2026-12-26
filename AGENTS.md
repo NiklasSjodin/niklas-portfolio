@@ -39,8 +39,8 @@ changes with Playwright, at about 375px wide as well as desktop.
   To see another phase, call Playwright's `page.clock.setFixedTime()` before
   `goto`: 10 Dec (candles), 28 Dec (countdown), 1 Jan (New Year), 1 Mar (off).
 - **Bad content fails the build** with an error naming the file or slug. New
-  fields need a check in their `src/lib` loader. The Lab loader checks only
-  slugs and `metaDescription`, so check Lab image sizes yourself.
+  fields need a check in their `src/lib` loader. Image sizes only have to be
+  above zero, so check yourself that they match the file.
 - **The palette is copied as hex** in `src/lib/share-image.tsx` and in
   `themeColor` in `src/app/layout.tsx`. Change them with `globals.css`.
 - **Bands:** `band-linen` remaps the site tokens, so ordinary components work
