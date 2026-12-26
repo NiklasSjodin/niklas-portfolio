@@ -49,7 +49,8 @@ export function NewYearLine() {
         <span className="text-text">New Year</span>
         <SmallFireworks />
       </span>
-      {line ? <span>{line}</span> : null}
+      {/* A blank line until the browser fills it in, so the page doesn’t jump. */}
+      <span>{line || "\u00a0"}</span>
     </p>
   );
 }
