@@ -25,8 +25,12 @@ Use Node 22, as CI does (ESLint needs 20.19+ or 22.13+), and npm.
   (without `typegen`, a clean checkout fails with "Cannot find name 'PageProps'")
 - Production build with drafts: `SHOW_DRAFTS=true npm run build`, then `npm run start`
 
+- Screenshots of the running site: `npm run screenshots -- --season=off / /about`
+  saves phone and desktop images in `screenshots/`. Without a season it takes all
+  four phases of the Christmas theme, without pages the whole sitemap.
+
 There are no tests; don't add a test framework unless asked. Look at visual
-changes with Playwright, at about 375px wide as well as desktop.
+changes at phone width as well as desktop.
 
 ## Gotchas
 
@@ -37,8 +41,8 @@ changes with Playwright, at about 375px wide as well as desktop.
   the date in the browser, as `CurrentYear` does. Keep the loaders' file reads
   synchronous. In `[slug]` pages, await `params` inside `<Suspense>`.
 - **The Christmas theme follows the browser's date**, 27 November to 2 January.
-  To see another phase, call Playwright's `page.clock.setFixedTime()` before
-  `goto`: 10 Dec (candles), 28 Dec (countdown), 1 Jan (New Year), 1 Mar (off).
+  `npm run screenshots` sets the date for you. In your own Playwright script, call
+  `page.clock.setFixedTime()` before `goto`.
 - **Bad content fails the build** with an error naming the file or slug. New
   fields need a check in their `src/lib` loader. Image sizes only have to be
   above zero, so check yourself that they match the file.

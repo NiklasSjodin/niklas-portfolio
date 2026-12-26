@@ -31,6 +31,15 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Create a production build            |
 | `npm run start` | Serve the production build           |
 | `npm run lint`  | Run ESLint                           |
+| `npm run screenshots` | Save screenshots of the running site in `screenshots/` |
+
+`npm run screenshots` needs the site running in another terminal, and
+Playwright, which is not a dependency of the site. To install it without
+changing `package.json`, run
+`npm install --no-save playwright && npx playwright install chromium`. It takes
+every page at phone and desktop width, in each phase of the Christmas theme.
+To take fewer, name the pages or the phase (`candles`, `countdown`, `newyear`
+or `off`): `npm run screenshots -- --season=off / /about`.
 
 ## Project structure
 
