@@ -1,38 +1,47 @@
 # Accessibility audit: niklasjodin.se
 
-**Standard:** WCAG 2.1 AA | **Date:** 2026-12-25 | **Tested:** a local production
-build, with the New Year countdown and fireworks, the smaller fireworks markup
-and the 404 on `/notes`
+**Standard:** WCAG 2.1 AA | **Date:** 2026-12-26 | **Tested:** a local production
+build, with the first published note, the countdown on its own row on phones and
+the email address as it reads before the browser joins it
 
 ## Summary
 
 **Open issues:** 0
 
-The first audit was on 19 December. This one repeats it for all four phases of
-the season and adds text spacing and high-contrast mode. It found one new
-issue, the story card cutting off text (number 6 below), which is fixed in the
-same change as this report.
+The first audit was on 19 December. The second, on 25 December, covered all four
+phases of the season and added text spacing and high-contrast mode. This one
+repeats it now that the Notes page and the first note are published, and found
+nothing new.
 
 ## Scope and method
 
-- **Pages:** all 12 in the sitemap (Home, Projects, Lab, About, Now, Contact,
-  the four project pages, the two Lab pages), plus the 404 page and `/notes`,
-  which is a 404 until a note is published: 14 in all.
+- **Pages:** all 14 in the sitemap (Home, Projects, Lab, Notes, About, Now,
+  Contact, the note, the four project pages, the two Lab pages), plus the 404
+  page: 15 in all.
 - **Phases:** the browser's date was set to 25 December (Christmas),
   28 December (countdown), 1 January (New Year) and 1 March (off season).
 - **Automated scan:** axe-core 4 (WCAG 2.0/2.1 A and AA, plus best practice)
-  in Chromium via Playwright: 104 runs at 1280px and 375px. Every page was
-  scanned in the countdown and off season, and Home, Projects, Contact and the
-  404 page also at Christmas and New Year. On Home, every story slide.
-- **Focus rings:** 522 focusable elements were focused, and each outline colour
-  composited over its background and measured against 3:1.
-- **Keyboard:** tab order on Home; the skip link, phone menu, story card and
-  screenshot zoom dialog checked with Enter, Tab and Escape.
-- **Contrast:** worked out from the tokens in `src/app/globals.css`.
+  in Chromium via Playwright: 110 runs at phone and desktop width. Every page
+  was scanned in the countdown and off season, and Home, Projects, Contact and
+  the 404 page also at Christmas and New Year. On Home, every story slide. On
+  Contact, also with the scripts blocked, when the email reads "name(at)domain".
+  Axe couldn't judge the contrast of the line under the hero buttons, which
+  overlaps the snow; it uses the text and muted text in the table below.
+- **Focus rings:** 508 focusable elements were focused, and each outline colour
+  composited over its background and measured against 3:1. The buttons' rings
+  fade in over 0.2 seconds, so they were measured once settled.
+- **Keyboard:** tab order on Notes and the note; the skip link, phone menu,
+  story card and screenshot zoom dialog checked with Enter, Tab and Escape. The
+  full tab order on Home is from 25 December.
+- **Contrast:** worked out from the tokens in `src/app/globals.css`, which
+  haven't changed since 25 December.
 - **Reflow and text spacing:** sideways scrolling at 320px, and the spacing
   from WCAG 1.4.12 at 375px, on every page.
-- **High contrast:** Chromium's forced colours mode on Home, Lab and two
-  project pages, with axe on Home and Home Inventory and screenshots by eye.
+- **Motion:** running animations counted on every page in every phase, with
+  reduced motion and with "Snow: off".
+- **High contrast:** Chromium's forced colours mode, with axe on Home, Lab,
+  Notes, the note and Home Inventory, and Home and Notes checked by eye in a
+  light and a dark theme.
 
 ## Findings and their status
 
@@ -43,7 +52,7 @@ same change as this report.
 | 3 | Escape in the phone menu dropped focus to the top of the page | 2.4.3 (A) | Minor | [#14](https://github.com/NiklasSjodin/niklas-portfolio/pull/14) | ✅ Focus goes back to "Open menu" |
 | 4 | The icon buttons were 34–40px | 2.5.5 (AAA) / 2.5.8 | Minor | [#15](https://github.com/NiklasSjodin/niklas-portfolio/pull/15) | ✅ The snow toggle, menu and story buttons are all 44×44px |
 | 5 | The story buttons were labelled only "Previous" and "Next" | 4.1.2 / 2.4.6 | Minor | [#15](https://github.com/NiklasSjodin/niklas-portfolio/pull/15) | ✅ The card is announced as a carousel, with "Previous slide" and "Next slide" |
-| 6 | With wider text spacing, the story card cut off the ends of words on phones | 1.4.12 (AA) | Minor | With this report | ✅ Long words wrap, and nothing is cut off at 320, 375 or 1280px |
+| 6 | With wider text spacing, the story card cut off the ends of words on phones | 1.4.12 (AA) | Minor | [#33](https://github.com/NiklasSjodin/niklas-portfolio/pull/33) | ✅ Long words wrap, and nothing is cut off at 320, 375 or 1280px |
 
 The first audit on 19 December, on the site before the redesign, also found two
 numbers in the intro strip that seemed to disagree ("6 of 8" against "5 of 8 milestones
@@ -61,7 +70,7 @@ away.
 | Spruce text / muted | Saffron band | 9.2 / 5.1:1 | 4.5:1 | ✅ |
 | Countdown digits / their labels | Spruce | 14.5 / 7.3:1 | 4.5:1 | ✅ |
 | Every story slide (cover, linen, saffron, surface) | – | axe: 0 issues | 4.5:1 | ✅ |
-| Focus ring (saffron) | Spruce | 7.0:1 | 3:1 | ✅ |
+| Focus ring (saffron) | Spruce | 6.9:1 | 3:1 | ✅ |
 | Focus ring (ink colour) | Linen | 8.4:1 | 3:1 | ✅ |
 | Saffron underline | Linen | 1.44:1 | – | ✅ The ink text carries the link, so the underline is only decoration |
 | Borders and chip outlines | Spruce / linen | ~1.4:1 | – | ⚪ Faint, but the text identifies each control, so this doesn't fail |
@@ -110,8 +119,10 @@ see below.
 
 ## High contrast (forced colours)
 
-Text, links, chips, icon buttons and focus rings stay visible, and axe found
-nothing. Filled buttons such as "See my work" lose their shape but still read
+Text, links, chips, icon buttons and focus rings stay visible. Axe's contrast
+check doesn't work in this mode: it reads the site's own colours instead of the
+ones on screen, so contrast was judged by eye. Its other checks found nothing.
+Filled buttons such as "See my work" lose their shape but still read
 as links. The small bulbs, the "In season" dot and the story's progress bar
 fade away; they repeat what the text says or are only decoration.
 
