@@ -13,10 +13,11 @@ Personal website of Niklas Sjödin, built with Next.js (App Router), TypeScript,
 
 ## Getting started
 
-Requirements: Node.js 20+ and npm.
+Requirements: npm and Node.js 22, the version CI uses (20.19+ or 22.13+
+required). Building needs internet access: the fonts are downloaded from Google.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -50,7 +51,7 @@ Open [http://localhost:3000](http://localhost:3000).
 Starter-draft notes and sample projects show up while running `npm run dev`
 and are left out of production builds, so the live site only shows finished
 work. Their URLs return 404 in production. To preview a production build with
-them, run `SHOW_DRAFTS=true npm run build`. The Notes and Lab links disappear from
+them, run `SHOW_DRAFTS=true npm run build`, then `npm run start`. The Notes and Lab links disappear from
 the menu until each has at least one published entry, and `/notes` returns 404
 until then too.
 
@@ -100,6 +101,9 @@ work. Add `links.github` or
 `links.demo` only when that URL exists; leave them out otherwise. Invalid
 entries fail the build and name the slug.
 
+`summary` is the short line on cards; `description` is the longer text on the
+project page. All fields and their types are in `src/types/project.ts`.
+
 A project page can have a write-up and screenshots:
 
 - `sections`: `{ heading, body, image? }` blocks; separate paragraphs in `body`
@@ -115,6 +119,15 @@ A project page can have a write-up and screenshots:
   first screenshot is not the most telling part. The project rows show the
   whole image, uncropped, so any shape works; about 16:10 keeps the rows even.
 
+Other optional fields:
+
+- `metaDescription`: a description for search and link previews, at most 155
+  characters. Without it, `description` is used.
+- `seasonal`: a line on why the project fits Christmas, shown with an "In
+  season" badge while the Christmas theme is on.
+- `outline`: prompts for what still has to be written, shown as a "still to
+  write" list. Remove it once the write-up is real.
+
 Screenshots on project pages open at full size when clicked.
 
 The homepage shows every project under "Selected work", in the same order as
@@ -125,7 +138,8 @@ alternates sides from one project to the next. On the homepage and on
 ## Lab
 
 `src/content/lab.ts` holds smaller experiments that don't need a full case
-study: `{ slug, title, topics, summary, status, images?, sections?, draft }`. `status`
+study: `{ slug, title, topics, summary, metaDescription?, status, images?, sections?, draft }`.
+`metaDescription` works as it does for projects, with `summary` as the fallback. `status`
 is `"experiment"`, `"in-progress"` or `"in-use"`. They are shown as cards on
 `/lab`, which sits after Projects in the menu. An entry with `sections` gets
 its own page at `/lab/<slug>` and its card links there. Each section is a
@@ -143,7 +157,9 @@ published.
 ## Now page
 
 Edit `src/content/now.ts` and bump `nowUpdated` when the list changes. `/now`
-shows the whole list.
+shows the whole list. Each item has a `label` and a `summary`, and optionally
+`detail`, `href` (an internal link) and `progress`
+(`{ done, total, current }`, shown as a bar in the year story).
 
 ## The year story on the homepage
 
