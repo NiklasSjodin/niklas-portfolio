@@ -49,8 +49,9 @@ export function NewYearLine() {
         <span className="text-text">New Year</span>
         <SmallFireworks />
       </span>
-      {/* A blank line until the browser fills it in, so the page doesn’t jump. */}
-      <span>{line || "\u00a0"}</span>
+      {/* A blank line until the browser fills it in, so the page doesn’t jump.
+          On phones it has its own row, as "11 hours 30 minutes to 2027" would wrap. */}
+      <span className="w-full sm:w-auto">{line || "\u00a0"}</span>
     </p>
   );
 }
