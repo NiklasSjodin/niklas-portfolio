@@ -3,9 +3,9 @@ import {
   projectContexts,
   projectStatuses,
   type Project,
-  type ProjectImage,
   type ProjectLinks,
 } from "@/types/project";
+import { IMAGE_RULE, isValidImage } from "@/lib/images";
 import { showUnfinished } from "@/lib/visibility";
 
 export type { Project } from "@/types/project";
@@ -49,17 +49,6 @@ function readLinks(slug: string, links: ProjectLinks | undefined): ProjectLinks 
     ...(github ? { github } : {}),
     ...(demo ? { demo } : {}),
   };
-}
-
-const IMAGE_RULE = `needs a "/"-rooted src, alt text, width and height.`;
-
-function isValidImage(image: ProjectImage): boolean {
-  return (
-    image.src.startsWith("/") &&
-    image.alt.trim() !== "" &&
-    image.width > 0 &&
-    image.height > 0
-  );
 }
 
 function readProject(project: Project, seen: Set<string>): Project {

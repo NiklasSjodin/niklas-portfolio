@@ -1,4 +1,5 @@
-import { labEntries, type LabEntry } from "@/content/lab";
+import { labEntries, labStatuses, type LabEntry } from "@/content/lab";
+import { IMAGE_RULE, isValidImage } from "@/lib/images";
 import { showUnfinished } from "@/lib/visibility";
 
 export { labStatusLabels } from "@/content/lab";
@@ -6,20 +7,43 @@ export type { LabEntry, LabList, LabSection, LabStatus } from "@/content/lab";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-// Fail the build on a malformed or duplicate slug, like projects do.
+function invalid(slug: string, problem: string): never {
+  throw new Error(`Invalid lab entry "${slug}": ${problem}`);
+}
+
+// Fail the build on a malformed entry, drafts included, like projects do.
 const seen = new Set<string>();
 for (const entry of labEntries) {
-  if (!SLUG_PATTERN.test(entry.slug)) {
-    throw new Error(`Invalid lab entry "${entry.slug}": slug must be lowercase kebab-case.`);
+  const { slug } = entry;
+  if (!SLUG_PATTERN.test(slug)) {
+    invalid(slug || "(missing slug)", "slug must be lowercase kebab-case.");
   }
-  if (seen.has(entry.slug)) {
-    throw new Error(`Invalid lab entry "${entry.slug}": slug is used twice.`);
-  }
-  seen.add(entry.slug);
+  if (seen.has(slug)) invalid(slug, "duplicate slug.");
+  seen.add(slug);
+
+  if (entry.title.trim() === "") invalid(slug, `"title" must be a non-empty string.`);
+  if (entry.summary.trim() === "") invalid(slug, `"summary" must be a non-empty string.`);
   if (entry.metaDescription !== undefined && entry.metaDescription.length > 155) {
-    throw new Error(
-      `Invalid lab entry "${entry.slug}": metaDescription must be at most 155 characters.`,
-    );
+    invalid(slug, `"metaDescription" must be at most 155 characters, not ${entry.metaDescription.length}.`);
+  }
+  if (!(labStatuses as readonly string[]).includes(entry.status)) {
+    invalid(slug, `"status" must be one of: ${labStatuses.join(", ")}.`);
+  }
+  if (typeof entry.draft !== "boolean") {
+    invalid(slug, `"draft" must be true or false.`);
+  }
+  if (entry.topics.some((topic) => topic.trim() === "")) {
+    invalid(slug, `"topics" must be a list of non-empty strings.`);
+  }
+  if (entry.images && !entry.images.every(isValidImage)) {
+    invalid(slug, `every entry in "images" ${IMAGE_RULE}`);
+  }
+  if (
+    entry.sections?.some(
+      (section) => section.heading.trim() === "" || section.content.length === 0,
+    )
+  ) {
+    invalid(slug, `every entry in "sections" needs a heading and content.`);
   }
 }
 
