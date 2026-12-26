@@ -125,7 +125,7 @@ Other optional fields:
   characters. Without it, `description` is used.
 - `seasonal`: a line on why the project fits Christmas, shown with an "In
   season" badge while the Christmas theme is on.
-- `outline`: on a sample, prompts for what still has to be written, shown as a "still to
+- `outline`: prompts for what still has to be written, shown as a "still to
   write" list. Remove it once the write-up is real.
 
 Screenshots on project pages open at full size when clicked.
