@@ -115,23 +115,6 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      {/* Latest note, once one is published */}
-      {latestNote ? (
-        <section aria-labelledby="note-heading" className="border-b border-border py-14">
-          <Container className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
-            <p className="text-sm text-text-muted">Latest note, in {latestNote.category}</p>
-            <h2 id="note-heading" className="font-display text-3xl tracking-tight text-balance text-text sm:flex-1">
-              <Link href={`/notes/${latestNote.slug}`} className="transition-colors hover:text-accent">
-                {latestNote.title}
-              </Link>
-            </h2>
-            <p className="text-sm text-text-muted">
-              {formatNoteDate(latestNote.date)}, {latestNote.readingTimeMinutes} min read
-            </p>
-          </Container>
-        </section>
-      ) : null}
-
       {/* How I work: linen, continuing the rhythm of the bands. */}
       <section aria-labelledby="how-heading" className="band band-linen">
         <Container className="py-20 sm:py-28">
@@ -172,6 +155,41 @@ export default async function HomePage() {
           </p>
         </Container>
       </section>
+
+      {/* Latest note, once one is published. Between the linen and saffron
+          bands, so it doesn't run on from the last project, which is ink. */}
+      {latestNote ? (
+        <section aria-labelledby="note-heading">
+          <Container className="grid gap-8 py-20 sm:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+            <h2
+              id="note-heading"
+              className="font-display text-4xl leading-[1.02] tracking-[-0.03em] text-text sm:text-5xl lg:text-6xl"
+            >
+              Latest note
+            </h2>
+            <div className="max-w-2xl">
+              <p className="text-sm text-text-muted">
+                {latestNote.category}, {formatNoteDate(latestNote.date)},{" "}
+                {latestNote.readingTimeMinutes} min read
+              </p>
+              <h3 className="mt-3 font-display text-3xl tracking-tight text-balance text-text sm:text-4xl">
+                <Link href={`/notes/${latestNote.slug}`} className="transition-colors hover:text-accent">
+                  {latestNote.title}
+                </Link>
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-text-muted">{latestNote.description}</p>
+              <p className="mt-8">
+                <Link
+                  href="/notes"
+                  className="inline-flex min-h-6 items-center text-lg font-medium underline decoration-accent decoration-2 underline-offset-[0.3em] transition-colors hover:decoration-current"
+                >
+                  All notes
+                </Link>
+              </p>
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       <ContactBand greeting="before" />
     </>
