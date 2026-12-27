@@ -3,12 +3,18 @@ import Link from "next/link";
 import { ProjectSampleBadge, ProjectStack } from "@/components/ProjectCard";
 import { hasLabPage, labStatusLabels, type LabEntry } from "@/lib/lab";
 
+type LabCardProps = {
+  entry: LabEntry;
+  /** Fetches the screenshot at once, for a row visible when the page opens. */
+  preloadCover?: boolean;
+};
+
 /**
  * One Lab experiment as a row in the list: the screenshot beside the text,
  * with a divider between rows, like the Now page. The whole row links when the
  * experiment has a page.
  */
-export function LabCard({ entry }: { entry: LabEntry }) {
+export function LabCard({ entry, preloadCover = false }: LabCardProps) {
   const linked = hasLabPage(entry);
   const cover = entry.images?.[0];
 
@@ -21,6 +27,7 @@ export function LabCard({ entry }: { entry: LabEntry }) {
             alt=""
             fill
             sizes="(min-width: 1024px) 28rem, (min-width: 640px) 45vw, calc(100vw - 3rem)"
+            preload={preloadCover}
             className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </div>
