@@ -11,18 +11,11 @@ import "./globals.css";
 
 // The fonts are kept in the repo, so a build never has to download them. They
 // are the variable Latin files from Google Fonts; licences sit beside them.
+// The mono face is loaded in notes/layout.tsx, the only pages that use it.
 const familjen = localFont({
   src: "../assets/familjen-grotesk-latin-variable.woff2",
   variable: "--font-familjen",
   weight: "400 700",
-});
-
-// Only code in notes uses the mono face, so it isn't preloaded on every page.
-const geistMono = localFont({
-  src: "../assets/geist-mono-latin-variable.woff2",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-  preload: false,
 });
 
 /** Phone browsers tint their address bar to match the page background. */
@@ -80,7 +73,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       // Smooth scrolling is for links within a page; Next turns it off while changing page.
       data-scroll-behavior="smooth"
-      className={`${familjen.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${familjen.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {siteSeason ? (

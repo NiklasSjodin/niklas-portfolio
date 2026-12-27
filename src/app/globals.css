@@ -264,6 +264,13 @@ html[data-snow="off"] .sleigh {
   left: 62%;
 }
 
+/* The browser stops the animations inside while the box is off screen. It also
+   ignores the content's size and clips it, so only use this on boxes that get
+   their size from elsewhere. */
+.still-offscreen {
+  content-visibility: auto;
+}
+
 /* Outside the season window every decoration takes itself down. */
 html[data-season="off"] .seasonal {
   display: none;
@@ -488,13 +495,14 @@ html[data-season="off"] .unseasonal {
   }
 }
 
+/* Opacity only: the glow fades with the bulb, and animating the shadow itself
+   would repaint every bulb on every frame. */
 @keyframes bulb-glow {
   from {
     opacity: 1;
   }
   to {
     opacity: 0.45;
-    box-shadow: 0 0 2px 0 currentColor;
   }
 }
 

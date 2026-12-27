@@ -20,7 +20,7 @@ export function LabCard({ entry }: { entry: LabEntry }) {
             src={cover.src}
             alt=""
             fill
-            sizes="(min-width: 1024px) 28rem, (min-width: 640px) 45vw, 100vw"
+            sizes="(min-width: 1024px) 28rem, (min-width: 640px) 45vw, calc(100vw - 3rem)"
             className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </div>

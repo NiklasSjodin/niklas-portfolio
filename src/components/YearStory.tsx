@@ -128,7 +128,7 @@ export function YearStory({
               alt={`Portrait of ${name}`}
               fill
               priority
-              sizes="(min-width: 1024px) 22rem, (min-width: 640px) 20rem, 100vw"
+              sizes="(min-width: 1024px) 21rem, (min-width: 640px) 24rem, 14rem"
               className="object-cover object-[center_22%]"
             />
           </div>
