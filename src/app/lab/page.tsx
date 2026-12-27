@@ -47,8 +47,8 @@ export default function LabPage() {
           <div className="band band-linen">
             <Container className="py-14 sm:py-20">
               <ul>
-                {entries.map((entry) => (
-                  <LabCard key={entry.slug} entry={entry} />
+                {entries.map((entry, index) => (
+                  <LabCard key={entry.slug} entry={entry} preloadCover={index === 0} />
                 ))}
               </ul>
             </Container>

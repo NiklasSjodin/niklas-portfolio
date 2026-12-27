@@ -51,6 +51,12 @@ const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()) },
   partialPrefetching: true,
   poweredByHeader: false,
+  images: {
+    // AVIF is about a quarter smaller than WebP, which older browsers still get.
+    formats: ["image/avif", "image/webp"],
+    // Next's defaults plus 1536: a project screenshot (48rem) at double density.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1536, 1920, 2048, 3840],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
