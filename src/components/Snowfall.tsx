@@ -68,7 +68,7 @@ export function Snowfall() {
   return (
     <div
       aria-hidden
-      className="snowfall seasonal pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      className="snowfall seasonal still-offscreen pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
       <Flakes flakes={lightFlakes} />
       <Flakes flakes={stormFlakes} className="snowflake-storm" />

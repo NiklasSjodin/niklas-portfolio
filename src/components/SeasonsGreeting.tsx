@@ -160,13 +160,13 @@ export function SeasonsGreeting({ compact = false }: { compact?: boolean }) {
       <div aria-hidden className="season-fireworks h-16" />
       {/* More of it for the finale, about the height the countdown took. */}
       <div aria-hidden className="season-new-year h-24" />
-      <div className={`relative ${compact ? "mt-2" : "mt-6"}`}>
+      <div className={`still-offscreen relative ${compact ? "mt-2 h-24 sm:h-28" : "mt-6 h-36 sm:h-44"}`}>
         <SantaSleigh />
         <svg
           aria-hidden
           viewBox={`0 0 ${width} ${height}`}
           preserveAspectRatio="xMidYMax slice"
-          className={`block w-full ${compact ? "h-24 sm:h-28" : "h-36 sm:h-44"}`}
+          className="block size-full"
         >
           {stars.map((star, index) => (
             <circle

@@ -101,8 +101,10 @@ async function NoteArticle({
 }
 
 function NoteArticleFallback() {
+  // As tall as the screen, so the contact band starts below it and doesn't jump
+  // when the note takes this one's place.
   return (
-    <div className="max-w-2xl" aria-busy="true">
+    <div className="min-h-dvh max-w-2xl" aria-busy="true">
       <p className="sr-only" role="status">
         Loading note
       </p>

@@ -75,7 +75,7 @@ function timing(duration: number, delay: number) {
  */
 export function Fireworks() {
   return (
-    <div aria-hidden className="season-fireworks pointer-events-none absolute inset-0">
+    <div aria-hidden className="season-fireworks still-offscreen pointer-events-none absolute inset-0">
       <svg className="absolute size-0">
         <defs>
           <BurstShape id="firework" rayWidth={1.8} sparkRadius={2} />
@@ -111,17 +111,19 @@ export function Fireworks() {
 /** Three small bursts in a row, where the Advent candles stood. */
 export function SmallFireworks() {
   return (
-    <svg aria-hidden viewBox="0 0 84 28" className="h-7 w-21 overflow-visible">
-      <defs>
-        <BurstShape id="firework-small" rayWidth={5} sparkRadius={4} />
-      </defs>
-      {[14, 42, 70].map((x, index) => (
-        <g key={x} transform={`translate(${x} 14) scale(0.28)`} style={timing(4.5, index * -1.5)}>
-          <g className="firework-burst">
-            <use href="#firework-small" className={colourClasses[index === 1 ? "berry" : "linen"]} />
+    <span aria-hidden className="still-offscreen block h-7 w-21">
+      <svg viewBox="0 0 84 28" className="size-full">
+        <defs>
+          <BurstShape id="firework-small" rayWidth={5} sparkRadius={4} />
+        </defs>
+        {[14, 42, 70].map((x, index) => (
+          <g key={x} transform={`translate(${x} 14) scale(0.28)`} style={timing(4.5, index * -1.5)}>
+            <g className="firework-burst">
+              <use href="#firework-small" className={colourClasses[index === 1 ? "berry" : "linen"]} />
+            </g>
           </g>
-        </g>
-      ))}
-    </svg>
+        ))}
+      </svg>
+    </span>
   );
 }

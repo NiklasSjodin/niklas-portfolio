@@ -100,7 +100,7 @@ export function ProjectBand({
               alt=""
               width={cover.width}
               height={cover.height}
-              sizes="(min-width: 1024px) 38rem, 100vw"
+              sizes="(min-width: 1024px) 33rem, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 3rem)"
               preload={preloadCover}
               className="block h-auto w-full"
             />
