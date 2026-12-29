@@ -114,12 +114,25 @@ export default function AboutPage() {
           </h2>
           <div className="mt-8 space-y-6 text-lg leading-relaxed text-text-muted">
             <p>
-              I build integrations that move and process data between systems.
+              I&rsquo;m a backend developer at Coop Sverige, working on the
+              platform behind its digital campaigns and offers. It brings
+              together data from external systems and makes it available through
+              APIs.
             </p>
             <p>
-              Day to day that means C# and .NET, Azure Functions, CI/CD
-              pipelines in Azure DevOps and containerised services running on
-              Linux.
+              I&rsquo;ve built integrations that feed the platform: Azure
+              Functions running on Linux, started by timers, HTTP requests or
+              Service Bus messages. I&rsquo;ve also designed and built two of its
+              APIs from the ground up. One serves offers to Coop.se, the Coop app
+              and external services such as Matpriskollen. The other delivers
+              content for campaign pages and other parts of Coop&rsquo;s digital
+              platforms.
+            </p>
+            <p>
+              I follow the work from first requirements to implementation,
+              together with UX and the app and web teams. Day to day that means
+              C# and .NET, Azure, xUnit tests and CI/CD pipelines in Azure
+              DevOps.
             </p>
             <p>
               I like integrations that fail loudly, are easy to debug and are
@@ -136,6 +149,13 @@ export default function AboutPage() {
               </Link>{" "}
               turn a year of Azure DevOps and Jira activity into a recap a
               team can look back on and share.
+            </p>
+            <p>
+              Before I became a developer I worked in retail for more than ten
+              years, including three and a half as a department manager. I was
+              responsible for dairy, frozen food, drinks and snacks, from
+              ordering and stock to sales targets. That still shapes how I take
+              ownership and work with other people.
             </p>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-border pt-8">
