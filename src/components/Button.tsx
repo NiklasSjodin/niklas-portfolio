@@ -6,7 +6,6 @@ type ButtonVariant = "accent" | "secondary";
 type ButtonProps = {
   children: ReactNode;
   href: string;
-  className?: string;
   variant?: ButtonVariant;
   /** Opens in a new tab, for links to other sites. */
   external?: boolean;
@@ -25,7 +24,6 @@ const variantClasses: Record<ButtonVariant, string> = {
 export function Button({
   children,
   href,
-  className = "",
   variant = "accent",
   external = false,
 }: ButtonProps) {
@@ -33,10 +31,7 @@ export function Button({
     "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-wide transition-colors duration-200",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     variantClasses[variant],
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  ].join(" ");
 
   if (external) {
     return (

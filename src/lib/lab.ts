@@ -3,7 +3,7 @@ import { IMAGE_RULE, isValidImage } from "@/lib/images";
 import { showUnfinished } from "@/lib/visibility";
 
 export { labStatusLabels } from "@/content/lab";
-export type { LabEntry, LabList, LabSection, LabStatus } from "@/content/lab";
+export type { LabEntry, LabSection } from "@/content/lab";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

@@ -3,17 +3,12 @@ import type { ReactNode } from "react";
 type ContainerProps = {
   children: ReactNode;
   className?: string;
-  as?: "div" | "section" | "main" | "header" | "footer" | "nav";
 };
 
-export function Container({
-  children,
-  className = "",
-  as: Tag = "div",
-}: ContainerProps) {
+export function Container({ children, className = "" }: ContainerProps) {
   return (
-    <Tag className={`mx-auto w-full max-w-5xl px-6 sm:px-8 ${className}`.trim()}>
+    <div className={`mx-auto w-full max-w-5xl px-6 sm:px-8 ${className}`.trim()}>
       {children}
-    </Tag>
+    </div>
   );
 }

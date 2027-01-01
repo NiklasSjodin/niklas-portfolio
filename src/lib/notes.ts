@@ -10,13 +10,8 @@ import {
 } from "@/lib/note-model";
 import { showUnfinished } from "@/lib/visibility";
 
-export { formatNoteDate, noteCategories } from "@/lib/note-model";
-export type {
-  Note,
-  NoteCategory,
-  NoteFrontmatter,
-  NoteStatus,
-} from "@/lib/note-model";
+export { formatNoteDate } from "@/lib/note-model";
+export type { Note } from "@/lib/note-model";
 
 export type NoteWithContent = Note & {
   /** MDX body without the frontmatter block. */
@@ -136,14 +131,12 @@ function parseNote(slug: string, raw: string): NoteWithContent {
   }
 
   const content = raw.slice(match[0].length).trim();
-  const wordCount = countWords(content);
 
   return {
     ...parseFrontmatter(slug, data),
     slug,
     content,
-    wordCount,
-    readingTimeMinutes: Math.max(1, Math.ceil(wordCount / WORDS_PER_MINUTE)),
+    readingTimeMinutes: Math.max(1, Math.ceil(countWords(content) / WORDS_PER_MINUTE)),
   };
 }
 
