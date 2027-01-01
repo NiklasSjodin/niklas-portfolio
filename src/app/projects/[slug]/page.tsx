@@ -13,7 +13,6 @@ import {
 import { Container } from "@/components/Container";
 import { ProjectFigure } from "@/components/ProjectFigure";
 import { NextItem, nextAfter } from "@/components/NextItem";
-import { ProjectLinks } from "@/components/ProjectLinks";
 import {
   getAllProjects,
   getProjectBySlug,
@@ -190,8 +189,6 @@ async function ProjectArticle({
                 </ul>
               </section>
             ) : null}
-
-            <ProjectLinks links={project.links} />
           </div>
         </Container>
       </article>

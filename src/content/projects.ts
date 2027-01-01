@@ -3,8 +3,8 @@ import type { Project } from "@/types/project";
 /**
  * Portfolio projects, in the order they appear on the homepage and `/projects`.
  *
- * To replace a sample: edit the fields, set `sample` to false, delete
- * `outline`, and add `links` only when a real repository or demo exists.
+ * To replace a sample: edit the fields, set `sample` to false and
+ * delete `outline`.
  * Samples are only shown locally; production builds leave them out.
  * Screenshots go in `public/projects/<slug>/` and are listed in `images`.
  * Notes can reference a project by putting its slug in `relatedProjects`.

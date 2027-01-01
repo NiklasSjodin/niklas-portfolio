@@ -1,10 +1,5 @@
 import { projects as projectContent } from "@/content/projects";
-import {
-  projectContexts,
-  projectStatuses,
-  type Project,
-  type ProjectLinks,
-} from "@/types/project";
+import { projectContexts, projectStatuses, type Project } from "@/types/project";
 import { IMAGE_RULE, isValidImage } from "@/lib/images";
 import { showUnfinished } from "@/lib/visibility";
 
@@ -21,34 +16,6 @@ function requireText(slug: string, value: string, key: string): string {
     return invalid(slug, `"${key}" must be a non-empty string.`);
   }
   return value.trim();
-}
-
-function isHttpUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
-function readLinks(slug: string, links: ProjectLinks | undefined): ProjectLinks | undefined {
-  if (!links) return undefined;
-
-  const github = links.github?.trim();
-  const demo = links.demo?.trim();
-  if (github && !isHttpUrl(github)) {
-    return invalid(slug, `"links.github" must be an http(s) URL.`);
-  }
-  if (demo && !isHttpUrl(demo)) {
-    return invalid(slug, `"links.demo" must be an http(s) URL.`);
-  }
-  if (!github && !demo) return undefined;
-
-  return {
-    ...(github ? { github } : {}),
-    ...(demo ? { demo } : {}),
-  };
 }
 
 function readProject(project: Project, seen: Set<string>): Project {
@@ -114,8 +81,6 @@ function readProject(project: Project, seen: Set<string>): Project {
     return invalid(slug, `every image in "sections" ${IMAGE_RULE}`);
   }
 
-  const links = readLinks(slug, project.links);
-
   return {
     slug,
     title: requireText(slug, project.title, "title"),
@@ -136,7 +101,6 @@ function readProject(project: Project, seen: Set<string>): Project {
     ...(project.images ? { images: project.images } : {}),
     ...(project.cover ? { cover: project.cover } : {}),
     ...(project.outline ? { outline: project.outline.map((item) => item.trim()) } : {}),
-    ...(links ? { links } : {}),
     ...(project.seasonal ? { seasonal: requireText(slug, project.seasonal, "seasonal") } : {}),
   };
 }

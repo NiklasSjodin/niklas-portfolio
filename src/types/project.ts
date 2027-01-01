@@ -19,12 +19,6 @@ export const projectContextLabels: Record<ProjectContext, string> = {
   personal: "Personal",
 };
 
-/** Optional external links. Omit a field, or the whole object, when it does not exist. */
-export type ProjectLinks = {
-  github?: string;
-  demo?: string;
-};
-
 /** A screenshot stored in `public/`, e.g. `/projects/glass-atlas/catalog.jpg`. */
 export type ProjectImage = {
   src: string;
@@ -91,7 +85,6 @@ export type Project = {
    * out of search results. Set to `false` when the entry describes real work.
    */
   sample: boolean;
-  links?: ProjectLinks;
   /**
    * Optional line on why the project fits the Christmas season. Shown with an
    * "In season" badge only while `siteSeason` in `src/lib/site.ts` is on.

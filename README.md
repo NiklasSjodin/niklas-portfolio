@@ -106,9 +106,7 @@ with the status and the `stack`. `stack` lists the main technologies by
 display name (`["Next.js", "PostgreSQL"]`) and is shown as chips on the
 homepage, the projects index and the project page; `tags` are topic slugs used
 to relate notes and projects. Set `sample` to `false` once an entry describes real
-work. Add `links.github` or
-`links.demo` only when that URL exists; leave them out otherwise. Invalid
-entries fail the build and name the slug.
+work. Invalid entries fail the build and name the slug.
 
 `summary` is the short line on cards; `description` is the longer text on the
 project page. All fields and their types are in `src/types/project.ts`.
