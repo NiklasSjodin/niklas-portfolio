@@ -42,11 +42,6 @@ export async function generateMetadata({
       tags: note.tags,
       authors: ["Niklas Sjödin"],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: note.title,
-      description: note.description,
-    },
   };
 }
 
