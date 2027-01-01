@@ -1,12 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { subscribeToCountdown } from "@/lib/season";
-import type { StoryTone } from "@/lib/year-in-review";
-
-type Slide = { key: string; tone: StoryTone; content: ReactNode };
+import type { StorySlide } from "@/lib/year-in-review";
 
 /**
  * playing: the current segment fills, then the story moves on (CSS animation,
@@ -48,7 +46,7 @@ export function YearStory({
   /** The year the story is about, e.g. "2026". */
   year: string;
   name: string;
-  slides: Slide[];
+  slides: StorySlide[];
 }) {
   const heading = useHeading(year);
   const [index, setIndex] = useState(0);

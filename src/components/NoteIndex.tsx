@@ -90,9 +90,7 @@ export function NoteIndex({ notes }: NoteIndexProps) {
         </ol>
       ) : (
         <p className="mt-10 border-t border-border pt-10 text-text-muted">
-          {filter === "all"
-            ? "Nothing in the notebook yet. Check back soon."
-            : `Nothing filed under ${filter} yet.`}
+          Nothing filed under {filter} yet.
         </p>
       )}
     </>

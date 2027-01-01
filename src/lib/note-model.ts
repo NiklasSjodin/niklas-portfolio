@@ -27,7 +27,6 @@ export type NoteFrontmatter = {
 
 export type Note = NoteFrontmatter & {
   slug: string;
-  wordCount: number;
   readingTimeMinutes: number;
 };
 

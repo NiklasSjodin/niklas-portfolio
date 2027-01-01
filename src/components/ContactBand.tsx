@@ -12,7 +12,6 @@ const contactLink =
 type ContactBandProps = {
   /** h1 on the Contact page, h2 where it closes another page. */
   headingLevel?: "h1" | "h2";
-  id?: string;
   title?: string;
   /** The intro under the heading. Not shown in the compact block. */
   children?: ReactNode;
@@ -90,7 +89,6 @@ function ContactLinks({ compact }: { compact: boolean }) {
  */
 export function ContactBand({
   headingLevel: Heading = "h2",
-  id = "contact-heading",
   title = "Have something in mind?",
   children = <p>Questions, ideas or just saying hello: the inbox is open.</p>,
   className = "py-20 sm:py-28",
@@ -102,12 +100,12 @@ export function ContactBand({
 
   return (
     <>
-      {christmas && greeting === "before" ? <SeasonsGreeting compact={compact} /> : null}
-      <section aria-labelledby={id} className={`band band-accent ${sectionClassName}`}>
+      {christmas && greeting === "before" ? <SeasonsGreeting /> : null}
+      <section aria-labelledby="contact-heading" className={`band band-accent ${sectionClassName}`}>
         {compact ? (
           <Container className="flex flex-col gap-6 py-12 sm:py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <Heading
-              id={id}
+              id="contact-heading"
               className="font-display text-4xl leading-none tracking-[-0.03em] text-balance lg:whitespace-nowrap"
             >
               {title}
@@ -118,7 +116,7 @@ export function ContactBand({
           <Container className={`grid gap-12 md:grid-cols-2 md:items-end md:gap-16 ${className}`}>
             <div>
               <Heading
-                id={id}
+                id="contact-heading"
                 className="font-display text-5xl leading-[0.98] tracking-[-0.035em] text-balance lg:text-6xl"
               >
                 {title}
@@ -131,7 +129,7 @@ export function ContactBand({
           </Container>
         )}
       </section>
-      {christmas && greeting === "after" ? <SeasonsGreeting compact={compact} /> : null}
+      {christmas && greeting === "after" ? <SeasonsGreeting /> : null}
     </>
   );
 }

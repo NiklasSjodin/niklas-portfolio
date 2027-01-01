@@ -124,24 +124,24 @@ function SantaSleigh() {
  * new year under fireworks instead; the visitor's date picks the version
  * (`data-season`, see `season.ts`) and CSS shows it.
  */
-export function SeasonsGreeting({ compact = false }: { compact?: boolean }) {
+export function SeasonsGreeting() {
   return (
     <section
       aria-labelledby="seasons-greeting-heading"
-      className={`seasons-greeting seasonal relative overflow-hidden ${compact ? "pt-10 sm:pt-12" : "pt-16 sm:pt-20"}`}
+      className="seasonal relative overflow-hidden pt-16 sm:pt-20"
     >
       <Fireworks />
       <Container className="relative text-center">
         <h2
           id="seasons-greeting-heading"
-          className={`mx-auto max-w-2xl font-display leading-[1.05] tracking-tight text-text text-balance ${compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"}`}
+          className="mx-auto max-w-2xl font-display leading-[1.05] tracking-tight text-text text-balance text-4xl sm:text-5xl"
         >
           <span className="season-christmas">Merry Christmas and a happy New Year.</span>
           <span className="season-countdown">Counting down to the new year.</span>
           <span className="season-new-year">Happy New Year!</span>
         </h2>
-        <NewYearTimer className={compact ? "mt-5" : "mt-8"} />
-        <p className={`mx-auto max-w-md leading-relaxed text-text-muted ${compact ? "mt-3" : "mt-5"}`}>
+        <NewYearTimer className="mt-8" />
+        <p className="mx-auto max-w-md leading-relaxed text-text-muted mt-5">
           <span className="season-christmas">
             Thanks for stopping by this year. I hope the holidays bring you rest,
             good food and a few quiet evenings.
@@ -160,7 +160,7 @@ export function SeasonsGreeting({ compact = false }: { compact?: boolean }) {
       <div aria-hidden className="season-fireworks h-16" />
       {/* More of it for the finale, about the height the countdown took. */}
       <div aria-hidden className="season-new-year h-24" />
-      <div className={`still-offscreen relative ${compact ? "mt-2 h-24 sm:h-28" : "mt-6 h-36 sm:h-44"}`}>
+      <div className="still-offscreen relative mt-6 h-36 sm:h-44">
         <SantaSleigh />
         <svg
           aria-hidden
