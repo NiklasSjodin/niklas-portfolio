@@ -4,9 +4,10 @@ import { NoteCategoryLabel } from "@/components/NoteMetadata";
 
 type RelatedNotesProps = {
   notes: Note[];
+  heading?: string;
 };
 
-export function RelatedNotes({ notes }: RelatedNotesProps) {
+export function RelatedNotes({ notes, heading = "More from the notebook" }: RelatedNotesProps) {
   if (notes.length === 0) return null;
 
   return (
@@ -15,7 +16,7 @@ export function RelatedNotes({ notes }: RelatedNotesProps) {
         id="related-notes-heading"
         className="text-sm text-text-muted"
       >
-        More from the notebook
+        {heading}
       </h2>
 
       <ul className="mt-4 border-t border-border">

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Button } from "@/components/Button";
-import { NoteCategoryLabel } from "@/components/NoteMetadata";
+import { RelatedNotes } from "@/components/RelatedNotes";
 import { Section } from "@/components/Section";
 import { getAllNotes } from "@/lib/notes";
 
@@ -33,33 +32,9 @@ export default async function NoteNotFound() {
         </div>
       </div>
 
-      {notes.length > 0 ? (
-        <section aria-labelledby="latest-notes-heading" className="mt-16 max-w-2xl">
-          <h2
-            id="latest-notes-heading"
-            className="text-sm text-text-muted"
-          >
-            Latest notes
-          </h2>
-          <ul className="mt-4 border-t border-border">
-            {notes.map((note) => (
-              <li key={note.slug} className="border-b border-border">
-                <Link
-                  href={`/notes/${note.slug}`}
-                  className="group flex items-center justify-between gap-6 py-5 transition-colors duration-300 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                >
-                  <span className="flex flex-col gap-1.5">
-                    <NoteCategoryLabel category={note.category} />
-                    <span className="font-display text-2xl text-text transition-colors duration-300 group-hover:text-accent">
-                      {note.title}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <div className="max-w-2xl">
+        <RelatedNotes notes={notes} heading="Latest notes" />
+      </div>
     </Section>
   );
 }
