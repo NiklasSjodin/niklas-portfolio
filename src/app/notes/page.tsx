@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ContactBand } from "@/components/ContactBand";
-import { NoteIndex } from "@/components/NoteIndex";
+import { NoteCard } from "@/components/NoteCard";
 import { Section } from "@/components/Section";
 import { getAllNotes } from "@/lib/notes";
 
@@ -64,7 +64,16 @@ async function Notebook() {
           ) : null}
         </header>
 
-        <NoteIndex notes={notes} />
+        <ol
+          aria-label="All notes"
+          className="mt-12 divide-y divide-border border-y border-border sm:mt-16"
+        >
+          {notes.map((note) => (
+            <li key={note.slug}>
+              <NoteCard note={note} />
+            </li>
+          ))}
+        </ol>
       </Section>
 
       <ContactBand title="Thoughts on something you read?">
