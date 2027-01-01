@@ -52,12 +52,6 @@ export async function generateMetadata({
       description,
       images: [image],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: entry.title,
-      description,
-      images: { url: image.url, alt: image.alt },
-    },
   };
 }
 

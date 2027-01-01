@@ -61,15 +61,6 @@ export async function generateMetadata({
         },
       ],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: project.title,
-      description,
-      images: {
-        url: `${siteUrl}${url}/opengraph-image`,
-        alt: `${project.title} — project by ${siteName}`,
-      },
-    },
   };
 }
 
